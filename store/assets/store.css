@@ -284,3 +284,25 @@ body.has3d .bk-cover,body.has3d .bk{display:none!important}
 .fld label{color:#A99B85}
 .pkg-opt.sel{border-color:#C9A24A;background:#191510}
 .cart-row .qty button{background:#0F0D0A;border:1px solid rgba(201,162,74,.30);color:#EDE3D0}
+/* official polish 2026-12-28 */
+.occ-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.occ-grid{grid-template-columns:repeat(2,1fr)}}
+.occ{position:relative;display:block;border:1px solid var(--line);border-radius:2px;overflow:hidden;text-decoration:none;color:inherit;background:#0F0D09;transition:.35s}
+.occ:hover{border-color:rgba(201,162,74,.6);transform:translateY(-3px)}
+.occ img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:brightness(.82);transition:.5s}
+.occ:hover img{filter:brightness(1)}
+.occ span{position:absolute;inset-inline-start:0;bottom:0;padding:12px 14px;font-weight:700;font-size:16px;background:linear-gradient(0deg,rgba(11,10,8,.92),rgba(11,10,8,0));width:100%}
+.occ small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+.best{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.best{grid-template-columns:repeat(2,1fr)}}
+.bs{display:block;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:#0F0D09;text-decoration:none;color:inherit;transition:.3s}
+.bs:hover{border-color:rgba(201,162,74,.6)}
+.bs img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:brightness(.85)}
+.bs div{padding:12px 14px}
+.bs b{display:block;font-size:15px}
+.bs i{font-style:normal;color:var(--gold2);font-size:13px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+@media(max-width:900px){.how{grid-template-columns:1fr}}
+.how .st{border:1px solid var(--line);border-radius:2px;padding:22px;background:var(--card)}
+.how .st b{display:block;color:var(--gold);font-size:13px;letter-spacing:.1em;margin-bottom:8px}
+.how .st b{font-family:'Almarai','Segoe UI',system-ui,sans-serif;letter-spacing:.08em;font-variant-numeric:lining-nums}
