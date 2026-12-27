@@ -1048,19 +1048,30 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
 <script>
   // ← حط رقم واتساب المنتج هنا بصيغة دولية بدون + (مثال: 2010xxxxxxxx)
   var WA_NUMBER = "201062085286";
-  document.querySelectorAll('[data-wa]').forEach(function (el) {
-    var msg = el.getAttribute('data-wa') || '';
-    el.setAttribute('href', 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg));
-    el.setAttribute('target', '_blank');
-    el.setAttribute('rel', 'noopener');
-  });
+  // التصميم المختار — بيتحط في رسالة الواتساب على كل اللينكات
+  var PICK = { id: '', name: '' };
+  function waMsg(base) {
+    var m = base || '';
+    if (PICK.id) m += '\n\nالتصميم المختار: ' + PICK.name + ' (كود: ' + PICK.id + ')';
+    return m;
+  }
+  function syncWa() {
+    document.querySelectorAll('[data-wa]').forEach(function (el) {
+      var msg = waMsg(el.getAttribute('data-wa') || '');
+      el.setAttribute('href', 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg));
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener');
+    });
+  }
+  syncWa();
   function orderText() {
     var f = document.getElementById('orderForm');
     var v = function (id) { return (document.getElementById(id).value || '').trim(); };
     var pay = f.querySelector('input[name=pay]:checked');
-    return ['طلب جديد من الموقع', 'النوع: ' + f.type.value, 'الاسم/المناسبة: ' + (v('name') || '—'),
+    var head = PICK.id ? ['التصميم: ' + PICK.name + ' (كود: ' + PICK.id + ')'] : [];
+    return head.concat(['طلب جديد من الموقع', 'النوع: ' + f.type.value, 'الاسم/المناسبة: ' + (v('name') || '—'),
       'التاريخ: ' + (v('date') || '—'), 'واتساب: ' + (v('phone') || '—'),
-      'طريقة الدفع: ' + (pay ? pay.value : '—'), 'تفاصيل: ' + (v('notes') || '—')].join('\n');
+      'طريقة الدفع: ' + (pay ? pay.value : '—'), 'تفاصيل: ' + (v('notes') || '—')]).join('\n');
   }
   document.getElementById('orderForm').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -1276,6 +1287,8 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
       var c=btn.closest('[data-card]'); if(c) c.classList.toggle('picked',on);
     });
     pickChip(id?name:'');
+    PICK.id = id || ''; PICK.name = name || '';
+    if (typeof syncWa === 'function') syncWa();
   }
   document.addEventListener('click',function(e){
     var p=e.target.closest('[data-pick]'); if(!p) return;
