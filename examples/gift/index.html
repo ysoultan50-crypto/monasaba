@@ -253,14 +253,14 @@ body[data-grain="off"] .grain{display:none}
 
 /* bloom */
 .blm{background:radial-gradient(120% 90% at 50% 40%,#181014,#0A0709 70%)}
-.blm .pet{position:absolute;left:50%;top:46%;translate:-50% -50%;width:34px;height:52px;border-radius:50% 50% 46% 46%;
+.blm .pet{position:absolute;left:50%;top:46%;width:34px;height:52px;border-radius:50% 50% 46% 46%;
   background:linear-gradient(180deg,#E8B6C4,#C2768C);transform-origin:50% 100%;
   transform:translate(-50%,-100%) rotate(var(--r)) scale(.2);opacity:.9;
   transition:transform 1s cubic-bezier(.2,.9,.2,1),opacity .8s ease}
 .blm.open .pet{transform:translate(-50%,-100%) rotate(var(--r)) scale(1)}
-.blm .core{position:absolute;left:50%;top:46%;translate:-50% -50%;width:34px;height:34px;border-radius:50%;
-  background:radial-gradient(circle,#F6D98A,#C89B3E);z-index:2;transform:scale(.4);transition:transform .8s ease .35s}
-.blm.open .core{transform:scale(1)}
+.blm .core{position:absolute;left:50%;top:46%;width:34px;height:34px;border-radius:50%;
+  background:radial-gradient(circle,#F6D98A,#C89B3E);z-index:2;transform:translate(-50%,-50%) scale(.4);transition:transform .8s ease .35s}
+.blm.open .core{transform:translate(-50%,-50%) scale(1)}
 .blm .ctr{position:absolute;left:0;right:0;bottom:13%;text-align:center;padding:0 24px;z-index:3}
 .blm .ctr .wrap{opacity:0;transition:opacity .7s ease .8s}
 .blm.open .ctr .wrap{opacity:1}
@@ -342,6 +342,8 @@ body[data-grain="off"] .grain{display:none}
 .reel .ctr{position:relative;z-index:3;text-align:center;padding:0 24px;margin-top:26px}
 .reel .ctr .wrap{opacity:0;transition:opacity .8s ease .5s}
 .reel.open .ctr .wrap{opacity:1}
+
+.op.open .hint{opacity:0 !important;transition:opacity .3s ease}
 </style>
 </head>
 <body data-motion="fade">
