@@ -395,9 +395,9 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
 .bk-stage{width:100%;display:flex;justify-content:center;padding:34px 0 10px;perspective:2600px;perspective-origin:50% 34%}
 .bk{position:relative;width:min(100%,980px);aspect-ratio:16/10.4;transform:rotateX(9deg);transform-style:preserve-3d;
   transition:transform .7s cubic-bezier(.4,0,.2,1);
-  filter:drop-shadow(0 46px 44px rgba(0,0,0,.75))}
+  box-shadow:0 46px 44px -26px rgba(0,0,0,.75)}
 .bk:not(.opened){transform:rotateX(7deg) rotateY(-15deg) rotateZ(-1deg);
-  filter:drop-shadow(26px 44px 40px rgba(0,0,0,.8))}
+  box-shadow:26px 44px 40px -26px rgba(0,0,0,.8)}
 .bk:not(.opened) .bk-spine{left:0;width:26px;transform:none;border-radius:9px 0 0 9px;z-index:9;
   box-shadow:inset -7px 0 14px rgba(0,0,0,.9),-4px 0 22px rgba(0,0,0,.8)}
 .bk:not(.opened) .bk-spine::after{inset:12px 7px}
@@ -459,12 +459,13 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
 .cv-back p{margin:14px 0 0;font-family:system-ui,sans-serif;letter-spacing:.38em;font-size:10px;color:rgba(228,190,123,.5)}
 /* leaf (turning page with front+back faces) */
 .leaf{position:absolute;top:0;bottom:0;left:50%;right:0;z-index:7;display:none;pointer-events:none;
-  transform-origin:left center;transform-style:preserve-3d}
+  transform-origin:left center;transform-style:preserve-3d;will-change:transform}
 .leaf.on{display:block}
 .leaf.turn{animation:leafTurn .7s cubic-bezier(.35,.05,.3,1) forwards;box-shadow:0 0 30px rgba(0,0,0,.6)}
 .leaf.turn .lf .shade{animation:leafShade .7s linear forwards}
 @keyframes leafShade{0%{opacity:.25}45%{opacity:.85}100%{opacity:.2}}
-.lf{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;background:#0F0D0B}
+.lf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transform:rotateY(0deg);overflow:hidden;background:#0F0D0B}
 .lf.b{transform:rotateY(180deg)}
 .lf .shade{position:absolute;inset:0;z-index:5;pointer-events:none;
   background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.15) 45%,rgba(255,245,225,.06) 88%)}
@@ -544,7 +545,7 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
   82%{transform:rotateY(-140deg) skewY(-2.2deg);border-radius:0 30% 23% 0/0 8% 6% 0}
   100%{transform:rotateY(-180deg) skewY(0);border-radius:0}
 }
-.leaf.turn{filter:drop-shadow(-12px 8px 20px rgba(0,0,0,.55));animation-name:leafTurn2 !important;animation-duration:.7s !important;
+.leaf.turn{box-shadow:-10px 6px 22px rgba(0,0,0,.55);animation-name:leafTurn2 !important;animation-duration:.7s !important;
   animation-timing-function:cubic-bezier(.35,.05,.3,1) !important}
 .leaf .lf::after{content:"";position:absolute;top:0;bottom:0;right:0;width:16px;z-index:6;
   pointer-events:none;opacity:0;transition:opacity .18s;
