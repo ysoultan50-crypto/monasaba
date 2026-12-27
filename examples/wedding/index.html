@@ -4,14 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ليلة عمر — أحمد ومريم | دعوة فرح</title>
-<meta property="og:type" content="website">
-<meta property="og:title" content="ليلة عمر — أحمد ومريم | دعوة فرح">
-<meta property="og:image" content="https://ysoultan50-crypto.github.io/monasaba/assets/img/og-wedding.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ysoultan50-crypto.github.io/monasaba/assets/img/og-wedding.jpg">
-
 <meta name="theme-color" content="#080808">
 <meta name="description" content="دعوة فرح أحمد ومريم — ٢٠ مارس ٢٠٢٧، الساعة ٨ مساءً.">
 <style>
@@ -386,6 +378,10 @@ svg,img{display:block;max-width:100%}
             <label for="gname">الاسم</label>
             <input id="gname" name="name" type="text" placeholder="اكتب اسمك" autocomplete="name" required>
           </div>
+          <div class="field">
+            <label for="gphone">رقم الواتساب <span style="color:var(--muted);font-size:11.5px">(اختياري)</span></label>
+            <input id="gphone" name="phone" type="tel" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx" maxlength="20">
+          </div>
           <div class="field" id="guestsWrap">
             <label for="gstep">عدد المرافقين</label>
             <div class="step" id="gstep">
@@ -396,7 +392,7 @@ svg,img{display:block;max-width:100%}
             </div>
           </div>
           <button class="btn solid" id="confirm" type="submit">تأكيد الحضور</button>
-          <p class="hint">التأكيد ده بيظهر على شاشتك بس في نسخة العرض.</p>
+          <p class="hint">تأكيدك بيوصل للعروسين على طول.</p>
         </form>
         <div class="ok" id="ok">
           <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
@@ -507,6 +503,9 @@ svg,img{display:block;max-width:100%}
       encodeURIComponent('قاعة المثال كورنيش النيل الجيزة');
   }
 
+  /* ---------- supabase ---------- */
+  var SB_URL='https://bobrksjclbkzdqefuele.supabase.co', SB_KEY='sb_publishable_yao2euI6ln1vrdnDPlNlyg_GzvdLGra', INVITE_ID='5578d181-290b-4b4c-abee-e1ce41b27606';
+
   /* ---------- rsvp ---------- */
   var form=document.getElementById('rsvpf'), rsvp=document.getElementById('rsvp'),
       nameEl=document.getElementById('gname'), gnum=document.getElementById('gnum'),
@@ -539,9 +538,23 @@ svg,img{display:block;max-width:100%}
       t.textContent='شكرًا يا '+nm+' إنك قلتلنا';
       p.textContent='هنوحشك.. وهنبعتلك صور الليلة.';
     }
-    rsvp.classList.add('done');
-    try{ localStorage.setItem('monasaba_rsvp',JSON.stringify({name:nm,yes:yes,guests:guests})); }catch(err){}
-    rsvp.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+    var phoneEl=document.getElementById('gphone');
+    var phone=(phoneEl && phoneEl.value || '').replace(/[^0-9+]/g,'').slice(0,20);
+    var btn=document.getElementById('confirm');
+    btn.disabled=true; btn.textContent='بنبعت تأكيدك...';
+    fetch(SB_URL+'/rest/v1/rsvps',{
+      method:'POST',
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify({invitation_id:INVITE_ID,guest_name:nm.slice(0,80),
+        attendance: yes?'attending':'declined', companions: yes?Math.min(guests,10):0, phone: phone||null})
+    }).then(function(r){
+      if(!r.ok) throw new Error('http '+r.status);
+      rsvp.classList.add('done');
+      rsvp.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+    }).catch(function(){
+      toast('التأكيد مروحش.. جرّب تاني');
+      btn.disabled=false; btn.textContent='تأكيد الحضور';
+    });
   });
 
   /* ---------- calendar (.ics) ---------- */
