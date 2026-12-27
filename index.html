@@ -332,7 +332,7 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
   color:var(--gold);font-family:'El Messiri',serif;font-size:14px;text-decoration:none;
   backdrop-filter:blur(10px);box-shadow:0 14px 34px -14px rgba(0,0,0,.95)}
 .ex-fab i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:block}
-@media(max-width:900px){.ex-fab{display:inline-flex}}
+
 </style>
 <style>
 .cmp-wrap{margin-top:36px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.015)}
@@ -373,6 +373,66 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
 .privacy li{position:relative;padding-right:20px;color:var(--muted);font-size:14.5px;line-height:1.85}
 .privacy li::before{content:"✓";position:absolute;right:0;top:0;color:var(--gold);font-size:13px}
 @media(max-width:640px){.privacy{padding:18px 16px}.privacy li{font-size:13.5px;line-height:1.9}}
+</style>
+<style>
+/* ===== كتالوج التصميمات — كتاب 3D ===== */
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 24px}
+@media(max-width:520px){.cat-tabs button{font-size:12.5px;padding:8px 13px}}
+.cat-tabs button{font-family:'El Messiri',serif;font-size:14px;padding:9px 18px;border-radius:999px;
+  border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;transition:.25s}
+.cat-tabs button[aria-selected="true"]{color:#0B0A09;background:var(--gold);border-color:var(--gold);font-weight:700}
+.book-wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
+.book{perspective:1800px;width:min(100%,420px);aspect-ratio:4/5;position:relative;cursor:grab;touch-action:pan-y}
+.book:active{cursor:grabbing}
+.book:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:18px}
+.leaf{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform-origin:right center;
+  transition:transform .72s cubic-bezier(.4,0,.2,1)}
+.leaf.flip{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;
+  overflow:hidden;border:1px solid var(--line2);background:#0F0D0B;box-shadow:0 30px 70px -34px #000}
+.face.back{transform:rotateY(180deg)}
+.book::after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.75),transparent 45%);opacity:0;transition:opacity .36s}
+.book.turning::after{opacity:1;transition:opacity .36s .18s}
+.ds{display:flex;flex-direction:column;height:100%}
+.ds-img{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
+.ds-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ds-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(11,10,9,.92))}
+.ds-occ{position:absolute;top:12px;right:12px;z-index:2;font-size:11.5px;padding:5px 11px;border-radius:999px;
+  background:rgba(11,10,9,.72);border:1px solid var(--line2);color:var(--gold);backdrop-filter:blur(6px)}
+.ds-body{padding:16px 16px 18px;background:#0F0D0B}
+.ds-body h3{margin:0 0 4px;font-family:'El Messiri',serif;font-size:19px;color:#F0E5D3}
+.ds-mood{margin:0 0 8px;font-size:12px;color:var(--gold)}
+.ds-desc{margin:0 0 14px;font-size:13px;line-height:1.85;color:var(--muted)}
+.ds-acts{display:flex;gap:8px}
+.ds-acts .btn{flex:1;justify-content:center;font-size:13px;padding:11px 12px}
+.ds-cover{background:radial-gradient(120% 90% at 50% 0%,#1B1610,#0B0A09 65%);display:grid;place-items:center;padding:22px;height:100%}
+.cv{text-align:center;max-width:300px}
+.cv svg{width:40px;height:40px;color:var(--gold);margin-bottom:14px}
+.cv-k{margin:0;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.cv h3{margin:6px 0 4px;font-family:'El Messiri',serif;font-size:26px;color:var(--gold)}
+.cv-n{margin:0 0 18px;font-size:13px;color:var(--muted)}
+.cv-h{margin:0 0 14px;font-size:13px;line-height:1.9;color:#DCD0BE}
+.cv-note{margin:0;font-size:11.5px;color:#6d635a;border-top:1px solid rgba(232,201,122,.18);padding-top:12px}
+.book-bar{display:flex;align-items:center;gap:16px}
+.bk-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:rgba(20,18,16,.9);
+  color:var(--gold);font-size:20px;line-height:1;cursor:pointer;transition:.2s}
+.bk-btn:hover:not(:disabled){background:var(--gold);color:#0B0A09}
+.bk-btn:disabled{opacity:.3;cursor:default}
+.pg-no{font-family:'El Messiri',serif;font-size:14px;color:var(--muted);min-width:64px;text-align:center}
+.book-hint{margin:0;font-size:12px;color:#6d635a}
+.cat-grid{display:none;grid-template-columns:1fr;gap:14px}
+.cat-grid .card{padding:0;overflow:hidden}
+@media(max-width:340px){
+  .book-wrap{display:none}
+  .cat-grid{display:grid}
+}
+@media(prefers-reduced-motion:reduce){
+  .book-wrap{display:none}
+  .cat-grid{display:grid}
+  .leaf{transition:none}
+}
+@media(min-width:760px){ .book{width:min(100%,440px)} }
 </style>
 </head>
 <body>
@@ -453,37 +513,26 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
 <section class="section line" id="samples">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker">الأمثلة</div>
-      <h2>جرّب التجارب بنفسك</h2>
-      <p>مش صور ثابتة — دوس على أي تجربة وهتفتح لوحدها في تاب جديد: افتح الباب، اقرأ الرسالة، وأكّد حضورك.</p>
+      <div class="kicker">التصميمات</div>
+      <h2>اقلب الكتاب واختار تصميمك</h2>
+      <p>كل تصميم بيشتغل مع أي باقة — <b style="color:var(--gold);font-weight:600">التصميم مش الباقة</b>. اقلب الصفحات، شوف المثال كامل، وبعدها اختار.</p>
     </div>
-    <div class="grid3">
-      <a class="card ex" href="examples/wedding/" target="_blank" rel="noopener">
-        <div class="ex-th"><img src="assets/img/ex-wedding.jpg" alt="دعوة فرح — ليلة عمر" width="900" height="620" loading="lazy"></div>
-        <div class="card-meta">
-          <div class="row"><h3>ليلة عمر — دعوة فرح</h3></div>
-          <small>بابين بيتفتحوا بالضغط، تفاصيل الليلة والعد التنازلي، وتأكيد حضور.</small>
-          <span class="ex-go">استكشف التجربة</span>
+    <div class="cat-tabs" id="catTabs" role="tablist" aria-label="نوع المناسبة"></div>
+    <div class="book-wrap" id="bookWrap">
+      <div class="book" id="book" tabindex="0" aria-label="كتالوج التصميمات — استخدم الأسهم أو اسحب">
+        <div class="leaf" id="leaf">
+          <div class="face front" id="faceFront"></div>
+          <div class="face back" id="faceBack"></div>
         </div>
-      </a>
-      <a class="card ex" href="examples/birthday/" target="_blank" rel="noopener">
-        <div class="ex-th"><img src="assets/img/ex-birthday.jpg" alt="هدية عيد ميلاد — إلى ماما" width="900" height="620" loading="lazy"></div>
-        <div class="card-meta">
-          <div class="row"><h3>إلى ماما — هدية عيد ميلاد</h3></div>
-          <small>ظرف بختم شمعي بيتفتح، رسالة من القلب، صور، ونغمة هادية.</small>
-          <span class="ex-go">استكشف التجربة</span>
-        </div>
-      </a>
-      <a class="card ex" href="examples/memories/" target="_blank" rel="noopener">
-        <div class="ex-th"><img src="assets/img/ex-memories.jpg" alt="ألبوم ذكريات — حكايتنا" width="900" height="620" loading="lazy"></div>
-        <div class="card-meta">
-          <div class="row"><h3>حكايتنا — ألبوم ذكريات</h3></div>
-          <small>خط زمني بيتحرك معاك، ألبوم صور بيتوسّع، ورسالة بتتفرد.</small>
-          <span class="ex-go">استكشف التجربة</span>
-        </div>
-      </a>
+      </div>
+      <div class="book-bar">
+        <button class="bk-btn" id="prevPg" type="button" aria-label="الصفحة السابقة">›</button>
+        <span class="pg-no" id="pgNo">١ / ٣</span>
+        <button class="bk-btn" id="nextPg" type="button" aria-label="الصفحة التالية">‹</button>
+      </div>
+      <p class="book-hint">اسحب بإيدك أو استخدم الأسهم</p>
     </div>
-    <p class="ex-note">كل تجربة صفحة لوحدها، وبتفتح في تاب جديد.</p>
+    <div class="cat-grid" id="catGrid"></div>
   </div>
 </section>
 
@@ -763,6 +812,152 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
     } else { fallback(); ok(); }
   });
 </script>
-<a class="ex-fab" href="#samples"><i></i> شوف الأمثلة</a>
+<script src="assets/js/catalog.js"></script>
+<script>
+(function(){
+  "use strict";
+  var D = (window.DESIGNS||[]).slice(), OCC = window.OCCASIONS||[];
+  var tabs=document.getElementById('catTabs'), book=document.getElementById('book'),
+      leaf=document.getElementById('leaf'), front=document.getElementById('faceFront'),
+      back=document.getElementById('faceBack'), pgNo=document.getElementById('pgNo'),
+      prev=document.getElementById('prevPg'), next=document.getElementById('nextPg'),
+      grid=document.getElementById('catGrid'), wrap=document.getElementById('bookWrap');
+  if(!tabs||!D.length) return;
+  var occ = OCC.length ? OCC[0].id : 'all', list=[], i=0, busy=false;
+
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d];});}
+
+  function soonHTML(occLabel){
+    return '<div class="ds ds-cover"><div class="cv"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14c7.5 16 13.5 22 30 27-16.5 5-22.5 11-30 27-7.5-16-13.5-22-30-27 16.5-5 22.5-11 30-27Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>'+
+      '<p class="cv-k">'+esc(occLabel)+'</p><h3>بنجهّز التصميمات</h3>'+
+      '<p class="cv-h">التصميمات دي لسه بتترسم. لو محتاجها دلوقتي، كلّمنا وهنعملك واحدة على مزاجك.</p>'+
+      '<a class="btn btn-gold" href="#order" style="display:inline-flex;margin-top:6px">كلّمنا على واتساب</a></div></div>';
+  }
+  function coverHTML(occLabel, n){
+    return '<div class="ds ds-cover"><div class="cv"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14c7.5 16 13.5 22 30 27-16.5 5-22.5 11-30 27-7.5-16-13.5-22-30-27 16.5-5 22.5-11 30-27Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>'+
+      '<p class="cv-k">كتالوج مناسبة</p><h3>'+esc(occLabel)+'</h3>'+
+      '<p class="cv-n">'+ar(n)+' تصميم</p>'+
+      '<p class="cv-h">اقلب الصفحة عشان تشوف التصميم كامل، وتقدر تختاره وتكمّل طلبك في دقيقة.</p>'+
+      '<p class="cv-note">كل تصميم بيشتغل مع أي باقة — التصميم مش الباقة.</p></div></div>';
+  }
+  function cardHTML(d){
+    var occName=(OCC.filter(function(o){return o.id===d.occasion;})[0]||{}).label||'';
+    return '<div class="ds"><div class="ds-img">'+
+      '<span class="ds-occ">'+esc(occName)+'</span>'+
+      '<img src="'+esc(d.img)+'" alt="'+esc(d.alt||d.title)+'" loading="lazy" decoding="async">'+
+      '</div><div class="ds-body">'+
+      '<h3>'+esc(d.title)+'</h3>'+
+      '<p class="ds-mood">'+esc(d.mood||'')+'</p>'+
+      '<p class="ds-desc">'+esc(d.desc||'')+'</p>'+
+      '<div class="ds-acts">'+
+      '<a class="btn btn-line" href="'+esc(d.href)+'" target="_blank" rel="noopener" data-view="1">شاهد المثال كامل</a>'+
+      '<button class="btn btn-gold" type="button" data-pick="'+esc(d.id)+'">اختار التصميم ده</button>'+
+      '</div></div></div>';
+  }
+  function fill(el,d){
+    if(!d) return;
+    if(d.__cover) el.innerHTML = coverHTML(d.occLabel, d.n);
+    else if(d.__soon) el.innerHTML = soonHTML(d.occLabel);
+    else el.innerHTML = cardHTML(d);
+  }
+  function pages(){
+    var lbl=(OCC.filter(function(o){return o.id===occ;})[0]||{}).label||'كل التصميمات';
+    if(!list.length) return [{__soon:true, occLabel:lbl}];
+    return [{__cover:true, occLabel:lbl, n:list.length}].concat(list);
+  }
+
+  function paint(){
+    var P=pages();
+    if(i<0) i=0; if(i>P.length-1) i=P.length-1;
+    fill(front, P[i]);
+    pgNo.textContent = ar(i+1)+' / '+ar(P.length);
+    prev.disabled = i===0; next.disabled = i===P.length-1;
+  }
+  function setList(){
+    list = D.filter(function(d){ return occ==='all' || d.occasion===occ; });
+    i=0; paint();
+    grid.innerHTML = list.map(function(d){
+      var occName=(OCC.filter(function(o){return o.id===d.occasion;})[0]||{}).label||'';
+      return '<a class="card" href="'+esc(d.href)+'" target="_blank" rel="noopener">'+
+        '<div class="ex-th"><img src="'+esc(d.img)+'" alt="'+esc(d.alt||d.title)+'" loading="lazy"></div>'+
+        '<div class="card-meta"><div class="row"><h3>'+esc(d.title)+'</h3></div>'+
+        '<small>'+esc(occName)+' · '+esc(d.mood||'')+'</small>'+
+        '<span class="ex-go">شاهد المثال كامل</span></div></a>';
+    }).join('');
+  }
+
+  function turn(dir){
+    if(busy) return;
+    var P=pages(), t = i + (dir>0?1:-1);
+    if(t<0 || t>P.length-1) return;
+    busy=true; book.classList.add('turning');
+    fill(back, P[t]);
+    leaf.classList.add('flip');
+    setTimeout(function(){
+      fill(front, P[t]);
+      leaf.style.transition='none';
+      leaf.classList.remove('flip');
+      void leaf.offsetWidth;
+      leaf.style.transition='';
+      book.classList.remove('turning');
+      i=t; pgNo.textContent = ar(i+1)+' / '+ar(P.length);
+      prev.disabled = i===0; next.disabled = i===P.length-1;
+      busy=false;
+    }, 720);
+  }
+
+  /* tabs */
+  OCC.forEach(function(o,k){
+    var b=document.createElement('button');
+    b.type='button'; b.setAttribute('role','tab'); b.textContent=o.label;
+    b.setAttribute('aria-selected', k===0 ? 'true':'false');
+    b.addEventListener('click',function(){
+      occ=o.id;
+      [].forEach.call(tabs.children,function(x){x.setAttribute('aria-selected','false');});
+      b.setAttribute('aria-selected','true');
+      setList();
+    });
+    tabs.appendChild(b);
+  });
+
+  /* controls */
+  next.addEventListener('click',function(){ turn(1); });
+  prev.addEventListener('click',function(){ turn(-1); });
+  book.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){ e.preventDefault(); turn(1); }
+    if(e.key==='ArrowRight'){ e.preventDefault(); turn(-1); }
+  });
+
+  /* swipe */
+  var x0=null, y0=null;
+  book.addEventListener('pointerdown',function(e){ x0=e.clientX; y0=e.clientY; });
+  book.addEventListener('pointerup',function(e){
+    if(x0===null) return;
+    var dx=e.clientX-x0, dy=e.clientY-y0; x0=null;
+    if(Math.abs(dx)<40 || Math.abs(dy)>Math.abs(dx)) return;
+    if(dx<0) turn(1); else turn(-1);
+  });
+  book.addEventListener('pointercancel',function(){ x0=null; });
+
+  /* اختار التصميم — مش بيقلب ولا بيقفل الصفحة */
+  document.addEventListener('click',function(e){
+    var p=e.target.closest('[data-pick]');
+    if(!p) return;
+    e.preventDefault();
+    var d=D.filter(function(x){return x.id===p.getAttribute('data-pick');})[0];
+    if(!d) return;
+    var notes=document.getElementById('notes');
+    if(notes && !notes.value.trim()) notes.value='عايز تصميم: '+d.title;
+    var order=document.getElementById('order');
+    if(order) order.scrollIntoView({behavior:'smooth',block:'start'});
+    var btn=document.getElementById('copyBtn');
+    if(btn){ btn.classList.add('ok'); var old=btn.textContent; btn.textContent='اخترنا '+d.title;
+      setTimeout(function(){ btn.classList.remove('ok'); btn.textContent=old; },2000); }
+  });
+
+  setList();
+})();
+</script>
 </body>
 </html>
