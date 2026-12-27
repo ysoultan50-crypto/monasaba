@@ -51,7 +51,7 @@
     var ph=(document.getElementById("co-phone").value||"").trim();
     if(!n||!ph){alert("اكتب اسمك ورقمك");return;}
     var lines=["طلب جديد من Rosol","الاسم: "+n,"الموبايل: "+ph,"طريقة الدفع: "+(document.getElementById("co-pay").value||"")];
-    items().forEach(function(x){lines.push("• "+x.name+" — باقة "+((window.RosolCart.PKG[x.pkg]||{}).name||x.pkg)+" × "+x.qty+" = "+money(x.price*x.qty));});
+    items().forEach(function(x){var pk=(window.RosolCart.PKG[x.pkg]||{}).name||x.pkg;lines.push("• "+x.name+(String(x.id).indexOf("package-")===0?"":" — باقة "+pk)+" × "+x.qty+" = "+money(x.price*x.qty));});
     lines.push("الإجمالي: "+money(window.RosolCart.total()));
     var nt=(document.getElementById("co-note").value||"").trim(); if(nt)lines.push("ملاحظات: "+nt);
     window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n")),"_blank");
