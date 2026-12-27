@@ -376,6 +376,7 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
 </style>
 <style>
 /* ===== كتالوج التصميمات — كتاب 3D ===== */
+#samples{scroll-margin-top:86px}
 .cat-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 24px}
 @media(max-width:520px){.cat-tabs button{font-size:12.5px;padding:8px 13px}}
 .cat-tabs button{font-family:'El Messiri',serif;font-size:14px;padding:9px 18px;border-radius:999px;
@@ -837,7 +838,7 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
   function coverHTML(occLabel, n){
     return '<div class="ds ds-cover"><div class="cv"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14c7.5 16 13.5 22 30 27-16.5 5-22.5 11-30 27-7.5-16-13.5-22-30-27 16.5-5 22.5-11 30-27Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>'+
       '<p class="cv-k">كتالوج مناسبة</p><h3>'+esc(occLabel)+'</h3>'+
-      '<p class="cv-n">'+ar(n)+' تصميم</p>'+
+      '<p class="cv-n">'+ar(n)+' '+(n===1?'تصميم':(n===2?'تصميمين':'تصاميم'))+'</p>'+
       '<p class="cv-h">اقلب الصفحة عشان تشوف التصميم كامل، وتقدر تختاره وتكمّل طلبك في دقيقة.</p>'+
       '<p class="cv-note">كل تصميم بيشتغل مع أي باقة — التصميم مش الباقة.</p></div></div>';
   }
@@ -871,7 +872,7 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
     var P=pages();
     if(i<0) i=0; if(i>P.length-1) i=P.length-1;
     fill(front, P[i]);
-    pgNo.textContent = ar(i+1)+' / '+ar(P.length);
+    pgNo.textContent = 'صفحة '+ar(i+1)+' من '+ar(P.length);
     prev.disabled = i===0; next.disabled = i===P.length-1;
   }
   function setList(){
