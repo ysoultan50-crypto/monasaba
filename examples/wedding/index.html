@@ -417,6 +417,8 @@ svg,img{display:block;max-width:100%}
   </footer>
 </main>
 
+<audio id="bgm" src="../../assets/music/wedding.mp3" loop preload="none"></audio>
+
 <button class="mus" id="mus" type="button" aria-pressed="false" aria-label="تشغيل الموسيقى">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -565,47 +567,30 @@ svg,img{display:block;max-width:100%}
     setTimeout(function(){ enter.focus(); },50);
   });
 
-  /* ---------- music (WebAudio, no files, starts only on press) ---------- */
-  var mus=document.getElementById('mus'), musT=document.getElementById('musT');
-  var ac=null,master=null,timer=null,step=0,playing=false;
-  var seq=[329.63,392.00,440.00,392.00,329.63,293.66,261.63,293.66];
-  function tone(f,t,dur,vol,type){
-    var o=ac.createOscillator(),g=ac.createGain();
-    o.type=type||'sine'; o.frequency.value=f;
-    g.gain.setValueAtTime(0.0001,t);
-    g.gain.linearRampToValueAtTime(vol,t+0.09);
-    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-    o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+0.05);
-  }
-  function stepPlay(){
-    var t=ac.currentTime+0.02;
-    tone(seq[step%seq.length],t,2.6,0.12,'sine');
-    tone(seq[step%seq.length]/2,t,3.2,0.05,'triangle');
-    if(step%4===0) tone(seq[0]/4,t,4.2,0.05,'sine');
-    step++;
-  }
-  function startMusic(){
-    if(!ac){
-      var C=window.AudioContext||window.webkitAudioContext; if(!C) return;
-      ac=new C(); master=ac.createGain(); master.gain.value=0.0001;
-      var lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1800;
-      master.connect(lp); lp.connect(ac.destination);
+  /* ---------- music: real track, off until pressed ---------- */
+  var mus=document.getElementById('mus'), musT=document.getElementById('musT'),
+      bgm=document.getElementById('bgm'), playing=false;
+  bgm.volume=0.35;
+  bgm.addEventListener('error',function(){ toast('الملف الموسيقي مش متاح دلوقتي'); });
+  mus.addEventListener('click',function(){
+    if(playing){
+      bgm.pause(); playing=false;
+      mus.classList.remove('on'); mus.setAttribute('aria-pressed','false'); musT.textContent='موسيقى';
+    } else {
+      var pr=bgm.play();
+      if(pr&&pr.then){
+        pr.then(function(){
+          playing=true; mus.classList.add('on'); mus.setAttribute('aria-pressed','true'); musT.textContent='إيقاف';
+        }).catch(function(){ toast('الموسيقى مش متاحة دلوقتي'); });
+      } else {
+        playing=true; mus.classList.add('on'); mus.setAttribute('aria-pressed','true'); musT.textContent='إيقاف';
+      }
     }
-    if(ac.state==='suspended') ac.resume();
-    master.gain.cancelScheduledValues(ac.currentTime);
-    master.gain.setValueAtTime(master.gain.value,ac.currentTime);
-    master.gain.linearRampToValueAtTime(0.5,ac.currentTime+1.4);
-    stepPlay(); timer=setInterval(stepPlay,1650);
-    playing=true; mus.classList.add('on'); mus.setAttribute('aria-pressed','true'); musT.textContent='إيقاف';
-  }
-  function stopMusic(){
-    clearInterval(timer); timer=null; playing=false;
-    if(master&&ac){ master.gain.cancelScheduledValues(ac.currentTime);
-      master.gain.setValueAtTime(master.gain.value,ac.currentTime);
-      master.gain.linearRampToValueAtTime(0.0001,ac.currentTime+0.5); }
-    mus.classList.remove('on'); mus.setAttribute('aria-pressed','false'); musT.textContent='موسيقى';
-  }
-  mus.addEventListener('click',function(){ playing?stopMusic():startMusic(); });
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden&&playing){ bgm.pause(); }
+    else if(!document.hidden&&playing){ bgm.play().catch(function(){}); }
+  });
 })();
 </script>
 </body>
