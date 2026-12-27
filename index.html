@@ -298,7 +298,8 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
 
 <style>
 /* ===== gallery of live examples (added) ===== */
-.card.ex{display:block;text-decoration:none;color:inherit;overflow:hidden;padding:0}
+.card.ex{display:flex;flex-direction:column;text-decoration:none;color:inherit;overflow:hidden;padding:0}
+.card.ex .card-meta{display:flex;flex-direction:column;flex:1}
 .card.ex .card-meta{padding:16px 18px 18px}
 .card.ex h3{font-size:18px;margin:0}
 .card.ex small{color:#93887C;font-size:12.5px;line-height:1.9;margin-top:8px}
@@ -309,12 +310,22 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
 .card.ex:hover .ex-th img{transform:scale(1.03)}
 .ex-th::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(8,8,8,0) 58%,rgba(8,8,8,.6) 100%)}
-.ex-go{display:inline-flex;align-items:center;gap:7px;margin-top:12px;color:var(--gold);
+.ex-go{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:14px;align-self:flex-start;color:var(--gold);
   font-family:'El Messiri',serif;font-size:14px;border-bottom:1px solid var(--line2);padding-bottom:2px}
 .ex-go::after{content:"↗";font-family:'Almarai',sans-serif;font-size:13px;opacity:.9}
 .card.ex:hover .ex-go{border-color:var(--gold)}
 .ex-note{text-align:center;color:#8F8478;font-size:12.5px;margin:22px 0 0}
 @media(max-width:900px){.ex-th{aspect-ratio:16/9}}
+</style>
+
+<style>
+/* ===== floating shortcut to the examples (mobile only) ===== */
+.ex-fab{position:fixed;inset-inline-end:14px;bottom:86px;z-index:45;display:none;align-items:center;gap:8px;
+  padding:12px 18px;border-radius:999px;border:1px solid var(--line2);background:rgba(20,18,16,.94);
+  color:var(--gold);font-family:'El Messiri',serif;font-size:14px;text-decoration:none;
+  backdrop-filter:blur(10px);box-shadow:0 14px 34px -14px rgba(0,0,0,.95)}
+.ex-fab i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:block}
+@media(max-width:900px){.ex-fab{display:inline-flex}}
 </style>
 </head>
 <body>
@@ -648,5 +659,6 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
     window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
   });
 </script>
+<a class="ex-fab" href="#samples"><i></i> شوف الأمثلة</a>
 </body>
 </html>
