@@ -114,7 +114,7 @@ h2.sec:after{content:"";display:block;width:64px;height:1px;margin-top:14px;back
 .badge.gold{background:rgba(201,162,74,.10);border-color:rgba(201,162,74,.45);color:var(--gold2)}
 .btn-ghost{background:transparent;border:1px solid rgba(201,162,74,.38);color:var(--ink)}
 .btn-ghost:hover{background:rgba(201,162,74,.08)}
-.btn-dark{background:#F3EADA;color:#14110C}
+.btn-dark{background:linear-gradient(180deg,#F1D9A6,#C9A24A);color:#14110C;border-color:transparent}
 .btn-gold{background:linear-gradient(180deg,#D9BC77,#C9A24A);color:#141008;box-shadow:0 12px 28px rgba(201,162,74,.18)}
 .btn-line{border-color:rgba(201,162,74,.45);color:#F3EADA}
 .step,.pkg-opt,.cart-total,.pv-side{background:var(--card)}
