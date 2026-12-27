@@ -71,12 +71,12 @@ async function load(){
     body:JSON.stringify({p_token:token})
   });
   if(!r.ok){ $("msg").textContent="مش قادرين نجيب الردود ("+r.status+")"; return; }
-  const rows = await r.json();
+  const rows = (await r.json()).filter(x => !/تجريبي|test/i.test(x.guest_name||""));
   if(!rows.length){ $("msg").textContent="لسه مفيش ردود."; }
   let yes=0,no=0,ppl=0;
   $("rows").innerHTML = rows.map(x=>{
     if(x.attendance==="attending"){yes++;ppl+=x.companions;} else {no++;}
-    const t=new Date(x.created_at).toLocaleString("ar-EG",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+    const t=new Date(x.created_at).toLocaleString("ar-EG",{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"});
     return "<tr><td>"+esc(x.guest_name)+"</td><td class='"+(x.attendance==="attending"?"yes":"no")+"'>"+
       (x.attendance==="attending"?"جاي":"معتذر")+"</td><td>"+(x.attendance==="attending"?(x.companions+1):"—")+
       "</td><td dir='ltr'>"+esc(x.phone||"—")+"</td><td>"+t+"</td></tr>";
