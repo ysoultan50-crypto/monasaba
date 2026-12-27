@@ -295,6 +295,27 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
 @media(max-width:960px){.occ .o{flex:0 0 calc(50% - 7px)}.occ .o:last-child{flex:0 0 100%}}
 
 </style>
+
+<style>
+/* ===== gallery of live examples (added) ===== */
+.card.ex{display:block;text-decoration:none;color:inherit;overflow:hidden;padding:0}
+.card.ex .card-meta{padding:16px 18px 18px}
+.card.ex h3{font-size:18px;margin:0}
+.card.ex small{color:#93887C;font-size:12.5px;line-height:1.9;margin-top:8px}
+.ex-th{position:relative;aspect-ratio:16/10;overflow:hidden;background:#080808;
+  border-bottom:1px solid var(--line)}
+.ex-th img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;
+  transition:transform .5s ease}
+.card.ex:hover .ex-th img{transform:scale(1.03)}
+.ex-th::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,8,8,0) 58%,rgba(8,8,8,.6) 100%)}
+.ex-go{display:inline-flex;align-items:center;gap:7px;margin-top:12px;color:var(--gold);
+  font-family:'El Messiri',serif;font-size:14px;border-bottom:1px solid var(--line2);padding-bottom:2px}
+.ex-go::after{content:"↗";font-family:'Almarai',sans-serif;font-size:13px;opacity:.9}
+.card.ex:hover .ex-go{border-color:var(--gold)}
+.ex-note{text-align:center;color:#8F8478;font-size:12.5px;margin:22px 0 0}
+@media(max-width:900px){.ex-th{aspect-ratio:16/9}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -375,63 +396,38 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker">الأمثلة</div>
-      <h2>كل مناسبة ليها صفحتها</h2>
-      <p>اللون والخط والكلام بيتغيّروا مع المناسبة. اللي بيفضل ثابت: الصفحة بتفتح بسرعة، وشكلها حلو على أي موبايل.</p>
+      <h2>جرّب التجارب بنفسك</h2>
+      <p>مش صور ثابتة — دوس على أي تجربة وهتفتح لوحدها في تاب جديد: افتح الباب، اقرأ الرسالة، وأكّد حضورك.</p>
     </div>
     <div class="grid3">
-      <article class="card">
-        <div class="th warm">
-          <div class="t-top"><i></i> مناسبة</div>
-          <div class="t-photo"><svg><use href="#i-heart"/></svg></div>
-          <div class="t-body">
-            <div class="t-k">صفحة هدية</div>
-            <div class="t-title">عيد ميلاد ماما</div>
-            <div class="t-rule"></div>
-            <div class="t-sub">صور · كلام من القلب · أغنية</div>
-            <div class="t-btn">افتح الهدية</div>
-          </div>
-        </div>
+      <a class="card ex" href="examples/wedding/" target="_blank" rel="noopener">
+        <div class="ex-th"><img src="assets/img/ex-wedding.jpg" alt="دعوة فرح — ليلة عمر" width="900" height="620" loading="lazy"></div>
         <div class="card-meta">
-          <div class="row"><h3>صفحة هدية — عيد ميلاد</h3><div class="price">٥٠٠ ج.م</div></div>
-          <small>تفضل معاها بعد ما الهدية تتنسي</small>
+          <div class="row"><h3>ليلة عمر — دعوة فرح</h3></div>
+          <small>بابين بيتفتحوا بالضغط، تفاصيل الليلة والعد التنازلي، وتأكيد حضور.</small>
+          <span class="ex-go">استكشف التجربة</span>
         </div>
-      </article>
-      <article class="card">
-        <div class="th rose">
-          <div class="t-top"><i></i> مناسبة</div>
-          <div class="t-photo"><svg><use href="#i-orn"/></svg></div>
-          <div class="t-body">
-            <div class="t-k">صفحة هدية</div>
-            <div class="t-title">تخرج ريم</div>
-            <div class="t-rule"></div>
-            <div class="t-sub">شكر لكل اللي وقفوا معاها</div>
-            <div class="t-btn">شوف الصفحة</div>
-          </div>
-        </div>
+      </a>
+      <a class="card ex" href="examples/birthday/" target="_blank" rel="noopener">
+        <div class="ex-th"><img src="assets/img/ex-birthday.jpg" alt="هدية عيد ميلاد — إلى ماما" width="900" height="620" loading="lazy"></div>
         <div class="card-meta">
-          <div class="row"><h3>صفحة هدية — تخرج</h3><div class="price">٥٠٠ ج.م</div></div>
-          <small>تتبعت لكل العيلة في يوم واحد</small>
+          <div class="row"><h3>إلى ماما — هدية عيد ميلاد</h3></div>
+          <small>ظرف بختم شمعي بيتفتح، رسالة من القلب، صور، ونغمة هادية.</small>
+          <span class="ex-go">استكشف التجربة</span>
         </div>
-      </article>
-      <article class="card">
-        <div class="th deep">
-          <div class="t-top"><i></i> مناسبة</div>
-          <div class="t-photo"><svg><use href="#i-orn"/></svg></div>
-          <div class="t-body">
-            <div class="t-k">دعوة فرح</div>
-            <div class="t-title">ليلى و كريم</div>
-            <div class="t-rule"></div>
-            <div class="t-sub">٢٠ أبريل ٢٠٢٧ · فندق الماريوت</div>
-            <div class="t-btn">تفاصيل الدعوة</div>
-          </div>
-        </div>
+      </a>
+      <a class="card ex" href="examples/memories/" target="_blank" rel="noopener">
+        <div class="ex-th"><img src="assets/img/ex-memories.jpg" alt="ألبوم ذكريات — حكايتنا" width="900" height="620" loading="lazy"></div>
         <div class="card-meta">
-          <div class="row"><h3>دعوة فرح</h3><div class="price">٣٠٠ ج.م</div></div>
-          <small>دعوة واحدة، تتبعت للمدعوين كلهم</small>
+          <div class="row"><h3>حكايتنا — ألبوم ذكريات</h3></div>
+          <small>خط زمني بيتحرك معاك، ألبوم صور بيتوسّع، ورسالة بتتفرد.</small>
+          <span class="ex-go">استكشف التجربة</span>
         </div>
-      </article>
+      </a>
     </div>
-  </section>
+    <p class="ex-note">كل تجربة صفحة لوحدها، وبتفتح في تاب جديد.</p>
+  </div>
+</section>
 
 <section class="section line" id="how">
   <div class="wrap">
