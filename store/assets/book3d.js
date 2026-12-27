@@ -18,11 +18,11 @@
 
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-  camera.position.set(0, 1.0, 4.25);
+  camera.position.set(0, 0.85, 4.9);
   camera.lookAt(0, 0.05, 0);
 
-  scene.add(new THREE.AmbientLight(0xfff0d8, 0.72));
-  var key = new THREE.DirectionalLight(0xffe8c0, 1.05);
+  scene.add(new THREE.AmbientLight(0xffe9cf, 0.98));
+  var key = new THREE.DirectionalLight(0xffe8c0, 1.22);
   key.position.set(2.6, 4.2, 3.4);
   key.castShadow = true;
   key.shadow.mapSize.set(isMobile ? 512 : 1024, isMobile ? 512 : 1024);
@@ -31,7 +31,7 @@
   key.shadow.camera.top = 4; key.shadow.camera.bottom = -4;
   key.shadow.bias = -0.0007;
   scene.add(key);
-  var rim = new THREE.DirectionalLight(0xc9a24a, 0.35);
+  var rim = new THREE.DirectionalLight(0xc8956c, 0.55);
   rim.position.set(-3, 2, -2);
   scene.add(rim);
 
@@ -65,6 +65,16 @@
   blockR.position.set(W / 2 + 0.01, 0, -0.03); blockR.castShadow = true; blockR.receiveShadow = true;
   book.add(blockR);
 
+
+  // gilt fore-edges (gold page gilding) — reads as an expensive bound book
+  var gildMat = new THREE.MeshStandardMaterial({ color: 0xC9A24A, metalness: 0.9, roughness: 0.32 });
+  [-1, 1].forEach(function (s) {
+    var gild = new THREE.Mesh(new THREE.BoxGeometry(0.035, H, 0.075), gildMat);
+    gild.position.set(s * (W + 0.017), 0, -0.028);
+    gild.castShadow = false; gild.receiveShadow = true;
+    book.add(gild);
+  });
+
   // ---------- pages ----------
   var P = window.ROSOL_PRODUCTS || [], C = window.ROSOL_CATS || {};
   var order = Object.keys(C), byCat = {};
@@ -92,8 +102,12 @@
   function drawPage(p) {
     var cv = document.createElement("canvas"); cv.width = TW; cv.height = TH;
     var c = cv.getContext("2d"), rects = [];
-    c.fillStyle = "#F3EADA"; c.fillRect(0, 0, TW, TH);
+    c.fillStyle = "#EDE3D0"; c.fillRect(0, 0, TW, TH);
     c.strokeStyle = "rgba(201,162,74,0.55)"; c.lineWidth = 3; c.strokeRect(2, 2, TW - 4, TH - 4);
+    var vg = c.createLinearGradient(0, 0, TW, 0);
+    vg.addColorStop(0, "rgba(90,72,44,0.16)"); vg.addColorStop(0.18, "rgba(120,100,66,0.03)");
+    vg.addColorStop(0.82, "rgba(120,100,66,0.03)"); vg.addColorStop(1, "rgba(90,72,44,0.10)");
+    c.fillStyle = vg; c.fillRect(0, 0, TW, TH);
     c.textAlign = "center"; c.direction = "rtl";
     var font = "600 30px 'El Messiri', 'Segoe UI', sans-serif";
     c.fillStyle = "#D9BC77"; c.font = font;
@@ -213,7 +227,7 @@
   }
   var coverGroup = new THREE.Group();
   coverGroup.position.set(0, 0, 0.05);
-  var coverFace = new THREE.Mesh(new THREE.PlaneGeometry(cw, ch), new THREE.MeshStandardMaterial({ map: coverTexture(), roughness: 0.5, metalness: 0.25 }));
+  var coverFace = new THREE.Mesh(new THREE.PlaneGeometry(cw, ch), new THREE.MeshStandardMaterial({ map: coverTexture(), roughness: 0.42, metalness: 0.38 }));
   coverFace.position.set(cw / 2, 0, 0.002);
   coverFace.castShadow = true;
   var coverBack = new THREE.Mesh(new THREE.PlaneGeometry(cw, ch), new THREE.MeshStandardMaterial({ color: 0x0f0d09, roughness: 0.6 }));
@@ -266,8 +280,8 @@
       var x = baseGeo[i * 3], y = baseGeo[i * 3 + 1];
       var u = (x + W / 2) / W;                       // 0 at spine side of the sheet
       var bend = Math.sin(u * Math.PI) * Math.sin(prog * Math.PI);
-      pos.setZ(i, bend * 0.26);
-      pos.setY(i, y - bend * 0.05);
+      pos.setZ(i, bend * 0.15);
+      pos.setY(i, y - bend * 0.03);
     }
     pos.needsUpdate = true;
   }
@@ -291,7 +305,7 @@
     idx = ni; setSpread();
   }
 
-  var camTarget = { z: 4.25, y: 1.0 };
+  var camTarget = { z: 4.9, y: 0.85 };
   function zoomTo(z, y) { camTarget.z = z; camTarget.y = y; }
   var clock = new THREE.Clock();
   function animate() {
@@ -316,10 +330,8 @@
       var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;   // easeInOutQuad
       turnGroup.rotation.y = (tDir > 0 ? -Math.PI : 0) * (tDir > 0 ? e : 1 - e);
       curl(Math.min(1, Math.max(0, p)));
-      var dip = Math.sin(Math.min(1, p) * Math.PI);
-      turnFront.material.opacity = 1 - 0.22 * dip;
-      turnBack.material.opacity = 1 - 0.22 * dip;
-      turnFront.material.transparent = turnBack.material.transparent = true;
+      turnFront.material.opacity = 1; turnBack.material.opacity = 1;
+      turnFront.material.transparent = turnBack.material.transparent = false;
       if (p >= 1) { turning = false; turnGroup.visible = false; saveState(); }
     }
     renderer.render(scene, camera);
@@ -333,11 +345,11 @@
     camera.aspect = w / h;
     var narrow = w / h < 1.05;
     if (narrow) {
-      camera.position.set(0, 0.85, 2.95);
+      camera.position.set(0, 0.75, 3.55);
       book.position.x = -(W / 2 + 0.01);
       staticL.visible = false;
     } else {
-      camera.position.set(0, 1.0, 4.25);
+      camera.position.set(0, 0.85, 4.9);
       book.position.x = 0;
     }
     camera.lookAt(0, 0.05, 0);
@@ -442,17 +454,26 @@
   function jumpToCat(cat) {
     for (var i = 0; i < pages.length; i++) {
       if (pages[i].t === "designs" && pages[i].cat === cat) {
-        zoomTo(3.85, 0.9);
+        zoomTo(4.55, 0.80);
         idx = Math.floor(i / 2);
         turning = false; turnGroup.visible = false;
         setSpread(); saveState();
-        setTimeout(function () { zoomTo(4.2, 0.98); }, 700);
+        setTimeout(function () { zoomTo(4.9, 0.85); }, 700);
         return;
       }
     }
   }
   function saveState() { try { sessionStorage.setItem("rosol_book_spread", String(idx)); sessionStorage.setItem("rosol_book_open", opened ? "1" : "0"); } catch (e) {} }
-  window.RosolBook3DNav = { jumpToCat: jumpToCat, toIndex: function () { zoomTo(4.25, 1.0); var d = idx > 0 ? -1 : 1; (function s() { if (idx === 0) { saveState(); return; } startTurn(-1); setTimeout(s, TURN * 1000 + 40); })(); }, open: openCover };
+  function dockTabs() {
+    var tb = document.getElementById("bktabs"); if (!tb) return;
+    var r = canvas.getBoundingClientRect(), pr = (tb.offsetParent || document.body).getBoundingClientRect();
+    if (!r.width) return;
+    tb.style.insetInlineStart = "auto"; tb.style.right = "auto";
+    tb.style.left = Math.round(r.left - pr.left + r.width * 0.845) + "px";
+  }
+  window.addEventListener("resize", dockTabs);
+  setInterval(dockTabs, 800);
+  window.RosolBook3DNav = { jumpToCat: jumpToCat, toIndex: function () { zoomTo(4.9, 0.85); var d = idx > 0 ? -1 : 1; (function s() { if (idx === 0) { saveState(); return; } startTurn(-1); setTimeout(s, TURN * 1000 + 40); })(); }, open: openCover };
   try {
     if (sessionStorage.getItem("rosol_book_open") === "1") { openCover(); coverAnim = 1; coverGroup.visible = false; coverGroup.rotation.y = -Math.PI * 0.985; }
     var sv = parseInt(sessionStorage.getItem("rosol_book_spread") || "0", 10);
