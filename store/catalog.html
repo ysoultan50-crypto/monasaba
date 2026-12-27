@@ -67,7 +67,7 @@
   function pageAt(spread,side){ return pages[spread*2+side]||{t:"blank"}; }
 
   function card(p){
-    return '<a class="bkc" href="product.html?id='+p.id+'"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy" decoding="async">'
+    return '<a class="bkc" href="preview.html?id='+p.id+'"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy" decoding="async">'
       +'<div class="nm">'+p.name+'</div><div class="pr">من 300 ج.م</div></a>';
   }
   function renderPage(pgEl, p, side){
