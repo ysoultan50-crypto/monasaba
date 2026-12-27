@@ -189,3 +189,192 @@ window.DESIGN = {
 
 return window.DESIGN;
 })();
+
+/* wedding-countdown */
+window.DESIGNS_ALL["wedding-countdown"]=(function(){
+window.DESIGN = {
+  look: {
+    title: "العد التنازلي",
+    vars: { "--bg":"#080706","--ink":"#F4E9D8","--muted":"#B5A288","--accent":"#E4BE7B","--accent2":"#3E5C4B",
+            "--card":"#F8F1E4","--cardInk":"#241D15","--radius":"6px","--font":"'El Messiri',serif" },
+    motion: "fade", grain: true
+  },
+  data: {
+    title: "بعد لحظات",
+    sub: "الليلة اللي استنيناها سنين.",
+    hint: "استنى..",
+    messageTitle: "قبل ما نوصل",
+    body: [
+      "كل حاجة كانت مستنية اللحظة دي.",
+      "من أول كلمة، لحد آخر رقصة الليلة.",
+      "شكرًا إنك جاي تشاركنا."
+    ],
+    sign: "— العروسين",
+    photos: [
+      { src:"../../assets/img/ex/41608250.webp", alt:"تفاصيل", title:"الليلة", date:"٢٠٢٧" },
+      { src:"../../assets/img/ex/36799066.webp", alt:"لمة", title:"لمة العيلة", date:"٢٠٢٦" },
+      { src:"../../assets/img/ex/41548304.webp", alt:"بحر", title:"بعد الفرح", date:"٢٠٢٧" }
+    ],
+    text: "اطفّي الشمعة واطلب أمنية للعروسين.",
+    cta: "اطفّي الشمعة",
+    cta2: "يلا"
+  },
+  sections: ["countdown","message","photos","wish","final"],
+  final: { title: "عقبال عندكم", sub: "وكل سنة وإنتوا مع بعض." }
+};
+
+return window.DESIGN;
+})();
+
+/* wedding-curtain */
+window.DESIGNS_ALL["wedding-curtain"]=(function(){
+window.DESIGN = {
+  look: {
+    title: "الستارة",
+    vars: { "--bg":"#120A0B","--ink":"#FFF3E8","--muted":"#C8AFA6","--accent":"#E4BE7B","--accent2":"#8E2F3A",
+            "--card":"#FAF2E6","--cardInk":"#2A1D16","--radius":"10px","--font":"'El Messiri',serif" },
+    motion: "fade", grain: true
+  },
+  data: {
+    kicker: "الستارة هتتفتح على حاجة واحدة",
+    title: "ليلتنا",
+    sub: "خد نفسك.. العرض بيبدأ دلوقتي.",
+    hint: "دوس والستارة تتفتح",
+    messageTitle: "كلمة صغيرة",
+    body: [
+      "الفرح مش بس الليلة، الفرح إننا لقينا بعض.",
+      "وإن في ناس زيك مستنية تشاركنا.",
+      "الليلة دي بتبدأ بوجودك."
+    ],
+    sign: "— العروسين",
+    photos: [
+      { src:"../../assets/img/ex/9035381.webp", alt:"حضن", title:"قبل الفرح", date:"٢٠٢٣" },
+      { src:"../../assets/img/ex/41608250.webp", alt:"تفاصيل", title:"الليلة", date:"٢٠٢٧" },
+      { src:"../../assets/img/ex/7872454.webp", alt:"قعدة", title:"بعد الليلة", date:"٢٠٢٧" }
+    ],
+    text: "اطفّي الشمعة واطلب أمنية للعروسين.",
+    cta: "اطفّي الشمعة",
+    cta2: "يلا"
+  },
+  sections: ["curtain","message","photos","wish","final"],
+  final: { title: "ألف مبروك", sub: "وعقبال ٥٠ سنة كمان." }
+};
+
+return window.DESIGN;
+})();
+
+/* wedding-envelope */
+window.DESIGNS_ALL["wedding-envelope"]=(function(){
+window.DESIGN = {
+  look: {
+    title: "دعوة في ظرف",
+    vars: { "--bg":"#0B0A08","--ink":"#F7EFE1","--muted":"#C0AC91","--accent":"#D9B877","--accent2":"#8E2F3A",
+            "--card":"#FBF5E8","--cardInk":"#2A2118","--radius":"8px","--font":"'El Messiri',serif" },
+    motion: "fade", grain: true
+  },
+  data: {
+    hint: "دوس على الختم",
+    letterKicker: "بسم الله نبدأ",
+    title: "فرحنا قرب",
+    sub: "اقرأ الدعوة.. ومكانك محفوظ.",
+    messageTitle: "كلمة العروسين",
+    body: [
+      "الحب مش حكاية بنحكيها، هو اللي بنعمله كل يوم.",
+      "النهاردة بنختار نكمّل بعض قدام اللي بنحبهم.",
+      "وجودك هو أحلى حاجة في الليلة."
+    ],
+    sign: "— العروسين",
+    photos: [
+      { src:"../../assets/img/ex/41608250.webp", alt:"تفاصيل فرح", title:"تفاصيل الليلة", date:"٢٠٢٧" },
+      { src:"../../assets/img/ex/9035381.webp", alt:"حضن", title:"أول لقاء", date:"٢٠٢٣" },
+      { src:"../../assets/img/ex/41548304.webp", alt:"بحر وقت الغروب", title:"آخر النهار", date:"٢٠٢٤" }
+    ],
+    text: "افتح الشمعة واطلب أمنية للعروسين.",
+    cta: "اطفّي الشمعة",
+    cta2: "يلا"
+  },
+  sections: ["envelope","message","photos","wish","final"],
+  final: { title: "عقبال عندكم", sub: "ويارب ليلة تفضل في الذاكرة سنين." }
+};
+
+return window.DESIGN;
+})();
+
+/* wedding-magazine */
+window.DESIGNS_ALL["wedding-magazine"]=(function(){
+window.DESIGN = {
+  look: {
+    title: "غلاف العدد",
+    vars: { "--bg":"#0A0908","--ink":"#F6EFE3","--muted":"#B6A691","--accent":"#E4BE7B","--accent2":"#8E2F3A",
+            "--card":"#F9F3E7","--cardInk":"#221A12","--radius":"8px","--font":"'El Messiri',serif" },
+    motion: "fade", grain: true
+  },
+  data: {
+    mast: "LUVEMORA",
+    tag: "WEDDING EDITION",
+    lines: ["عدد خاص", "قصة حب كاملة"],
+    kicker: "غلاف العدد",
+    title: "قصة السنة",
+    sub: "مجلة كاملة عن أحلى قرار خدتوه.",
+    hint: "دوس على الغلاف",
+    photo: "../../assets/img/ex/41608250.webp",
+    messageTitle: "كلمة التحرير",
+    body: [
+      "كل قصة حب بتبدأ بحاجة صغيرة: نظرة، كلمة، سلام عابر.",
+      "وقصتكم بدأت كده، ووصلت لليلة دي.",
+      "العدد ده مكتوب عنكم، وبنقدمه لكل اللي بيحبكم."
+    ],
+    sign: "— هيئة التحرير",
+    photos: [
+      { src:"../../assets/img/ex/9035381.webp", alt:"حضن", title:"صورة الغلاف", date:"٢٠٢٣" },
+      { src:"../../assets/img/ex/41608250.webp", alt:"تفاصيل", title:"تحقيق الليلة", date:"٢٠٢٧" },
+      { src:"../../assets/img/ex/36799066.webp", alt:"لمة", title:"العيلة", date:"٢٠٢٦" }
+    ],
+    text: "اطفّي الشمعة واطلب أمنية للعروسين.",
+    cta: "اطفّي الشمعة",
+    cta2: "يلا"
+  },
+  sections: ["magazine","message","photos","wish","final"],
+  final: { title: "عدد جديد كل سنة", sub: "وإنتوا غلافه على طول." }
+};
+
+return window.DESIGN;
+})();
+
+/* wedding-stars */
+window.DESIGNS_ALL["wedding-stars"]=(function(){
+window.DESIGN = {
+  look: {
+    title: "تحت النجوم",
+    vars: { "--bg":"#05070D","--ink":"#EAF0FF","--muted":"#93A2C0","--accent":"#E4BE7B","--accent2":"#9FC4FF",
+            "--card":"#F4F7FF","--cardInk":"#101A2C","--radius":"14px","--font":"'El Messiri',serif" },
+    motion: "fade", grain: false
+  },
+  data: {
+    kicker: "ليلة صافية",
+    title: "تحت النجوم",
+    sub: "دوس والنجوم ترسم حكايتكم.",
+    hint: "دوس والنجوم توصل",
+    points: "26,186 92,120 158,158 214,66 276,116 334,40",
+    messageTitle: "وعد",
+    body: [
+      "النجوم مبتوعدش، بس إحنا بنوعد.",
+      "نفضل جنب بعض في الليالي الصافية واللي فيها مطر.",
+      "والليلة دي بداية الوعد."
+    ],
+    sign: "— العروسين",
+    photos: [
+      { src:"../../assets/img/ex/41548304.webp", alt:"بحر وقت الغروب", title:"أول مشوار", date:"٢٠٢٣" },
+      { src:"../../assets/img/ex/9035381.webp", alt:"حضن", title:"الحضن", date:"٢٠٢٤" },
+      { src:"../../assets/img/ex/41608250.webp", alt:"تفاصيل", title:"الليلة", date:"٢٠٢٧" }
+    ],
+    text: "اطفّي الشمعة واطلب أمنية للعروسين.",
+    cta: "اطفّي الشمعة",
+    cta2: "يلا"
+  },
+  sections: ["starmap","message","photos","wish","final"],
+  final: { title: "ألف مبروك", sub: "ونجومكم تفضل مضيئة." }
+};
+
+return window.DESIGN;
+})();
