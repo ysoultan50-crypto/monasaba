@@ -445,7 +445,7 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
 .lf.b{transform:rotateY(180deg)}
 .lf .shade{position:absolute;inset:0;z-index:5;pointer-events:none;
   background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.15) 45%,rgba(255,245,225,.06) 88%)}
-.bk-cover.open{transform:rotateY(-166deg)}
+.bk-cover.open{transform:rotateY(-166deg);pointer-events:none}
 .bk-cover .cv::before{content:"";position:absolute;inset:16px;border:1px solid rgba(228,190,123,.30);border-radius:3px;pointer-events:none}
 .bk-cover .cv::after{content:"";position:absolute;left:0;top:0;bottom:0;width:34px;
   background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,0));pointer-events:none}
@@ -473,6 +473,8 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
 .info .acts .btn{justify-content:center;font-size:13.5px;padding:12px 14px}
 /* controls */
 .book-bar{display:flex;align-items:center;gap:16px}
+.bk-txt{background:none;border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:9px 14px;font-size:12px;font-family:inherit;cursor:pointer}
+.bk-txt:hover{color:var(--gold);border-color:var(--gold)}
 .bk-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(20,18,16,.9);
   color:var(--gold);font-size:20px;line-height:1;cursor:pointer;transition:.2s}
 .bk-btn:hover:not(:disabled){background:var(--gold);color:#0B0A09}
@@ -593,6 +595,21 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
       <p>كل تصميم بيشتغل مع أي باقة — <b style="color:var(--gold);font-weight:600">التصميم مش الباقة</b>.</p>
     </div>
     <div class="cat-tabs" id="catTabs" role="tablist" aria-label="نوع المناسبة"></div>
+    <noscript>
+      <style>.book-wrap{display:none}.cat-grid{display:grid}</style>
+      <div class="wrap" style="padding:18px 0 6px">
+        <p style="color:var(--muted);font-size:14px;line-height:1.9">الكتاب محتاج جافاسكريبت. الأمثلة شغالة على طول من اللينكات دي:</p>
+        <ul style="list-style:none;padding:0;display:grid;gap:8px;margin:14px 0 0">
+          <li><a class="btn btn-line" href="examples/wedding/">ليلة عمر — دعوة فرح</a></li>
+          <li><a class="btn btn-line" href="examples/birthday/">إلى ماما — عيد ميلاد فخم</a></li>
+          <li><a class="btn btn-line" href="examples/gift/?d=birthday-playful">كل سنة وإنت أحلى — عيد ميلاد مرح</a></li>
+          <li><a class="btn btn-line" href="examples/gift/?d=birthday-quiet">كلام مش بيتقال — عيد ميلاد هادي</a></li>
+          <li><a class="btn btn-line" href="examples/gift/?d=birthday-album">ألبوم سنة كاملة — عيد ميلاد ألبوم</a></li>
+          <li><a class="btn btn-line" href="examples/gift/?d=birthday-nature">ورد وطبيعة — عيد ميلاد طبيعة</a></li>
+          <li><a class="btn btn-line" href="examples/memories/">حكايتنا — ذكرى سنوية</a></li>
+        </ul>
+      </div>
+    </noscript>
     <div class="book-wrap" id="bookWrap">
       <div class="bk-stage">
         <div class="bk" id="book" tabindex="0" aria-label="كتالوج التصميمات — استخدم الأسهم أو اسحب">
@@ -612,6 +629,7 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
         <button class="bk-btn" id="prevPg" type="button" aria-label="الصفحة السابقة">›</button>
         <span class="pg-no" id="pgNo">صفحة ١ من ١</span>
         <button class="bk-btn" id="nextPg" type="button" aria-label="الصفحة التالية">‹</button>
+        <button class="bk-txt" id="closeBk" type="button">اقفل الكتاب</button>
       </div>
       <p class="book-hint">اسحب بإيدك أو استخدم الأسهم</p>
     </div>
@@ -732,7 +750,7 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
       <tr><th>Timeline للذكريات</th><td class="no" data-p="أساسي">—</td><td class="no" data-p="بريميوم">—</td><td class="yes" data-p="ألتيميت">✓</td></tr>
       <tr><th>الصفحة متشفّرة وباسورد</th><td class="no" data-p="أساسي">—</td><td class="no" data-p="بريميوم">—</td><td class="yes" data-p="ألتيميت">✓</td></tr>
             <tr><th>اللينك شغال</th><td class="txt" data-p="أساسي">سنة كاملة</td><td class="txt" data-p="بريميوم">سنة كاملة</td><td class="txt" data-p="ألتيميت">سنة كاملة</td></tr>
-      <tr><th>تعديلات مجانية بعد التسليم</th><td class="txt" data-p="أساسي">٢</td><td class="txt" data-p="بريميوم">٤</td><td class="txt" data-p="ألتيميت">غير محدودة لأسبوع</td></tr>
+      <tr><th>تعديلات مجانية بعد التسليم</th><td class="txt" data-p="أساسي">٢</td><td class="txt" data-p="بريميوم">٤</td><td class="txt" data-p="ألتيميت">غير محدودة لمدة ٤٨ ساعة بعد المعاينة</td></tr>
       <tr><th>مدة التسليم</th><td class="txt" data-p="أساسي">٢٤ ساعة</td><td class="txt" data-p="بريميوم">٢٤ ساعة</td><td class="txt" data-p="ألتيميت">٢٤ ساعة</td></tr>
         </tbody>
       </table>
@@ -821,7 +839,7 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
     </div>
     <div class="faq">
       <details open><summary>بتاخدوا قد إيه؟</summary><p>٢٤ ساعة من تأكيد المعاينة والدفع. بنبعتلك معاينة الأول، توافق عليها، بعدها الدفع، والوقت بيبدأ من ساعتها.</p></details>
-      <details><summary>أقدر أعدّل كام مرة؟</summary><p>قبل التسليم بتعدّل براحتك لحد ما توافق على المعاينة. بعد التسليم: تعديلين مجانيين في الأساسي، ٤ في بريميوم، وغير محدودة لمدة أسبوع في ألتيميت. أي تعديل بعد كده بيتحاسب عليه.</p></details>
+      <details><summary>أقدر أعدّل كام مرة؟</summary><p>قبل التسليم بتعدّل براحتك لحد ما توافق على المعاينة. بعد التسليم: تعديلين مجانيين في الأساسي، ٤ في بريميوم، وغير محدودة لمدة ٤٨ ساعة بعد المعاينة في ألتيميت. أي تعديل بعد كده بيتحاسب عليه.</p></details>
       <details><summary>مين بيشوف الصور والرسايل؟</summary><p>إحنا بس. الصور والكلام بتيجي على واتساب، ومش بننشرها ولا بنستخدمها في أي حاجة تانية.</p></details>
       <details><summary>اللينك مش بيفهرَس يعني الصفحة محمية؟</summary><p>لأ. منع الفهرسة معناه إن الصفحة مش هتظهر في نتايج جوجل، بس اللي معاه اللينك بيفتحها عادي. لو عايز حماية حقيقية، الصفحة بتتسلم <b>مشفّرة AES-256</b> وباسورد خاص (في باقة ألتيميت) — من غير الباسورد مفيش محتوى بيظهر خالص.</p></details>
       <details><summary>أقدر أشوف التصميمات قبل ما أطلب؟</summary><p>أيوه — الكتالوج فوق في قسم «التصميمات». اقلب الصفحات، وكل تصميم بتقدر تفتحه كامل وتشوفه شغال قبل ما تقرر.</p></details>
@@ -998,7 +1016,7 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
   }
   function setList(){
     list=D.filter(function(d){return occ==='all'||d.category===occ;});
-    i=0; opened=false; render();
+    i=0; render();
     grid.innerHTML=list.map(function(d){
       return '<a class="card" href="'+esc(d.exampleUrl)+'" target="_blank" rel="noopener">'+
         '<img src="'+esc(d.preview)+'" alt="'+esc(d.alt||d.name)+'" loading="lazy">'+
@@ -1020,6 +1038,8 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
     tabs.appendChild(b);
   });
   cover.addEventListener('click',openBook);
+  var closeBk=document.getElementById('closeBk');
+  if(closeBk) closeBk.addEventListener('click',function(){ opened=false; cover.classList.remove('open'); book.focus(); });
   next.addEventListener('click',function(){ turn(1); });
   prev.addEventListener('click',function(){ turn(-1); });
   book.addEventListener('keydown',function(e){
