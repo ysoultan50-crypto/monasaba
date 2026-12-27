@@ -1,4 +1,4 @@
-/* Rosol product data — generated from catalog.js (38 designs) */
+/* Rosol product data — generated from catalog.js (38 designs). No example links: the store must never send a visitor to the old pages. */
 window.ROSOL_PRODUCTS=[
  {
   "id": "birthday-fancy",
@@ -6,7 +6,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "birthday",
   "style": "فخم — ظرف ورسالة",
   "img": "../assets/img/ex/bday1.webp",
-  "example": "../examples/birthday/",
   "desc": "ظرف بختم شمعي بيتفتح، رسالة بتظهر سطر سطر، صور من العيلة، وكيكة بتطفّي بالضغط."
  },
  {
@@ -15,7 +14,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "birthday",
   "style": "مسرحي — ستارة حمراء",
   "img": "../assets/img/ex/bday2.webp",
-  "example": "../examples/gift/?d=birthday-curtain",
   "desc": "ستارة مخمل بتتفتح لما تدوس، العرض كله عنك: رسالة، صور، وشمعة بتنطفي في الآخر."
  },
  {
@@ -24,7 +22,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "birthday",
   "style": "دافي — صندوق هدايا",
   "img": "../assets/img/ex/bday3.webp",
-  "example": "../examples/gift/?d=birthday-gift",
   "desc": "علبة هدية بتترعش والغطا بيطير، جواها نور وصور ورسالة، وبعدها الشمعة."
  },
  {
@@ -33,7 +30,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "birthday",
   "style": "تحريري — غلاف مجلة",
   "img": "../assets/img/ex/bday4.webp",
-  "example": "../examples/gift/?d=birthday-magazine",
   "desc": "غلاف مجلة بيقلب زي الصفحة، ورا الغلاف كلمة التحرير والصور — عدد كامل عن شخص واحد."
  },
  {
@@ -42,7 +38,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "birthday",
   "style": "ليلي — خريطة نجوم",
   "img": "../assets/img/ex/bday5.webp",
-  "example": "../examples/gift/?d=birthday-stars",
   "desc": "سماء بنجوم بتلمع، والضغط بيرسم خط بينها ويكشف الرسالة والصور."
  },
  {
@@ -51,7 +46,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "birthday",
   "style": "ريترو — شاشة لعبة",
   "img": "../assets/img/ex/bday6.webp",
-  "example": "../examples/gift/?d=birthday-game",
   "desc": "شاشة لعبة قديمة، PRESS START، ورسالة من الـGAME MASTER مع نقاط الحفظ."
  },
  {
@@ -60,7 +54,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "wedding",
   "style": "فرح — أبواب وتفاصيل",
   "img": "../assets/img/ex/wed1.webp",
-  "example": "../examples/wedding/",
   "desc": "بابين بيتفتحوا بالضغط، كارت الدعوة، تفاصيل الليلة والعد التنازلي، وتأكيد حضور بيوصل للعروسين."
  },
  {
@@ -69,7 +62,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "wedding",
   "style": "كلاسيك — ظرف وختم شمع",
   "img": "../assets/img/ex/wed2.webp",
-  "example": "../examples/gift/?d=wedding-envelope",
   "desc": "ظرف ورقي بختم شمعي بيتفتح بالضغط، والدعوة بتطلع منه — أهدى تصميم في المجموعة."
  },
  {
@@ -78,7 +70,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "wedding",
   "style": "سينمائي — عد تنازلي",
   "img": "../assets/img/ex/wed3.webp",
-  "example": "../examples/gift/?d=wedding-countdown",
   "desc": "عد تنازلي 3-2-1 على دايرة ذهبية، وبعده الرسالة والصور — مناسب للدعوات اللي ليها موعد."
  },
  {
@@ -87,7 +78,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "wedding",
   "style": "مسرحي — ستارة",
   "img": "../assets/img/ex/wed4.webp",
-  "example": "../examples/gift/?d=wedding-curtain",
   "desc": "ستارة مخمل بتتفتح على الليلة، وبعدها كلمة العروسين والصور والشمعة."
  },
  {
@@ -96,7 +86,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "wedding",
   "style": "تحريري — غلاف مجلة",
   "img": "../assets/img/ex/wed5.webp",
-  "example": "../examples/gift/?d=wedding-magazine",
   "desc": "غلاف مجلة بيقلب زي الصفحة، وراه كلمة التحرير وصور الحكاية كاملة."
  },
  {
@@ -105,7 +94,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "wedding",
   "style": "ليلي — خريطة نجوم",
   "img": "../assets/img/ex/wed6.webp",
-  "example": "../examples/gift/?d=wedding-stars",
   "desc": "سماء بنجوم، والضغط بيرسم خط بينها ويكشف الوعد والصور."
  },
  {
@@ -114,7 +102,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "henna",
   "style": "دافي — فوانيس",
   "img": "../assets/img/ex/hen1.webp",
-  "example": "../examples/gift/?d=henna-lanterns",
   "desc": "فوانيس ورقية بتنوّر واحدة ورا التانية، وبعدها الرسالة والصور — جو حنة هادي."
  },
  {
@@ -123,7 +110,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "henna",
   "style": "مسرحي — ستارة",
   "img": "../assets/img/ex/hen2.webp",
-  "example": "../examples/gift/?d=henna-curtain",
   "desc": "ستارة مخمل بتتفتح على ليلة الحنة، وبعدها كلمة أهل العروسة."
  },
  {
@@ -132,7 +118,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "henna",
   "style": "دافي — صندوق",
   "img": "../assets/img/ex/hen3.webp",
-  "example": "../examples/gift/?d=henna-gift",
   "desc": "علبة هدية بتترعش والغطا بيطير، جواها رسالة وصور."
  },
  {
@@ -141,7 +126,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "henna",
   "style": "تحريري — غلاف",
   "img": "../assets/img/ex/hen4.webp",
-  "example": "../examples/gift/?d=henna-magazine",
   "desc": "غلاف مجلة بيقلب زي الصفحة، وراه كلمة التحرير وصور الليلة."
  },
  {
@@ -150,7 +134,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "henna",
   "style": "ليلي — نجوم",
   "img": "../assets/img/ex/hen5.webp",
-  "example": "../examples/gift/?d=henna-stars",
   "desc": "سماء بنجوم، والضغط بيرسم خط بينها ويكشف الرسالة."
  },
  {
@@ -159,7 +142,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "graduation",
   "style": "رسمي — كاب التخرج",
   "img": "../assets/img/ex/grad1.webp",
-  "example": "../examples/gift/?d=grad-cap",
   "desc": "كاب التخرج بشرابة بتتحرك بالضغط، ومعاها كونفيتي ورسالة."
  },
  {
@@ -168,7 +150,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "graduation",
   "style": "سينمائي — عد تنازلي",
   "img": "../assets/img/ex/grad2.webp",
-  "example": "../examples/gift/?d=grad-countdown",
   "desc": "عد تنازلي 3-2-1، وبعده الرسالة والصور — مناسب لدعوة حفل تخرج."
  },
  {
@@ -177,7 +158,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "graduation",
   "style": "ريترو — لعبة",
   "img": "../assets/img/ex/grad3.webp",
-  "example": "../examples/gift/?d=grad-game",
   "desc": "شاشة لعبة قديمة وPRESS START، ورسالة من الـGAME MASTER."
  },
  {
@@ -186,7 +166,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "graduation",
   "style": "تحريري — غلاف",
   "img": "../assets/img/ex/grad4.webp",
-  "example": "../examples/gift/?d=grad-magazine",
   "desc": "غلاف مجلة عن سنين الشقا، وراه كلمة التحرير والصور."
  },
  {
@@ -195,7 +174,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "graduation",
   "style": "ليلي — نجوم",
   "img": "../assets/img/ex/grad5.webp",
-  "example": "../examples/gift/?d=grad-stars",
   "desc": "نجوم بتوصل لبعضها بالضغط وترسم طريق السنين."
  },
  {
@@ -204,7 +182,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "newborn",
   "style": "ناعم — بالونات",
   "img": "../assets/img/ex/nb1.webp",
-  "example": "../examples/gift/?d=baby-balloons",
   "desc": "بالونات باستيل بتطير لفوق، والاسم والرسالة بيظهروا."
  },
  {
@@ -213,7 +190,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "newborn",
   "style": "ناعم — صندوق",
   "img": "../assets/img/ex/nb2.webp",
-  "example": "../examples/gift/?d=baby-gift",
   "desc": "علبة هدية صغيرة بتتفتح، جواها أول رسالة للبيبي."
  },
  {
@@ -222,7 +198,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "newborn",
   "style": "ليلي — نجوم",
   "img": "../assets/img/ex/nb3.webp",
-  "example": "../examples/gift/?d=baby-stars",
   "desc": "سماء ونجوم بتتجمع في خط واحد — أول ليلة في البيت."
  },
  {
@@ -231,7 +206,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "newborn",
   "style": "تحريري — غلاف",
   "img": "../assets/img/ex/nb4.webp",
-  "example": "../examples/gift/?d=baby-magazine",
   "desc": "غلاف مجلة لأول مولود، وراه كلمة التحرير والصور."
  },
  {
@@ -240,7 +214,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "newborn",
   "style": "ألبوم — بولارويد",
   "img": "../assets/img/ex/nb5.webp",
-  "example": "../examples/gift/?d=baby-reel",
   "desc": "صور بولارويد بتتفرّد بالضغط زي ألبوم لسه بيتبني."
  },
  {
@@ -249,7 +222,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "mothers",
   "style": "ناعم — وردة بتتفتح",
   "img": "../assets/img/ex/mom1.webp",
-  "example": "../examples/gift/?d=mothers-bloom",
   "desc": "وردة بتتفتح ورقة ورقة بالضغط، وبعدها رسالة لأمي — أهدى تصميم في المجموعة."
  },
  {
@@ -258,7 +230,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "mothers",
   "style": "كلاسيك — ظرف",
   "img": "../assets/img/ex/mom2.webp",
-  "example": "../examples/gift/?d=mothers-envelope",
   "desc": "ظرف بختم بيتفتح، وجواه رسالة مكتوبة بالراحة لأمي."
  },
  {
@@ -267,7 +238,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "mothers",
   "style": "ألبوم — بولارويد",
   "img": "../assets/img/ex/mom3.webp",
-  "example": "../examples/gift/?d=mothers-reel",
   "desc": "صور بولارويد بتتفرّد زي ألبوم العيلة، ومعاها كلمة."
  },
  {
@@ -276,7 +246,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "mothers",
   "style": "مسرحي — ستارة",
   "img": "../assets/img/ex/mom4.webp",
-  "example": "../examples/gift/?d=mothers-curtain",
   "desc": "ستارة بتتفتح على اسم أمي، وبعدها الرسالة والصور."
  },
  {
@@ -285,7 +254,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "mothers",
   "style": "دافي — صندوق",
   "img": "../assets/img/ex/mom5.webp",
-  "example": "../examples/gift/?d=mothers-gift",
   "desc": "علبة هدية بتتفتح، جواها كلام مكتوب مش هدية بتتشرى."
  },
  {
@@ -294,7 +262,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "anniversary",
   "style": "ألبوم — بولارويد",
   "img": "../assets/img/ex/ann1.webp",
-  "example": "../examples/gift/?d=anniv-reel",
   "desc": "صور السنين بتتفرّد بالضغط — أول سنة لآخر صورة."
  },
  {
@@ -303,7 +270,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "anniversary",
   "style": "ليلي — نجوم",
   "img": "../assets/img/ex/ann2.webp",
-  "example": "../examples/gift/?d=anniv-stars",
   "desc": "نجوم بتوصل لبعضها وترسم وعد جديد."
  },
  {
@@ -312,7 +278,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "anniversary",
   "style": "تحريري — غلاف",
   "img": "../assets/img/ex/ann3.webp",
-  "example": "../examples/gift/?d=anniv-magazine",
   "desc": "غلاف مجلة بيقلب، وراه كلمة التحرير وصور السنين."
  },
  {
@@ -321,7 +286,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "anniversary",
   "style": "سينمائي — عد تنازلي",
   "img": "../assets/img/ex/ann4.webp",
-  "example": "../examples/gift/?d=anniv-countdown",
   "desc": "عد تنازلي على دايرة ذهبية، وبعده الرسالة — مناسب لذكرى سنوية."
  },
  {
@@ -330,7 +294,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "anniversary",
   "style": "مسرحي — ستارة",
   "img": "../assets/img/ex/ann5.webp",
-  "example": "../examples/gift/?d=anniv-curtain",
   "desc": "ستارة مخمل بتتفتح على حكايتكم، وبعدها الصور والكلمة."
  },
  {
@@ -339,7 +302,6 @@ window.ROSOL_PRODUCTS=[
   "cat": "anniversary",
   "style": "ذكريات — خط زمني وألبوم",
   "img": "../assets/img/ex/ann6.webp",
-  "example": "../examples/memories/",
   "desc": "خط زمني بيتحرك معاك، ألبوم صور بيتوسّع، ورسالة بتتفرد لما تدوس عليها."
  }
 ];
