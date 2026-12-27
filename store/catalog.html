@@ -33,7 +33,9 @@
   var grid=document.getElementById("cat-grid"), chips=document.getElementById("chips");
   var cur="all";
   var order=Object.keys(C);
-  chips.innerHTML='<button class="chip on" data-c="all">الكل</button>'+order.map(function(k){return '<button class="chip" data-c="'+k+'">'+C[k]+'</button>';}).join('');
+  var qc=new URLSearchParams(location.search).get("cat");
+  if(qc && C[qc]) cur=qc;
+  chips.innerHTML='<button class="chip'+(cur==="all"?" on":"")+'" data-c="all">الكل</button>'+order.map(function(k){return '<button class="chip'+(k===cur?" on":"")+'" data-c="'+k+'">'+C[k]+'</button>';}).join('');
   function render(){
     var list=P.filter(function(p){return cur==="all"||p.cat===cur;});
     grid.innerHTML=list.map(function(p){

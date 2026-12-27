@@ -30,7 +30,7 @@
   function money(n){return String(n)+" ج.م";}
   function render(){
     var it=window.RosolCart.read();
-    if(!it.length){body.innerHTML='<div class="empty"><h3>السلة فاضية</h3><p>اختار تصميم وابدأ.</p><p style="margin-top:14px"><a class="btn btn-gold" href="../index.html">افتح الكتالوج</a></p></div>';sum.innerHTML='';return;}
+    if(!it.length){body.innerHTML='<div class="empty"><h3>السلة فاضية</h3><p>اختار تصميم وابدأ.</p><p style="margin-top:14px"><a class="btn btn-gold" href="catalog.html">افتح الكتالوج</a></p></div>';sum.innerHTML='';return;}
     body.innerHTML=it.map(function(x){
       return '<div class="cart-row"><img src="'+(x.img||"../assets/img/logo-mark.svg")+'" alt="">'
       +'<div><div class="nm">'+x.name+'</div><div class="pk">'+(x.id.indexOf('package-')===0?money(x.price):('باقة '+((window.RosolCart.PKG[x.pkg]||{}).name||x.pkg)+' · '+money(x.price)))+'</div>'
@@ -40,7 +40,7 @@
     }).join('');
     sum.innerHTML='<div class="cart-total"><span>الإجمالي</span><span>'+money(window.RosolCart.total())+'</span></div>'
     +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn btn-gold" href="checkout.html">إتمام الطلب</a>'
-    +'<a class="btn btn-ghost" href="../index.html">ضيف تصميم تاني</a></div>';
+    +'<a class="btn btn-ghost" href="catalog.html">ضيف تصميم تاني</a></div>';
     body.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){var k=this.getAttribute("data-p");var i=window.RosolCart.read().filter(function(x){return x.k===k;})[0];window.RosolCart.setQty(k,i.qty+1);render();};});
     body.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){var k=this.getAttribute("data-m");var i=window.RosolCart.read().filter(function(x){return x.k===k;})[0];if(i.qty>1){window.RosolCart.setQty(k,i.qty-1);}else{window.RosolCart.remove(k);}render();};});
     body.querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){window.RosolCart.remove(this.getAttribute("data-r"));render();};});
