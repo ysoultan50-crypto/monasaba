@@ -484,6 +484,7 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
   25%{transform:rotateY(-42deg) skewY(-2deg);border-radius:0 18% 14% 0/0 4% 3% 0}
   55%{transform:rotateY(-98deg) skewY(-3.5deg);border-radius:0 46% 34% 0/0 9% 7% 0}
   80%{transform:rotateY(-148deg) skewY(-1.5deg);border-radius:0 20% 14% 0/0 4% 3% 0}
+  91%{transform:rotateY(-184deg) skewY(.6deg);border-radius:0 6% 4% 0/0 1% 1% 0}
   100%{transform:rotateY(-180deg) skewY(0deg);border-radius:0}
 }
 /* paper texture on both pages */
@@ -750,9 +751,18 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
   background:linear-gradient(90deg,rgba(255,246,230,.55),rgba(255,246,230,.12) 18%,rgba(255,246,230,0) 34%)}
 .leaf.turn .lf.f::after,.leaf.turnBack .lf.b::after{animation:edgeGlow .85s ease forwards}
 @keyframes edgeGlow{0%{opacity:0}28%{opacity:.6}68%{opacity:.85}100%{opacity:0}}
-.leaf.turn{animation-duration:.85s}
+.leaf.turn{animation-duration:.78s}
 .leaf.turnBack{animation-duration:.85s}
-.leaf.turn .lf .shade,.leaf.turnBack .lf .shade{animation-duration:.85s}
+.leaf.turn .lf .shade{animation-duration:.78s}
+/* backward turn: the page swings back in from the spine */
+.pg.right.pageIn{animation:pageIn .78s cubic-bezier(.22,.68,.28,1);transform-origin:left center;will-change:transform,opacity}
+@keyframes pageIn{
+  0%{transform:perspective(1500px) rotateY(-96deg) skewY(2.5deg);opacity:.55}
+  70%{transform:perspective(1500px) rotateY(4deg) skewY(-.6deg);opacity:1}
+  88%{transform:perspective(1500px) rotateY(-1.2deg) skewY(.2deg);opacity:1}
+  100%{transform:perspective(1500px) rotateY(0deg) skewY(0deg);opacity:1}
+}
+/* forward turn: slight settle at the end so the sheet feels light */
 </style>
       <div class="wrap" style="padding:18px 0 6px">
         <p style="color:var(--muted);font-size:14px;line-height:1.9">الكتاب محتاج جافاسكريبت. الأمثلة شغالة على طول من اللينكات دي:</p>
@@ -1171,6 +1181,22 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
     }
     var from=P[i], to=P[t];
     [from,to].forEach(function(x){ if(x&&x.preview){ var im=new Image(); im.src=x.preview; } });
+    if(dir<0){
+      right.classList.remove('pageIn');
+      right.innerHTML=previewHTML(to);
+      void right.offsetWidth;
+      right.classList.add('pageIn');
+      setTimeout(function(){
+        i=t;
+        left.innerHTML=infoHTML(P[i]);
+        pgNo.textContent='صفحة '+ar(i+1)+' من '+ar(P.length);
+        prev.disabled=i===0; next.disabled=i===P.length-1;
+        right.classList.remove('pageIn');
+        shadow.classList.remove('on'); busy=false;
+        if(queued){ var q=queued; queued=0; turn(q); }
+      },790);
+      return;
+    }
     lfF.innerHTML=previewHTML(dir>0?from:to)+'<div class="shade"></div>';
     lfB.innerHTML=previewHTML(dir>0?to:from)+'<div class="shade"></div>';
     right.innerHTML=previewHTML(to);
@@ -1361,8 +1387,20 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
     '<p class="cine-ar"><i></i>مجموعة تصاميم ٢٠٢٧</p>';
     return o;
   }
+  var cineSnd=null;
+  function cineSound(){
+    try{
+      if(localStorage.getItem('bkSoundMuted')==='1') return;
+      if(!cineSnd){ cineSnd=new Audio('assets/audio/whoosh.mp3'); cineSnd.preload='auto'; cineSnd.volume=0.30; }
+      cineSnd.currentTime=0;
+      var pr=cineSnd.play(); if(pr&&pr.catch) pr.catch(function(){});
+    }catch(e){}
+  }
+  /* sound: Pixabay "whoosh cinematic" — https://pixabay.com/sound-effects/film-special-effects-whoosh-cinematic-376875/
+     file https://cdn.pixabay.com/audio/2025/07/18/audio_f5a010a2d7.mp3  (assets/audio/whoosh.mp3, 67 KB, 2.1 s) */
   function play(){
     if(playing||seen||reduce) return;
+    cineSound();
     playing=true;
     try{sessionStorage.setItem('cineSeen','1');}catch(e){}
     seen=true;
