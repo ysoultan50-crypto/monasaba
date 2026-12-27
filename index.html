@@ -730,6 +730,29 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
 .pick-chip b{color:#E4BE7B;font-weight:700}
 .pick-chip button{background:none;border:0;color:#C9B79A;font-size:20px;line-height:1;cursor:pointer;padding:0 4px;font-family:inherit}
 .pick-chip button:hover{color:#E4BE7B}
+@keyframes leafTurnBack{
+  0%{transform:rotateY(-180deg) skewY(0deg);border-radius:0}
+  22%{transform:rotateY(-146deg) skewY(1.6deg);border-radius:0 20% 14% 0/0 4% 3% 0}
+  46%{transform:rotateY(-96deg) skewY(3.6deg);border-radius:0 46% 34% 0/0 9% 7% 0}
+  74%{transform:rotateY(-44deg) skewY(2deg);border-radius:0 18% 14% 0/0 4% 3% 0}
+  100%{transform:rotateY(0deg) skewY(0deg);border-radius:0}
+}
+.leaf.turnBack{animation:leafTurnBack .7s cubic-bezier(.35,.05,.3,1) forwards;box-shadow:0 0 30px rgba(0,0,0,.6)}
+.leaf.turnBack .lf .shade{animation:leafShade .7s linear forwards}
+@keyframes pageFlip{
+  0%{transform:perspective(1300px) rotateY(0);opacity:1}
+  44%{transform:perspective(1300px) rotateY(-82deg);opacity:.35}
+  56%{transform:perspective(1300px) rotateY(82deg);opacity:.35}
+  100%{transform:perspective(1300px) rotateY(0);opacity:1}
+}
+.pg.left.flip{animation:pageFlip .62s cubic-bezier(.4,0,.3,1);transform-origin:left center}
+.lf::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(255,246,230,.55),rgba(255,246,230,.12) 18%,rgba(255,246,230,0) 34%)}
+.leaf.turn .lf.f::after,.leaf.turnBack .lf.b::after{animation:edgeGlow .85s ease forwards}
+@keyframes edgeGlow{0%{opacity:0}28%{opacity:.6}68%{opacity:.85}100%{opacity:0}}
+.leaf.turn{animation-duration:.85s}
+.leaf.turnBack{animation-duration:.85s}
+.leaf.turn .lf .shade,.leaf.turnBack .lf .shade{animation-duration:.85s}
 </style>
       <div class="wrap" style="padding:18px 0 6px">
         <p style="color:var(--muted);font-size:14px;line-height:1.9">الكتاب محتاج جافاسكريبت. الأمثلة شغالة على طول من اللينكات دي:</p>
@@ -1126,28 +1149,42 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
     book.classList.add('opened');
     cover.classList.add('open');
   }
+  var queued=0;
   function turn(dir){
-    if(busy||!opened) return;
+    if(!opened) return;
+    if(busy){ queued=dir; return; }
     var P=pages(), t=i+dir;
     if(t<0||t>P.length-1) return;
     busy=true;
     shadow.classList.add('on');
-    if(!isWide()||dir<0){
-      right.style.opacity='0';
-      setTimeout(function(){ i=t; render(); right.style.opacity='1'; shadow.classList.remove('on'); busy=false; },260);
+    if(!isWide()){
+      var pane=document.querySelector('.bk .pg.left')||right;
+      pane.classList.remove('flip'); void pane.offsetWidth; pane.classList.add('flip');
+      setTimeout(function(){ i=t; render(); },300);
+      setTimeout(function(){
+        var p2=document.querySelector('.bk .pg.left')||right;
+        p2.classList.remove('flip');
+        shadow.classList.remove('on'); busy=false;
+        if(queued){ var q=queued; queued=0; turn(q); }
+      },640);
       return;
     }
-    lfF.innerHTML=previewHTML(P[i])+'<div class="shade"></div>';
-    lfB.innerHTML=previewHTML(P[t])+'<div class="shade"></div>';
-    right.innerHTML=previewHTML(P[t]);
+    var from=P[i], to=P[t];
+    [from,to].forEach(function(x){ if(x&&x.preview){ var im=new Image(); im.src=x.preview; } });
+    lfF.innerHTML=previewHTML(dir>0?from:to)+'<div class="shade"></div>';
+    lfB.innerHTML=previewHTML(dir>0?to:from)+'<div class="shade"></div>';
+    right.innerHTML=previewHTML(to);
+    leaf.classList.remove('turn','turnBack');
     leaf.classList.add('on');
     void leaf.offsetWidth;
-    leaf.classList.add('turn');
+    leaf.classList.add(dir>0?'turn':'turnBack');
     setTimeout(function(){
       i=t; render();
-      leaf.classList.remove('turn'); leaf.classList.remove('on');
+      leaf.classList.remove('on');
+      leaf.classList.remove('turn','turnBack');
       shadow.classList.remove('on'); busy=false;
-    },700);
+      if(queued){ var q=queued; queued=0; turn(q); }
+    },860);
   }
   function setList(){
     list=D.filter(function(d){return occ==='all'||d.category===occ;});
