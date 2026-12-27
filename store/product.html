@@ -13,7 +13,7 @@
 <a class="brand" href="index.html"><svg viewBox="0 0 240 240" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="120" cy="120" r="112" stroke-width="7" opacity=".85"/><circle cx="120" cy="120" r="101" stroke-width="2.4" opacity=".45"/></g><g fill="currentColor" font-family="'Noto Serif Display',Georgia,serif" font-weight="700" font-size="86" text-anchor="middle"><text x="70" y="153">R</text><text x="171" y="153">S</text></g><circle cx="120" cy="116" r="15" fill="currentColor"/><g stroke="currentColor" stroke-width="6.5" stroke-linecap="round"><path d="M120 82v13M120 137v13M86 116h13M141 116h13M96 92l9 9M135 131l9 9M144 92l-9 9M105 131l-9 9"/></g></svg><span>ROSOL</span></a>
 <nav class="nav" id="nav"><a href="index.html">الرئيسية</a><a href="catalog.html">الكتالوج</a><a href="digital.html" aria-current="page">الهدايا الرقمية</a><a href="art.html">الرسم واللوحات</a><a href="ready.html">الهدايا الجاهزة</a><a href="foreign.html">هدايا للأجانب</a><a href="custom.html">حسب الطلب</a><a href="faq.html">الأسئلة</a><a href="about.html">من نحن</a><a href="contact.html">تواصل</a></nav>
 <div class="hd-tools">
-<button class="icon-btn" disabled title="English — قريبًا">EN</button>
+
 <a class="icon-btn" href="cart.html" aria-label="السلة"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a1.6 1.6 0 0 1-1.6 1.4H7.8a1.6 1.6 0 0 1-1.6-1.4L5 8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></svg><span>السلة</span><span class="cart-count" data-cart-count></span></a>
 <button class="icon-btn burger" id="burger" aria-label="القائمة">☰</button>
 </div></div></header>
@@ -43,7 +43,7 @@
     +'<div class="price" id="pr">'+money(pk.filter(function(k){return k[0]===cur;})[0][2])+'</div>'
     +'<div class="pkg-pick">'+pk.map(function(k){return '<div class="pkg-opt'+(k[0]===cur?' sel':'')+'" data-pk="'+k[0]+'"><span><span class="nm">'+k[1]+'</span><span class="sub">'+k[3]+'</span></span><span class="pr">'+k[2]+' ج.م</span></div>';}).join('')+'</div>'
     +'<div class="pdp-actions"><button class="btn btn-gold" id="add">أضف للسلة</button></div>'
-    +'<div class="meta"><span class="badge gold">تسليم 24 ساعة</span><span class="badge">QR للطباعة</span><span class="badge">معاينة قبل الدفع</span></div>'
+    +'<div class="meta"><span class="badge">QR للطباعة</span><span class="badge">معاينة قبل الدفع</span></div>'
     +'<p style="margin:16px 0 0;font-size:14px;color:var(--muted)">التصنيف: '+(C[p.cat]||p.cat)+'</p></div>';
     var opts=box.querySelectorAll(".pkg-opt");
     for(var i=0;i<opts.length;i++){opts[i].addEventListener("click",function(){cur=this.getAttribute("data-pk");paint();});}
