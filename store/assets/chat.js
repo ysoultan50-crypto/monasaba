@@ -108,7 +108,8 @@
 
   function toWhatsApp(question) {
     var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(question || "عايز أتكلم مع حد من روزول");
-    window.open(url, "_blank", "noopener");
+    var w = window.open(url, "_blank");
+    try { if (w) w.opener = null; } catch (e) {}
     bubble("assistant", "حوّلتك على واتساب — اكتب سؤالك هناك وهنرد عليك بنفسنا.");
   }
 
@@ -133,11 +134,15 @@
     hist.push({ role: "user", content: text }); save(); render();
     send.disabled = true; typing(true);
     var payload = hist.slice(-MAX_TURNS * 2).map(function (m) { return { role: m.role, content: m.content }; });
+    var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
     fetch(API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: payload })
+      body: JSON.stringify({ messages: payload }),
+      signal: ctl ? ctl.signal : undefined
     }).then(function (r) {
+      clearTimeout(timer);
       if (!r.ok) throw new Error("http " + r.status);
       return r.json();
     }).then(function (j) {
@@ -146,6 +151,7 @@
       if (!reply || FAIL.test(reply)) { hist.push({ role: "assistant", content: reply || "مش عارف أرد دلوقتي — بتحوّلك على واتساب." }); save(); render(); toWhatsApp(text); return; }
       hist.push({ role: "assistant", content: reply }); save(); render();
     }).catch(function () {
+      clearTimeout(timer);
       typing(false);
       hist.push({ role: "assistant", content: "مش عارف أرد دلوقتي — بتحوّلك على واتساب." }); save(); render();
       toWhatsApp(text);
