@@ -123,7 +123,7 @@
   }
 
   var busy = false;
-  var FAIL = /(مش قادر|مش عارف أرد|أسرع طريقة|معلش)/;
+  var FAIL = /(مش قادر أرد|مش عارف أرد|مش قادر أساعد)/;
 
   function ask(text) {
     text = (text || "").trim();
