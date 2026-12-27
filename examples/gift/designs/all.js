@@ -1,4 +1,311 @@
 window.DESIGNS_ALL=window.DESIGNS_ALL||{};
+/* anniv-countdown */
+window.DESIGNS_ALL["anniv-countdown"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "عد السنين",
+    "vars": {
+      "--bg": "#120E08",
+      "--ink": "#FFF3DF",
+      "--muted": "#C9B08A",
+      "--accent": "#E4BE7B",
+      "--accent2": "#9C6B3A",
+      "--card": "#FBF4E6",
+      "--cardInk": "#2B2116",
+      "--radius": "12px",
+      "--font": "'El Messiri',serif"
+    }
+  },
+  data: {
+    "title": "بعد لحظات",
+    "sub": "اللحظة اللي بنعدّ لها كل سنة.",
+    "hint": "استنى..",
+    "messageTitle": "قبل ما نبدأ",
+    "body": [
+      "كل سنة بنعدّ الأيام، وبنحتفل بلحظة واحدة.",
+      "بس الحقيقة إن كل يوم معاك يستاهل.",
+      "والنهاردة بنحتفل بالكل."
+    ],
+    "sign": "— إحنا",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "النهاردة",
+        "date": "٢٠٢٥"
+      },
+      {
+        "src": "../../assets/img/ex/41548304.webp",
+        "alt": "بحر",
+        "title": "مشوار",
+        "date": "٢٠٢٣"
+      },
+      {
+        "src": "../../assets/img/ex/7872454.webp",
+        "alt": "قهوة",
+        "title": "قهوة",
+        "date": "كل يوم"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلبوا أمنية.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["countdown", "message", "photos", "wish", "final"],
+  final: {"title": "عقبال كل سنة", "sub": "وإحنا سوا."}
+};
+
+return window.DESIGN;
+})();
+
+/* anniv-curtain */
+window.DESIGNS_ALL["anniv-curtain"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "ستارة السنوية",
+    "vars": {
+      "--bg": "#120E08",
+      "--ink": "#FFF3DF",
+      "--muted": "#C9B08A",
+      "--accent": "#E4BE7B",
+      "--accent2": "#9C6B3A",
+      "--card": "#FBF4E6",
+      "--cardInk": "#2B2116",
+      "--radius": "12px",
+      "--font": "'El Messiri',serif"
+    }
+  },
+  data: {
+    "kicker": "الستارة على حكايتنا",
+    "title": "ليلتنا",
+    "sub": "كل سنة وده بيتنا.",
+    "hint": "دوس والستارة تتفتح",
+    "messageTitle": "كلمة صغيرة",
+    "body": [
+      "مش كل السنين سهلة، بس كلها كانت معاك.",
+      "والسنين اللي جاية، عايزها زي دي.",
+      "كل سنة وإحنا مع بعض."
+    ],
+    "sign": "— إحنا",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "لمة",
+        "date": "٢٠٢٥"
+      },
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "حضن",
+        "date": "٢٠٢٥"
+      },
+      {
+        "src": "../../assets/img/ex/41548304.webp",
+        "alt": "بحر",
+        "title": "بحر",
+        "date": "٢٠٢٣"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلبوا أمنية.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["curtain", "message", "photos", "wish", "final"],
+  final: {"title": "كل سنة وإحنا مع بعض", "sub": "وكل سنة أحلى."}
+};
+
+return window.DESIGN;
+})();
+
+/* anniv-magazine */
+window.DESIGNS_ALL["anniv-magazine"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "غلاف السنين",
+    "vars": {
+      "--bg": "#120E08",
+      "--ink": "#FFF3DF",
+      "--muted": "#C9B08A",
+      "--accent": "#E4BE7B",
+      "--accent2": "#9C6B3A",
+      "--card": "#FBF4E6",
+      "--cardInk": "#2B2116",
+      "--radius": "12px",
+      "--font": "'El Messiri',serif"
+    }
+  },
+  data: {
+    "mast": "LUVEMORA",
+    "tag": "ANNIVERSARY ISSUE",
+    "lines": [
+      "عدد خاص",
+      "سنين مع بعض"
+    ],
+    "kicker": "غلاف العدد",
+    "title": "عدد السنين",
+    "sub": "مجلة كاملة عن حكايتنا.",
+    "hint": "دوس على الغلاف",
+    "photo": "../../assets/img/ex/14715889.webp",
+    "messageTitle": "كلمة التحرير",
+    "body": [
+      "الحكاية دي مش عن يوم، دي عن سنين.",
+      "عن كل مرة اخترنا نكمل.",
+      "والعدد ده لسه بيتكتب."
+    ],
+    "sign": "— إحنا",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/14715889.webp",
+        "alt": "صورة",
+        "title": "الغلاف",
+        "date": "٢٠٢٠"
+      },
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "تحقيق",
+        "date": "٢٠٢٥"
+      },
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "صورة العدد",
+        "date": "٢٠٢٥"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلبوا أمنية.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["magazine", "message", "photos", "wish", "final"],
+  final: {"title": "عدد كل سنة", "sub": "وإحنا غلافه."}
+};
+
+return window.DESIGN;
+})();
+
+/* anniv-reel */
+window.DESIGNS_ALL["anniv-reel"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "ألبوم سنين",
+    "vars": {
+      "--bg": "#120E08",
+      "--ink": "#FFF3DF",
+      "--muted": "#C9B08A",
+      "--accent": "#E4BE7B",
+      "--accent2": "#9C6B3A",
+      "--card": "#FBF4E6",
+      "--cardInk": "#2B2116",
+      "--radius": "12px",
+      "--font": "'El Messiri',serif"
+    },
+    "grain": true
+  },
+  data: {
+    "title": "صور السنين",
+    "sub": "كل صورة وراها حكاية.",
+    "hint": "دوس والصور تتفرّد",
+    "messageTitle": "كل سنة",
+    "body": [
+      "في أول سنة كنا بنتعلم بعض.",
+      "وفي السنين اللي بعدها بقينا بنكمّل بعض.",
+      "والسنة دي، لسه بنضحك على نفس الحكايات."
+    ],
+    "sign": "— إحنا",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/14715889.webp",
+        "alt": "صورة",
+        "title": "أول سنة",
+        "date": "٢٠٢٠"
+      },
+      {
+        "src": "../../assets/img/ex/41548304.webp",
+        "alt": "بحر",
+        "title": "بحر",
+        "date": "٢٠٢٣"
+      },
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "حضن",
+        "date": "٢٠٢٥"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلبوا أمنية.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["reel", "message", "photos", "wish", "final"],
+  final: {"title": "عقبال ٥٠ سنة", "sub": "وكل سنة أحلى من اللي قبلها."}
+};
+
+return window.DESIGN;
+})();
+
+/* anniv-stars */
+window.DESIGNS_ALL["anniv-stars"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "نجومنا",
+    "vars": {
+      "--bg": "#05070D",
+      "--ink": "#EAF0FF",
+      "--muted": "#93A2C0",
+      "--accent": "#E4BE7B",
+      "--accent2": "#9FC4FF",
+      "--card": "#F4F7FF",
+      "--cardInk": "#101A2C",
+      "--radius": "14px",
+      "--font": "'El Messiri',serif"
+    }
+  },
+  data: {
+    "kicker": "ليلة زي أول ليلة",
+    "title": "تحت النجوم",
+    "sub": "ليلة زي أول ليلة.",
+    "hint": "دوس والنجوم توصل",
+    "points": "30,182 96,122 156,154 214,72 274,116 332,46",
+    "messageTitle": "وعد جديد",
+    "body": [
+      "كل سنة بنوعد نفس الوعد.",
+      "وبنكمّل.",
+      "والنجوم شاهدة على كل مرة."
+    ],
+    "sign": "— إحنا",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/41548304.webp",
+        "alt": "بحر",
+        "title": "أول مشوار",
+        "date": "٢٠٢٠"
+      },
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "الحضن",
+        "date": "٢٠٢٥"
+      },
+      {
+        "src": "../../assets/img/ex/7872454.webp",
+        "alt": "قهوة",
+        "title": "قهوتنا",
+        "date": "كل يوم"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلبوا أمنية.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["starmap", "message", "photos", "wish", "final"],
+  final: {"title": "وعد جديد", "sub": "ونجومنا مضيئة."}
+};
+
+return window.DESIGN;
+})();
+
 /* baby-balloons */
 window.DESIGNS_ALL["baby-balloons"]=(function(){
 window.DESIGN = {
@@ -213,7 +520,7 @@ window.DESIGN = {
   },
   data: {
     "title": "أول صور",
-    "sub": "دوس والصور تتفرّد.",
+    "sub": "كل صورة وراها حكاية.",
     "hint": "دوس والصور تتفرّد",
     "messageTitle": "في الألبوم",
     "body": [
@@ -1138,6 +1445,305 @@ window.DESIGN = {
   },
   sections: ["starmap", "message", "photos", "wish", "final"],
   final: {"title": "عقبال كل سنة", "sub": "ونجومك مضيئة."}
+};
+
+return window.DESIGN;
+})();
+
+/* mothers-bloom */
+window.DESIGNS_ALL["mothers-bloom"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "وردة لأمي",
+    "vars": {
+      "--bg": "#150C0E",
+      "--ink": "#FFF1F1",
+      "--muted": "#D0A9AE",
+      "--accent": "#E8B6C4",
+      "--accent2": "#C2768C",
+      "--card": "#FFF6F4",
+      "--cardInk": "#2E1A1E",
+      "--radius": "18px",
+      "--font": "'El Messiri',serif"
+    },
+    "grain": true
+  },
+  data: {
+    "title": "الوردة دي ليكي",
+    "sub": "خدي الوردة.. هي ليكي.",
+    "hint": "دوس والوردة تتفتح",
+    "messageTitle": "حاجة عنك",
+    "body": [
+      "كل حاجة حلوة فيّا، إنتي علمتيني إياها.",
+      "الصبر، والطبطبة، وإن الواحد ميستسلمش.",
+      "كل سنة وأنتي بخير يا أمي."
+    ],
+    "sign": "— ابنك",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "الحضن",
+        "date": "دايماً"
+      },
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "لمة",
+        "date": "٢٠٢٥"
+      },
+      {
+        "src": "../../assets/img/ex/7872454.webp",
+        "alt": "قهوة",
+        "title": "قهوتك",
+        "date": "كل صبح"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلبي أمنيتك.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["bloom", "message", "photos", "wish", "final"],
+  final: {"title": "كل سنة وأنتي بخير", "sub": "ويارب أعرف أردّ حاجة من اللي عملتيه."}
+};
+
+return window.DESIGN;
+})();
+
+/* mothers-curtain */
+window.DESIGNS_ALL["mothers-curtain"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "ستارة عيد الأم",
+    "vars": {
+      "--bg": "#150C0E",
+      "--ink": "#FFF1F1",
+      "--muted": "#D0A9AE",
+      "--accent": "#E8B6C4",
+      "--accent2": "#C2768C",
+      "--card": "#FFF6F4",
+      "--cardInk": "#2E1A1E",
+      "--radius": "18px",
+      "--font": "'El Messiri',serif"
+    }
+  },
+  data: {
+    "kicker": "الستارة على مين؟",
+    "title": "على أمي",
+    "sub": "الستارة دي ليكي إنتي.",
+    "hint": "دوس والستارة تتفتح",
+    "messageTitle": "كلمة صغيرة",
+    "body": [
+      "في ناس بيعملوا حاجات كبيرة والناس بتشوفها.",
+      "وإنتي عملتي حاجات أكبر، محدش شافها.",
+      "بس إحنا شفناها."
+    ],
+    "sign": "— ابنك",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "الحضن",
+        "date": "دايماً"
+      },
+      {
+        "src": "../../assets/img/ex/7872454.webp",
+        "alt": "قهوة",
+        "title": "قهوة الصبح",
+        "date": "كل يوم"
+      },
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "لمة",
+        "date": "٢٠٢٥"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلبي أمنيتك.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["curtain", "message", "photos", "wish", "final"],
+  final: {"title": "كل سنة وأنتي بخير", "sub": "وإنتي أغلى حاجة عندي."}
+};
+
+return window.DESIGN;
+})();
+
+/* mothers-envelope */
+window.DESIGNS_ALL["mothers-envelope"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "رسالة لأمي",
+    "vars": {
+      "--bg": "#150C0E",
+      "--ink": "#FFF1F1",
+      "--muted": "#D0A9AE",
+      "--accent": "#E8B6C4",
+      "--accent2": "#C2768C",
+      "--card": "#FFF6F4",
+      "--cardInk": "#2E1A1E",
+      "--radius": "18px",
+      "--font": "'El Messiri',serif"
+    }
+  },
+  data: {
+    "hint": "دوس على الختم",
+    "letterKicker": "رسالة مش بتتقال",
+    "title": "لأمي",
+    "sub": "افتحي الرسالة.. مكتوبة بالراحة.",
+    "messageTitle": "الرسالة",
+    "body": [
+      "مش كل حاجة بقولها، بس كل حاجة حاسسها.",
+      "وإنتي عارفة من غير ما أتكلم.",
+      "كل سنة وأنتي سندي."
+    ],
+    "sign": "— ابنك",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "إيدك",
+        "date": "دايماً"
+      },
+      {
+        "src": "../../assets/img/ex/14715889.webp",
+        "alt": "صورة",
+        "title": "صورة قديمة",
+        "date": "٢٠١٠"
+      },
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "لمة",
+        "date": "٢٠٢٥"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلبي أمنيتك.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["envelope", "message", "photos", "wish", "final"],
+  final: {"title": "كل سنة وأنتي بخير", "sub": "وكل سنة وإيدك في إيدي."}
+};
+
+return window.DESIGN;
+})();
+
+/* mothers-gift */
+window.DESIGNS_ALL["mothers-gift"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "هدية لأمي",
+    "vars": {
+      "--bg": "#150C0E",
+      "--ink": "#FFF1F1",
+      "--muted": "#D0A9AE",
+      "--accent": "#E8B6C4",
+      "--accent2": "#C2768C",
+      "--card": "#FFF6F4",
+      "--cardInk": "#2E1A1E",
+      "--radius": "18px",
+      "--font": "'El Messiri',serif"
+    }
+  },
+  data: {
+    "kicker": "هدية صغيرة",
+    "title": "افتحيها",
+    "sub": "مش هتشتريها، هتقراها.",
+    "hint": "دوس على العلبة",
+    "messageTitle": "جوا العلبة",
+    "body": [
+      "لفيت كتير أدور على حاجة تستاهلك.",
+      "ملقيتش.",
+      "فكتبتلك اللي مكنتش بقوله."
+    ],
+    "sign": "— ابنك",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/7872454.webp",
+        "alt": "قهوة",
+        "title": "قهوتك",
+        "date": "كل صبح"
+      },
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "الحضن",
+        "date": "دايماً"
+      },
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "لمة",
+        "date": "٢٠٢٥"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلبي أمنيتك.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["gift", "photos", "message", "wish", "final"],
+  final: {"title": "كل سنة وأنتي بخير", "sub": "وعقبال ١٠٠ سنة."}
+};
+
+return window.DESIGN;
+})();
+
+/* mothers-reel */
+window.DESIGNS_ALL["mothers-reel"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "ألبوم أمي",
+    "vars": {
+      "--bg": "#150C0E",
+      "--ink": "#FFF1F1",
+      "--muted": "#D0A9AE",
+      "--accent": "#E8B6C4",
+      "--accent2": "#C2768C",
+      "--card": "#FFF6F4",
+      "--cardInk": "#2E1A1E",
+      "--radius": "18px",
+      "--font": "'El Messiri',serif"
+    }
+  },
+  data: {
+    "title": "صورنا",
+    "sub": "كل صورة وراها حكاية.",
+    "hint": "دوس والصور تتفرّد",
+    "messageTitle": "في الألبوم",
+    "body": [
+      "كل صورة في الألبوم وراها حكاية.",
+      "والحكاية كلها إنتي.",
+      "والألبوم لسه مفتوح، وفيه صفحات كتير."
+    ],
+    "sign": "— ابنك",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/14715889.webp",
+        "alt": "صورة قديمة",
+        "title": "زمان",
+        "date": "٢٠١٠"
+      },
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "حضن",
+        "date": "٢٠٢٥"
+      },
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "لمة",
+        "date": "٢٠٢٥"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلبي أمنيتك.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["reel", "message", "photos", "wish", "final"],
+  final: {"title": "كل سنة وأنتي بخير", "sub": "ويارب أشوفك مبسوطة دايماً."}
 };
 
 return window.DESIGN;
