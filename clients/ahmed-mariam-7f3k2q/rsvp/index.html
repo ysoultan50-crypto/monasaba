@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>ردود الدعوة — مناسبة</title>
+<style>
+  :root{--bg:#0B0A09;--gold:#E4BE7B;--ink:#F0E5D3;--muted:#A2968A;--line:rgba(232,201,122,.18)}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#151110 0%,var(--bg) 55%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh;padding:28px 16px 60px}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-size:20px;margin:0 0 4px;color:var(--gold);font-weight:700}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 22px}
+  .card{background:rgba(232,201,122,.04);border:1px solid var(--line);border-radius:16px;padding:18px}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 6px}
+  input{width:100%;padding:12px 14px;border-radius:11px;border:1px solid var(--line);background:#151210;color:var(--ink);font-size:15px;margin-bottom:12px;outline:none}
+  input:focus{border-color:var(--gold)}
+  button{width:100%;padding:13px;border-radius:11px;border:0;background:var(--gold);color:#0B0A09;font-weight:700;font-size:15px;cursor:pointer}
+  button:disabled{opacity:.6}
+  .err{color:#e08a7a;font-size:13px;margin:10px 0 0;min-height:18px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+  .stat{background:rgba(232,201,122,.05);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+  .stat b{display:block;font-size:24px;color:var(--gold);font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:10px 8px;text-align:right;border-bottom:1px solid rgba(232,201,122,.10)}
+  th{color:var(--muted);font-weight:400;font-size:12px}
+  td.yes{color:#9ed8a0}
+  td.no{color:#d59b8f}
+  .msg{color:var(--muted);font-size:12.5px;max-width:220px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+  .top button{width:auto;padding:8px 14px;font-size:13px;background:transparent;border:1px solid var(--line);color:var(--gold)}
+  .hidden{display:none!important}
+  @media(max-width:520px){.stats{grid-template-columns:1fr 1fr 1fr}.msg{max-width:120px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ردود الدعوة</h1>
+  <p class="sub" id="msg">بنحمّل الردود…</p>
+
+  <div id="dash">
+    <div class="top"><span class="sub" style="margin:0">ردود الدعوة</span><button id="out">تحديث</button></div>
+    <div class="stats">
+      <div class="stat"><b id="s-yes">0</b><span>حاضرين</span></div>
+      <div class="stat"><b id="s-no">0</b><span>اعتذروا</span></div>
+      <div class="stat"><b id="s-ppl">0</b><span>إجمالي الأفراد</span></div>
+    </div>
+    <div class="card" style="padding:8px 10px;overflow-x:auto">
+      <table><thead><tr><th>الاسم</th><th>الحضور</th><th>أفراد</th><th>هاتف</th><th>الوقت</th></tr></thead>
+      <tbody id="rows"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<script>
+const SB_URL = "https://bobrksjclbkzdqefuele.supabase.co";
+const SB_KEY = "sb_publishable_yao2euI6ln1vrdnDPlNlyg_GzvdLGra";
+const $ = (id) => document.getElementById(id);
+const token = new URLSearchParams(location.search).get("t") || "";
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+async function load(){
+  if(!token){ $("msg").textContent="اللينك ناقصه التوكن."; return; }
+  const r = await fetch(SB_URL+"/rest/v1/rpc/rsvps_for_token",{
+    method:"POST",
+    headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},
+    body:JSON.stringify({p_token:token})
+  });
+  if(!r.ok){ $("msg").textContent="مش قادرين نجيب الردود ("+r.status+")"; return; }
+  const rows = await r.json();
+  if(!rows.length){ $("msg").textContent="لسه مفيش ردود."; }
+  let yes=0,no=0,ppl=0;
+  $("rows").innerHTML = rows.map(x=>{
+    if(x.attendance==="attending"){yes++;ppl+=x.companions;} else {no++;}
+    const t=new Date(x.created_at).toLocaleString("ar-EG",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+    return "<tr><td>"+esc(x.guest_name)+"</td><td class='"+(x.attendance==="attending"?"yes":"no")+"'>"+
+      (x.attendance==="attending"?"جاي":"معتذر")+"</td><td>"+(x.attendance==="attending"?(x.companions+1):"—")+
+      "</td><td dir='ltr'>"+esc(x.phone||"—")+"</td><td>"+t+"</td></tr>";
+  }).join("");
+  $("s-yes").textContent=yes; $("s-no").textContent=no; $("s-ppl").textContent=ppl;
+  $("dash").classList.remove("hidden"); $("login").classList.add("hidden");
+  if(!rows.length) $("msg").textContent="لسه مفيش ردود.";
+}
+load();
+</script>
+</body>
+</html>
