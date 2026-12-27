@@ -1,146 +1,190 @@
 window.DESIGNS_ALL=window.DESIGNS_ALL||{};
-/* birthday-album */
-window.DESIGNS_ALL["birthday-album"]=(function(){
+/* birthday-curtain */
+window.DESIGNS_ALL["birthday-curtain"]=(function(){
 window.DESIGN = {
   look: {
-    title: "عيد ميلاد ألبوم",
-    vars: { "--bg":"#F4EDE2","--ink":"#2B2219","--muted":"#6B5B49","--accent":"#9B6B3F","--accent2":"#C08A57",
-            "--card":"#FFFDF8","--cardInk":"#2B2219","--radius":"10px","--font":"'El Messiri',serif" },
-    motion: "slide", grain: false, music: "../../assets/music/birthday.mp3"
+    title: "ستارة حمراء",
+    vars: { "--bg":"#140A0C","--ink":"#FFF3E6","--muted":"#C9AFA6","--accent":"#E4BE7B","--accent2":"#B0362F",
+            "--card":"#F8EFE1","--cardInk":"#2C1B14","--radius":"16px","--font":"'El Messiri',serif" },
+    motion: "fade", grain: true
   },
   data: {
-    messageTitle: "سنة كاملة في صور",
-    introTitle: "ألبوم سنة كاملة",
-    title: "ألبوم سنة كاملة",
-    sub: "كل صورة فيها يوم من أيامنا.",
-    photos: [
-      { src:"../../assets/img/ex/36799066.webp", alt:"عيلة مجتمعة على سفرة أكل" },
-      { src:"../../assets/img/ex/9035381.webp", alt:"بنت بتحضن أمها" },
-      { src:"../../assets/img/ex/7872454.webp", alt:"اتنين قاعدين في كافيه" },
-      { src:"../../assets/img/ex/41548304.webp", alt:"موج البحر وقت الغروب" },
-      { src:"../../assets/img/ex/16451226.webp", alt:"ناس ماشية على كورس النيل" },
-      { src:"../../assets/img/ex/14715889.webp", alt:"إيدين بتحمل ألبوم صور" }
-    ],
-    layout: "grid",
-    cta: "اقرأ الرسالة",
+    kicker: "الستارة بتتفتح على واحد بس",
+    title: "الليلة ليلتك",
+    sub: "اقعد في النص.. العرض كله عنك.",
+    hint: "دوس والستارة تتفتح",
+    messageTitle: "قبل ما تبدأ",
     body: [
-      "الألبوم ده مش صور وبس، ده سنة كاملة من أيامنا.",
-      "كل صورة ليها حكاية، وكل حكاية فيها ناس بنحبهم.",
-      "كل سنة وإنت الحكاية الحلوة في وسط كل ده."
-    ],
-    sign: "— من كلنا",
-    text: "خد نفس، واطلب حاجة حلوة للسنة الجاية.",
-    cta2: "يلا"
-  },
-  sections: ["intro","photos","message","wish","final"],
-  final: { title: "كل سنة وإنت بخير", sub: "والألبوم لسه فيه صفحات فاضية كتير." }
-};
-
-return window.DESIGN;
-})();
-
-/* birthday-nature */
-window.DESIGNS_ALL["birthday-nature"]=(function(){
-window.DESIGN = {
-  look: {
-    title: "عيد ميلاد — ورد",
-    vars: { "--bg":"#0E1410","--ink":"#F1F5EF","--muted":"#9FB3A3","--accent":"#D9B36C","--accent2":"#7FB08A",
-            "--card":"#14201A","--cardInk":"#EFF5EF","--radius":"20px","--font":"'El Messiri',serif" },
-    motion: "fade", grain: true, music: "../../assets/music/birthday.mp3"
-  },
-  data: {
-    messageTitle: "كلام من القلب",
-    introTitle: "كل سنة وإنت أحلى حاجة في الحديقة",
-    kicker: "بوكيه ورد",
-    sub: "ورد بلون الصبح، وكلام من القلب.", cta: "افتح",
-    body: [
-      "في ناس زي الورد: مش بيحتاجوا يتكلموا عشان يغيروا يوم حد.",
-      "إنت واحدة من الناس دي.",
-      "كل سنة وإنت بخير، وربنا يخليكي."
-    ],
-    sign: "— مريم",
-    photos: [
-      { src:"../../assets/img/ex/9035381.webp", alt:"بنت بتحضن أمها", title:"حضن", date:"" },
-      { src:"../../assets/img/ex/16451226.webp", alt:"ناس ماشية على كورس النيل وقت الغروب", title:"الغروب", date:"" },
-      { src:"../../assets/img/ex/36799066.webp", alt:"عيلة مجتمعة على سفرة أكل", title:"سفرة العيلة", date:"" }
-    ],
-    text: "أطفئي الشمعة واطلبي أمنيتك.",
-    cta2: "خلصت"
-  },
-  sections: ["intro","message","photos","wish","final"],
-  final: { title: "كل سنة وإنت بخير", sub: "وزي الورد.. تفضلي منورة." }
-};
-
-return window.DESIGN;
-})();
-
-/* birthday-playful */
-window.DESIGNS_ALL["birthday-playful"]=(function(){
-window.DESIGN = {
-  look: {
-    title: "عيد ميلاد مرح",
-    vars: { "--bg":"#12100E","--ink":"#FFF6E9","--muted":"#C8B39A","--accent":"#FF9F5A","--accent2":"#5FD3C4",
-            "--card":"#FFF3E2","--cardInk":"#3A2A18","--radius":"22px","--font":"'El Messiri',serif" },
-    motion: "scale", grain: false, music: "../../assets/music/birthday.mp3"
-  },
-  data: {
-    messageTitle: "حاجات بسيطة بتفرحنا",
-    introTitle: "كل سنة وإنت أحلى",
-    kicker: "مفاجأة", title: "كل سنة وإنت أحلى", title2: "حاجة في حياتنا",
-    sub: "دوس وافتح.. في حاجات مستنياك جوه.", cta: "يلا نبدأ 🎉",
-    photos: [
-      { src:"../../assets/img/ex/36799066.webp", alt:"عيلة مجتمعة على سفرة أكل", title:"سفرة العيلة", date:"كل خميس" },
-      { src:"../../assets/img/ex/9035381.webp", alt:"بنت بتحضن أمها", title:"حضن بيفضل في الذاكرة", date:"٢٠٢٥" },
-      { src:"../../assets/img/ex/7872454.webp", alt:"اتنين قاعدين في كافيه", title:"قهوتنا", date:"٢٠٢٤" },
-      { src:"../../assets/img/ex/41548304.webp", alt:"موج البحر وقت الغروب", title:"يوم البحر", date:"٢٠٢٣" }
-    ],
-    title: "حاجات بسيطة بتفرحنا",
-    body: [
-      "السنة اللي فاتت كانت فيها حاجات كتير، بس وجودك هو الحاجة الحلوة اللي فيها.",
-      "كل سنة بنكبر سوا، وكل سنة بنضحك على نفس الحكايات تاني.",
-      "النهاردة يومك، وكلنا مستنيين نحتفل بيك."
+      "في ناس بتعدّي في حياتنا، وفي ناس بتعمل الفرق.",
+      "إنت من التانيين، ومش محتاج حد يقولك.",
+      "النهاردة بنحتفل بيك، وبالسنة اللي جاية كمان."
     ],
     sign: "— كلنا",
-    cta: "كمّل",
+    photos: [
+      { src:"../../assets/img/ex/9035381.webp", alt:"بنت بتحضن أمها", title:"الحضن اللي بيفضل", date:"٢٠٢٥" },
+      { src:"../../assets/img/ex/36799066.webp", alt:"عيلة مجتمعة على سفرة", title:"سفرة العيلة", date:"كل خميس" },
+      { src:"../../assets/img/ex/7872454.webp", alt:"قعدة في كافيه", title:"قهوتنا", date:"٢٠٢٤" }
+    ],
     text: "اطفّي الشمعة واطلب أمنيتك.",
-    cta2: "اتمنيت؟ يلا"
+    cta: "اطفّي الشمعة",
+    cta2: "يلا بينا"
   },
-  sections: ["intro","photos","message","wish","final"],
+  sections: ["curtain","message","photos","wish","final"],
   final: { title: "كل سنة وإنت بخير", sub: "وعقبال سنين كتير كلها فرح." }
 };
 
 return window.DESIGN;
 })();
 
-/* birthday-quiet */
-window.DESIGNS_ALL["birthday-quiet"]=(function(){
+/* birthday-game */
+window.DESIGNS_ALL["birthday-game"]=(function(){
 window.DESIGN = {
   look: {
-    title: "عيد ميلاد هادي",
-    vars: { "--bg":"#0A0A0B","--ink":"#EAE6E0","--muted":"#8C8681","--accent":"#C9B79A","--accent2":"#8A7B66",
-            "--card":"#111214","--cardInk":"#EAE6E0","--radius":"6px","--font":"'Amiri',serif" },
-    motion: "fade", grain: true, music: "../../assets/music/wedding.mp3"
+    title: "شاشة لعبة",
+    vars: { "--bg":"#080A08","--ink":"#C8F7C8","--muted":"#7FA57F","--accent":"#8CE38C","--accent2":"#E4BE7B",
+            "--card":"#0F160F","--cardInk":"#C8F7C8","--radius":"6px","--font":"'El Messiri',serif" },
+    motion: "fade", grain: false
   },
   data: {
-    messageTitle: "كلام مش بيتقال كل يوم",
-    title: "كلام مش بيتقال كل يوم",
+    line1: "> LOADING MEMORIES...",
+    line2: "> 1 PLAYER   ·   3 LIVES   ·   ∞ حب",
+    press: "PRESS START",
+    title: "LEVEL UP",
+    hint: "دوس على الشاشة",
+    messageTitle: "رسالة من المطوّر",
     body: [
-      "مش هقول كلام كبير. هقول حاجة واحدة: إنت من الحاجات القليلة اللي بتخلي الدنيا أرحم.",
-      "ساعات بنفتكر إن الناس اللي جانبنا عارفين إننا بنحبهم. غالبًا مش عارفين.",
-      "فالنهاردة قلت أقولها بصراحة، من غير لف ودوران."
+      "اللعبة دي اتصممت لشخص واحد بس.",
+      "كل level عدّيته كان بيصعب، وإنت كسبته.",
+      "السنادي level جديد، وإنت جاهز له."
     ],
-    sign: "— مني",
-    cta: "كمّل",
+    sign: "— GAME MASTER",
     photos: [
-      { src:"../../assets/img/ex/14715889.webp", alt:"إيدين بتحمل ألبوم صور قديم", title:"صور قديمة", date:"" },
-      { src:"../../assets/img/ex/16451226.webp", alt:"ناس ماشية على كورس النيل وقت الغروب", title:"مشية النيل", date:"" },
-      { src:"../../assets/img/ex/9035381.webp", alt:"بنت بتحضن أمها", title:"حضن", date:"" }
+      { src:"../../assets/img/ex/7872454.webp", alt:"كافيه", title:"SAVE POINT 1", date:"٢٠٢٤" },
+      { src:"../../assets/img/ex/36799066.webp", alt:"سفرة", title:"SAVE POINT 2", date:"٢٠٢٥" },
+      { src:"../../assets/img/ex/41548304.webp", alt:"بحر", title:"SAVE POINT 3", date:"٢٠٢٣" }
     ],
-    text: "أمنية واحدة، وبس.",
-    cta2: "خلصت"
+    text: "اطفّي الشمعة واطلب أمنيتك.",
+    cta: "اطفّي الشمعة",
+    cta2: "CONTINUE"
   },
-  sections: ["message","photos","wish","final"],
-  final: { title: "كل سنة وإنت طيب", sub: "ومهما كبرنا، هفضل أشوفك زي أول يوم." }
+  sections: ["game","message","photos","wish","final"],
+  final: { title: "GAME ON", sub: "سنة جديدة، وإنت لسه أقوى لاعب." }
+};
+
+return window.DESIGN;
+})();
+
+/* birthday-gift */
+window.DESIGNS_ALL["birthday-gift"]=(function(){
+window.DESIGN = {
+  look: {
+    title: "صندوق هدايا",
+    vars: { "--bg":"#12100E","--ink":"#FFF7EC","--muted":"#CBB49B","--accent":"#E8A05C","--accent2":"#7FBFA8",
+            "--card":"#FFF6E8","--cardInk":"#3A2A18","--radius":"22px","--font":"'El Messiri',serif" },
+    motion: "scale", grain: false
+  },
+  data: {
+    kicker: "في حاجة مستنياك",
+    title: "افتح.. مش هتندم",
+    sub: "العلبة صغيرة، بس اللي جواها مش صغير.",
+    hint: "دوس على العلبة",
+    messageTitle: "الهدية الحقيقية",
+    body: [
+      "مش هقدر أغلّف السنادي حاجة تساوي إنت.",
+      "بس أقدر أقولك إن كل حاجة حلوة حصلت، إنت كنت فيها.",
+      "كل سنة وإنت السبب إن البيت ده بيضحك."
+    ],
+    sign: "— بحبك",
+    photos: [
+      { src:"../../assets/img/ex/36799066.webp", alt:"عيلة مجتمعة", title:"لمّة", date:"٢٠٢٥" },
+      { src:"../../assets/img/ex/41548304.webp", alt:"البحر وقت الغروب", title:"يوم البحر", date:"٢٠٢٣" },
+      { src:"../../assets/img/ex/7872454.webp", alt:"قهوة", title:"قهوة الصبح", date:"كل يوم" }
+    ],
+    text: "اطفّي الشمعة واطلب أمنيتك.",
+    cta: "اطفّي الشمعة",
+    cta2: "يلا"
+  },
+  sections: ["gift","photos","message","wish","final"],
+  final: { title: "كل سنة وإنت أحلى", sub: "ويارب السنة الجاية أحلى من اللي فاتت." }
+};
+
+return window.DESIGN;
+})();
+
+/* birthday-magazine */
+window.DESIGNS_ALL["birthday-magazine"]=(function(){
+window.DESIGN = {
+  look: {
+    title: "غلاف مجلة",
+    vars: { "--bg":"#0C0B09","--ink":"#F6EFE3","--muted":"#B6A691","--accent":"#E4BE7B","--accent2":"#8E2F3A",
+            "--card":"#F7F1E4","--cardInk":"#241C14","--radius":"10px","--font":"'El Messiri',serif" },
+    motion: "fade", grain: true
+  },
+  data: {
+    mast: "LUVEMORA",
+    tag: "THE ART OF MOMENTS",
+    lines: ["العدد الخاص", "ملف كامل عنك"],
+    kicker: "غلاف العدد",
+    title: "أنت خبر السنة",
+    sub: "مجلة كاملة عن أحلى واحد فينا.",
+    hint: "دوس على الغلاف",
+    photo: "../../assets/img/ex/14715889.webp",
+    messageTitle: "كلمة التحرير",
+    body: [
+      "العدد ده مكتوب عن واحد بس: إنت.",
+      "من غير إنت، كل الصفحات كانت هتفضل بيضا.",
+      "كل سنة وإنت الخبر الحلو اللي بنستناه."
+    ],
+    sign: "— هيئة التحرير",
+    photos: [
+      { src:"../../assets/img/ex/9035381.webp", alt:"حضن", title:"صورة الغلاف", date:"٢٠٢٥" },
+      { src:"../../assets/img/ex/36799066.webp", alt:"سفرة", title:"تحقيق العدد", date:"العيلة" },
+      { src:"../../assets/img/ex/7872454.webp", alt:"كافيه", title:"حديث المدينة", date:"٢٠٢٤" }
+    ],
+    text: "اطفّي الشمعة واطلب أمنيتك.",
+    cta: "اطفّي الشمعة",
+    cta2: "يلا"
+  },
+  sections: ["magazine","message","photos","wish","final"],
+  final: { title: "عدد جديد كل سنة", sub: "وإنت غلافه على طول." }
+};
+
+return window.DESIGN;
+})();
+
+/* birthday-stars */
+window.DESIGNS_ALL["birthday-stars"]=(function(){
+window.DESIGN = {
+  look: {
+    title: "خريطة نجوم",
+    vars: { "--bg":"#05070D","--ink":"#EAF0FF","--muted":"#93A2C0","--accent":"#9FC4FF","--accent2":"#E4BE7B",
+            "--card":"#F3F6FF","--cardInk":"#101A2C","--radius":"18px","--font":"'El Messiri',serif" },
+    motion: "fade", grain: false
+  },
+  data: {
+    kicker: "في نجوم بتحكي عنك",
+    title: "خط النجوم اللي شكلك",
+    sub: "دوس والنجوم توصل لبعضها.",
+    hint: "دوس والنجوم توصل",
+    points: "28,190 88,128 150,160 205,72 268,120 332,44",
+    messageTitle: "حاجة عن النجوم",
+    body: [
+      "النجوم بعيدة، بس إحنا شايفينها.",
+      "وإنت بعيد عن العين قريب من القلب، حاجة كده.",
+      "كل سنة وإنت النجمة اللي بنهتدي بيها."
+    ],
+    sign: "— اللي بيحبوك",
+    photos: [
+      { src:"../../assets/img/ex/41548304.webp", alt:"بحر وقت الغروب", title:"آخر النهار", date:"٢٠٢٥" },
+      { src:"../../assets/img/ex/9035381.webp", alt:"حضن", title:"حضن", date:"٢٠٢٥" },
+      { src:"../../assets/img/ex/36799066.webp", alt:"لمة", title:"لمة", date:"كل جمعة" }
+    ],
+    text: "اطفّي الشمعة واطلب أمنيتك.",
+    cta: "اطفّي الشمعة",
+    cta2: "يلا"
+  },
+  sections: ["starmap","message","photos","wish","final"],
+  final: { title: "كل سنة وإنت بخير", sub: "ونجومك تفضل مضيئة." }
 };
 
 return window.DESIGN;
