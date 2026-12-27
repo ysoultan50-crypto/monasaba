@@ -1,0 +1,14 @@
+name: keep-supabase-awake
+on:
+  schedule:
+    - cron: '0 5 */2 * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ping supabase keepalive
+        run: |
+          curl -sS -X POST "https://bobrksjclbkzdqefuele.supabase.co/rest/v1/rpc/keepalive" \
+            -H "apikey: sb_publishable_yao2euI6ln1vrdnDPlNlyg_GzvdLGra" \
+            -H "Content-Type: application/json" -d '{}' -w '\nHTTP %{http_code}\n'
