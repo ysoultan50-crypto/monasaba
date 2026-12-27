@@ -724,7 +724,13 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
     </div>
     <div class="cat-tabs" id="catTabs" role="tablist" aria-label="نوع المناسبة"></div>
     <noscript>
-      <style>.book-wrap{display:none}.cat-grid{display:grid}</style>
+      <style>.book-wrap{display:none}.cat-grid{display:grid}.pick-chip{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:0 0 16px;padding:11px 14px;border-radius:12px;background:rgba(228,190,123,.09);
+  border:1px solid rgba(228,190,123,.34);font-size:14px;color:#EADFCB}
+.pick-chip b{color:#E4BE7B;font-weight:700}
+.pick-chip button{background:none;border:0;color:#C9B79A;font-size:20px;line-height:1;cursor:pointer;padding:0 4px;font-family:inherit}
+.pick-chip button:hover{color:#E4BE7B}
+</style>
       <div class="wrap" style="padding:18px 0 6px">
         <p style="color:var(--muted);font-size:14px;line-height:1.9">الكتاب محتاج جافاسكريبت. الأمثلة شغالة على طول من اللينكات دي:</p>
         <ul style="list-style:none;padding:0;display:grid;gap:8px;margin:14px 0 0">
@@ -1185,22 +1191,48 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
     if(x0===null)return; var dx=e.clientX-x0; x0=null;
     if(Math.abs(dx)<50)return; turn(dx<0?1:-1);
   });
-  document.addEventListener('click',function(e){
-    var p=e.target.closest('[data-pick]'); if(!p) return;
-    e.preventDefault();
-    var id=p.getAttribute('data-pick'), name=p.getAttribute('data-name')||'';
+  function pickChip(name){
+    var f=document.getElementById('orderForm'); if(!f) return;
+    var el=document.getElementById('pickChip');
+    if(!name){ if(el) el.remove(); return; }
+    if(!el){ el=document.createElement('div'); el.id='pickChip'; el.className='pick-chip';
+      f.insertBefore(el,f.firstChild); }
+    el.innerHTML='<span>التصميم المختار: <b></b></span><button type="button" aria-label="امسح التصميم">&times;</button>';
+    el.querySelector('b').textContent=name;
+    el.querySelector('button').onclick=function(){ setPick('',''); };
+  }
+  function setPick(id,name){
     var notes=document.getElementById('notes');
     if(notes){
       var rest=notes.value.replace(/^\s*التصميم:[^|]*\|\s*/,'').replace(/^\s*التصميم:[^|]*$/,'').trim();
-      notes.value='التصميم: '+name+' (كود: '+id+')'+(rest?' | '+rest:'');
+      notes.value=id?('التصميم: '+name+' (كود: '+id+')'+(rest?' | '+rest:'')):rest;
     }
-    [].forEach.call(document.querySelectorAll('[data-pick]'),function(b){
-      b.classList.toggle('picked', b===p);
-      var c=b.closest('[data-card]'); if(c) c.classList.toggle('picked', b===p);
+    [].forEach.call(document.querySelectorAll('[data-pick]'),function(btn){
+      var on=!!id && btn.getAttribute('data-pick')===id;
+      btn.classList.toggle('picked',on);
+      var c=btn.closest('[data-card]'); if(c) c.classList.toggle('picked',on);
     });
+    pickChip(id?name:'');
+  }
+  document.addEventListener('click',function(e){
+    var p=e.target.closest('[data-pick]'); if(!p) return;
+    e.preventDefault();
+    setPick(p.getAttribute('data-pick'), p.getAttribute('data-name')||'');
     var order=document.getElementById('order');
     if(order) order.scrollIntoView({behavior:'smooth',block:'start'});
   });
+  (function prefill(){
+    try{
+      var q=new URLSearchParams(location.search), id=q.get('d')||q.get('design');
+      if(!id) return;
+      var list=window.DESIGNS||[], d=null;
+      for(var i=0;i<list.length;i++){ if(list[i].id===id){ d=list[i]; break; } }
+      if(!d) return;
+      setPick(d.id,d.name);
+      var order=document.getElementById('order');
+      if(order) setTimeout(function(){ order.scrollIntoView({behavior:'smooth',block:'start'}); },450);
+    }catch(e){}
+  })();
   window.addEventListener('resize',function(){ if(!busy) render(); });
   setList();
 })();
