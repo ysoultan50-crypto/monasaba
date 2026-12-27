@@ -386,7 +386,13 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
 .book-wrap{overflow:hidden;padding-bottom:54px}
 .bk-stage{width:100%;display:flex;justify-content:center;padding:34px 0 10px;perspective:2600px;perspective-origin:50% 34%}
 .bk{position:relative;width:min(100%,980px);aspect-ratio:16/10.4;transform:rotateX(9deg);transform-style:preserve-3d;
+  transition:transform .7s cubic-bezier(.4,0,.2,1);
   filter:drop-shadow(0 46px 44px rgba(0,0,0,.75))}
+.bk:not(.opened){transform:rotateX(7deg) rotateY(-15deg) rotateZ(-1deg);
+  filter:drop-shadow(26px 44px 40px rgba(0,0,0,.8))}
+.bk:not(.opened) .bk-spine{left:0;width:26px;transform:none;border-radius:9px 0 0 9px;z-index:9;
+  box-shadow:inset -7px 0 14px rgba(0,0,0,.9),-4px 0 22px rgba(0,0,0,.8)}
+.bk:not(.opened) .bk-spine::after{inset:12px 7px}
 /* body / spine / edges */
 .bk-body{position:absolute;inset:0;border-radius:8px;background:linear-gradient(90deg,#0A0908,#15120E 48%,#0A0908);
   box-shadow:inset 0 0 60px rgba(0,0,0,.9)}
@@ -394,21 +400,28 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
   background:linear-gradient(90deg,#000,#241C12 35%,#3A2C18 50%,#241C12 65%,#000);
   box-shadow:0 0 18px rgba(0,0,0,.9),inset 0 0 6px rgba(228,190,123,.25)}
 .bk-spine::after{content:"";position:absolute;inset:14px 8px;border-left:1px solid rgba(228,190,123,.28);border-right:1px solid rgba(228,190,123,.14)}
-.bk-edge{position:absolute;top:6px;bottom:6px;width:10px;z-index:5;
-  background:repeating-linear-gradient(90deg,rgba(240,229,211,.16) 0 1px,transparent 1px 3px)}
-.bk-edge.r{right:-9px;border-radius:0 4px 4px 0}
-.bk-edge.b{left:8px;right:8px;top:auto;bottom:-9px;height:10px;width:auto;border-radius:0 0 4px 4px;
-  background:repeating-linear-gradient(0deg,rgba(240,229,211,.14) 0 1px,transparent 1px 3px)}
+.bk-edge{position:absolute;top:4px;bottom:4px;width:11px;z-index:5;
+  background:repeating-linear-gradient(90deg,rgba(240,229,211,.30) 0 1px,transparent 1px 3px)}
+.bk-edge.r{right:-11px;border-radius:0 4px 4px 0}
+.bk:not(.opened) .bk-edge.r{right:0}
+.bk-edge.b{left:8px;right:8px;top:auto;bottom:-9px;height:9px;width:auto;border-radius:0 0 4px 4px;
+  background:repeating-linear-gradient(0deg,rgba(240,229,211,.26) 0 1px,transparent 1px 3px)}
+.bk:not(.opened) .bk-edge.b{bottom:0}
+.bk.opened .bk-edge{opacity:0;transition:opacity .25s}
 /* spread */
-.bk-spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;direction:ltr;transform-style:preserve-3d}
+.bk-spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;direction:ltr;transform-style:preserve-3d;
+}
 .pg{position:relative;overflow:hidden;background:#0F0D0B}
-.pg.left{border-radius:4px 0 0 4px;background:linear-gradient(180deg,#12100E,#0B0A09 70%)}
+.pg.left{border-radius:4px 0 0 4px;background:linear-gradient(180deg,#12100E,#0B0A09 70%);opacity:0;transition:opacity .4s ease}
+.bk.opened .pg.left{opacity:1;transition-delay:.5s}
 .pg.right{border-radius:0 4px 4px 0;transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden}
 .pg.right.turning{animation:leafTurn .7s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes leafTurn{
-  0%{transform:rotateY(0deg)}
-  55%{transform:rotateY(-96deg) skewY(-1.2deg)}
-  100%{transform:rotateY(-176deg)}
+  0%{transform:rotateY(0deg) skewY(0deg);border-radius:0}
+  25%{transform:rotateY(-42deg) skewY(-2deg);border-radius:0 18% 14% 0/0 4% 3% 0}
+  55%{transform:rotateY(-98deg) skewY(-3.5deg);border-radius:0 46% 34% 0/0 9% 7% 0}
+  80%{transform:rotateY(-148deg) skewY(-1.5deg);border-radius:0 20% 14% 0/0 4% 3% 0}
+  100%{transform:rotateY(-180deg) skewY(0deg);border-radius:0}
 }
 /* paper texture on both pages */
 .pg::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
@@ -424,7 +437,7 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
   background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.25) 40%,transparent 70%)}
 .bk-shadow.on{opacity:1}
 /* cover */
-.bk-cover{position:absolute;inset:0;z-index:8;transform-origin:left center;transform-style:preserve-3d;
+.bk-cover{position:absolute;inset:0 10px 8px 0;z-index:8;transform-origin:left center;transform-style:preserve-3d;
   transition:transform .9s cubic-bezier(.4,0,.2,1);cursor:pointer}
 .bk-cover .cv,.cv-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:8px;overflow:hidden}
 .bk-cover .cv{display:grid;place-items:center;text-align:center;padding:40px 30px;
@@ -440,7 +453,9 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
 .leaf{position:absolute;top:0;bottom:0;left:50%;right:0;z-index:7;display:none;pointer-events:none;
   transform-origin:left center;transform-style:preserve-3d}
 .leaf.on{display:block}
-.leaf.turn{animation:leafTurn .7s cubic-bezier(.35,.05,.3,1) forwards}
+.leaf.turn{animation:leafTurn .7s cubic-bezier(.35,.05,.3,1) forwards;box-shadow:0 0 30px rgba(0,0,0,.6)}
+.leaf.turn .lf .shade{animation:leafShade .7s linear forwards}
+@keyframes leafShade{0%{opacity:.25}45%{opacity:.85}100%{opacity:.2}}
 .lf{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;background:#0F0D0B}
 .lf.b{transform:rotateY(180deg)}
 .lf .shade{position:absolute;inset:0;z-index:5;pointer-events:none;
@@ -981,6 +996,7 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
     left.innerHTML=infoHTML(cur); right.innerHTML=previewHTML(cur); right.style.visibility='visible';
     cover.innerHTML=coverHTML();
     if(!opened) cover.classList.remove('open');
+    book.classList.toggle('opened',opened);
     pgNo.textContent='صفحة '+ar(i+1)+' من '+ar(P.length);
     prev.disabled=i===0; next.disabled=i===P.length-1;
     var oc=document.getElementById('openCol');
@@ -989,6 +1005,7 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
   function openBook(){
     if(opened) return;
     opened=true;
+    book.classList.add('opened');
     cover.classList.add('open');
   }
   function turn(dir){
@@ -1039,7 +1056,7 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
   });
   cover.addEventListener('click',openBook);
   var closeBk=document.getElementById('closeBk');
-  if(closeBk) closeBk.addEventListener('click',function(){ opened=false; cover.classList.remove('open'); book.focus(); });
+  if(closeBk) closeBk.addEventListener('click',function(){ opened=false; book.classList.remove('opened'); cover.classList.remove('open'); book.focus(); });
   next.addEventListener('click',function(){ turn(1); });
   prev.addEventListener('click',function(){ turn(-1); });
   book.addEventListener('keydown',function(e){
