@@ -375,65 +375,139 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
 @media(max-width:640px){.privacy{padding:18px 16px}.privacy li{font-size:13.5px;line-height:1.9}}
 </style>
 <style>
-/* ===== كتالوج التصميمات — كتاب 3D ===== */
+/* ===== كتالوج التصميمات — كتاب Luxury Black & Gold ===== */
 #samples{scroll-margin-top:86px}
-.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 24px}
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 26px}
 @media(max-width:520px){.cat-tabs button{font-size:12.5px;padding:8px 13px}}
 .cat-tabs button{font-family:'El Messiri',serif;font-size:14px;padding:9px 18px;border-radius:999px;
   border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;transition:.25s}
 .cat-tabs button[aria-selected="true"]{color:#0B0A09;background:var(--gold);border-color:var(--gold);font-weight:700}
-.book-wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
-.book{perspective:1800px;width:min(100%,420px);aspect-ratio:4/5;position:relative;cursor:grab;touch-action:pan-y}
-.book:active{cursor:grabbing}
-.book:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:18px}
-.leaf{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform-origin:right center;
-  transition:transform .72s cubic-bezier(.4,0,.2,1)}
-.leaf.flip{transform:rotateY(-180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;
-  overflow:hidden;border:1px solid var(--line2);background:#0F0D0B;box-shadow:0 30px 70px -34px #000}
-.face.back{transform:rotateY(180deg)}
-.book::after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;
-  background:linear-gradient(90deg,rgba(0,0,0,.75),transparent 45%);opacity:0;transition:opacity .36s}
-.book.turning::after{opacity:1;transition:opacity .36s .18s}
-.ds{display:flex;flex-direction:column;height:100%}
-.ds-img{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
-.ds-img img{width:100%;height:100%;object-fit:cover;display:block}
-.ds-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(11,10,9,.92))}
-.ds-occ{position:absolute;top:12px;right:12px;z-index:2;font-size:11.5px;padding:5px 11px;border-radius:999px;
+
+.book-wrap{overflow:hidden;padding-bottom:54px}
+.bk-stage{width:100%;display:flex;justify-content:center;padding:34px 0 10px;perspective:2600px;perspective-origin:50% 34%}
+.bk{position:relative;width:min(100%,980px);aspect-ratio:16/10.4;transform:rotateX(9deg);transform-style:preserve-3d;
+  filter:drop-shadow(0 46px 44px rgba(0,0,0,.75))}
+/* body / spine / edges */
+.bk-body{position:absolute;inset:0;border-radius:8px;background:linear-gradient(90deg,#0A0908,#15120E 48%,#0A0908);
+  box-shadow:inset 0 0 60px rgba(0,0,0,.9)}
+.bk-spine{position:absolute;left:50%;top:0;bottom:0;width:22px;transform:translateX(-50%);z-index:6;
+  background:linear-gradient(90deg,#000,#241C12 35%,#3A2C18 50%,#241C12 65%,#000);
+  box-shadow:0 0 18px rgba(0,0,0,.9),inset 0 0 6px rgba(228,190,123,.25)}
+.bk-spine::after{content:"";position:absolute;inset:14px 8px;border-left:1px solid rgba(228,190,123,.28);border-right:1px solid rgba(228,190,123,.14)}
+.bk-edge{position:absolute;top:6px;bottom:6px;width:10px;z-index:5;
+  background:repeating-linear-gradient(90deg,rgba(240,229,211,.16) 0 1px,transparent 1px 3px)}
+.bk-edge.r{right:-9px;border-radius:0 4px 4px 0}
+.bk-edge.b{left:8px;right:8px;top:auto;bottom:-9px;height:10px;width:auto;border-radius:0 0 4px 4px;
+  background:repeating-linear-gradient(0deg,rgba(240,229,211,.14) 0 1px,transparent 1px 3px)}
+/* spread */
+.bk-spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;direction:ltr;transform-style:preserve-3d}
+.pg{position:relative;overflow:hidden;background:#0F0D0B}
+.pg.left{border-radius:4px 0 0 4px;background:linear-gradient(180deg,#12100E,#0B0A09 70%)}
+.pg.right{border-radius:0 4px 4px 0;transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden}
+.pg.right.turning{animation:leafTurn .7s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes leafTurn{
+  0%{transform:rotateY(0deg)}
+  55%{transform:rotateY(-96deg) skewY(-1.2deg)}
+  100%{transform:rotateY(-176deg)}
+}
+/* paper texture on both pages */
+.pg::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23p)' opacity='.055'/></svg>");
+  mix-blend-mode:screen}
+/* curved page shading near the spine */
+.pg.left::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+  background:linear-gradient(90deg,transparent 62%,rgba(0,0,0,.55))}
+.pg.right::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+  background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 38%)}
+/* moving shadow while turning */
+.bk-shadow{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.25) 40%,transparent 70%)}
+.bk-shadow.on{opacity:1}
+/* cover */
+.bk-cover{position:absolute;inset:0;z-index:8;transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .9s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.bk-cover .cv,.cv-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:8px;overflow:hidden}
+.bk-cover .cv{display:grid;place-items:center;text-align:center;padding:40px 30px;
+  background:radial-gradient(120% 80% at 50% 0%,#1E1810 0%,#0C0B09 62%),linear-gradient(180deg,#0C0B09,#070706);
+  border:1px solid rgba(228,190,123,.28);
+  box-shadow:inset 0 0 0 1px rgba(228,190,123,.10),inset 0 0 70px rgba(0,0,0,.9)}
+.cv-back{transform:rotateY(180deg);display:grid;place-items:center;text-align:center;padding:40px;
+  background:linear-gradient(180deg,#17130E,#0A0908);border:1px solid rgba(228,190,123,.16);
+  box-shadow:inset 0 0 70px rgba(0,0,0,.85)}
+.cv-back .mark{width:38px;height:38px;color:rgba(228,190,123,.55)}
+.cv-back p{margin:14px 0 0;font-family:system-ui,sans-serif;letter-spacing:.38em;font-size:10px;color:rgba(228,190,123,.5)}
+/* leaf (turning page with front+back faces) */
+.leaf{position:absolute;top:0;bottom:0;left:50%;right:0;z-index:7;display:none;pointer-events:none;
+  transform-origin:left center;transform-style:preserve-3d}
+.leaf.on{display:block}
+.leaf.turn{animation:leafTurn .7s cubic-bezier(.35,.05,.3,1) forwards}
+.lf{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;background:#0F0D0B}
+.lf.b{transform:rotateY(180deg)}
+.lf .shade{position:absolute;inset:0;z-index:5;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.15) 45%,rgba(255,245,225,.06) 88%)}
+.bk-cover.open{transform:rotateY(-166deg)}
+.bk-cover .cv::before{content:"";position:absolute;inset:16px;border:1px solid rgba(228,190,123,.30);border-radius:3px;pointer-events:none}
+.bk-cover .cv::after{content:"";position:absolute;left:0;top:0;bottom:0;width:34px;
+  background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,0));pointer-events:none}
+.cv{display:grid;place-items:center;text-align:center;padding:40px 30px}
+.cv .mark{width:46px;height:46px;color:var(--gold);margin:0 auto 16px}
+.cv .en{font-family:system-ui,sans-serif;letter-spacing:.42em;font-size:11px;color:#B9A98F;margin:0 0 16px}
+.cv h3{margin:0 0 10px;font-family:'El Messiri',serif;font-size:clamp(24px,3.4vw,38px);color:var(--gold)}
+.cv .ar{margin:0 0 4px;font-size:14px;color:#DCD0BE}
+.cv .yr{font-family:system-ui,sans-serif;letter-spacing:.34em;font-size:10px;color:#6d635a;margin:14px 0 22px}
+/* right page preview */
+.pv{position:absolute;inset:0}
+.pv img{width:100%;height:100%;object-fit:cover;display:block}
+.pv .occ{position:absolute;top:14px;right:14px;z-index:5;font-size:11px;padding:5px 11px;border-radius:999px;
   background:rgba(11,10,9,.72);border:1px solid var(--line2);color:var(--gold);backdrop-filter:blur(6px)}
-.ds-body{padding:16px 16px 18px;background:#0F0D0B}
-.ds-body h3{margin:0 0 4px;font-family:'El Messiri',serif;font-size:19px;color:#F0E5D3}
-.ds-mood{margin:0 0 8px;font-size:12px;color:var(--gold)}
-.ds-desc{margin:0 0 14px;font-size:13px;line-height:1.85;color:var(--muted)}
-.ds-acts{display:flex;gap:8px}
-.ds-acts .btn{flex:1;justify-content:center;font-size:13px;padding:11px 12px}
-.ds-cover{background:radial-gradient(120% 90% at 50% 0%,#1B1610,#0B0A09 65%);display:grid;place-items:center;padding:22px;height:100%}
-.cv{text-align:center;max-width:300px}
-.cv svg{width:40px;height:40px;color:var(--gold);margin-bottom:14px}
-.cv-k{margin:0;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
-.cv h3{margin:6px 0 4px;font-family:'El Messiri',serif;font-size:26px;color:var(--gold)}
-.cv-n{margin:0 0 18px;font-size:13px;color:var(--muted)}
-.cv-h{margin:0 0 14px;font-size:13px;line-height:1.9;color:#DCD0BE}
-.cv-note{margin:0;font-size:11.5px;color:#6d635a;border-top:1px solid rgba(232,201,122,.18);padding-top:12px}
+.pv::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.45),transparent 50%)}
+/* left page info */
+.info{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;direction:rtl;text-align:right;z-index:2;
+  padding:clamp(22px,3vw,40px) clamp(44px,5.4vw,80px) clamp(22px,3vw,40px) clamp(24px,3vw,44px)}
+.info .k{font-size:11px;letter-spacing:.18em;color:var(--muted);margin:0 0 10px}
+.info h3{margin:0 0 8px;letter-spacing:0;font-family:'El Messiri',serif;font-size:clamp(20px,2.4vw,27px);color:#F0E5D3}
+.info .st{margin:0 0 12px;font-size:12.5px;color:var(--gold)}
+.info .ds2{margin:0 0 22px;font-size:13.5px;line-height:1.95;color:var(--muted)}
+.info .thumb{display:none}
+.info .acts{display:flex;flex-direction:column;gap:10px}
+.info .acts .btn{justify-content:center;font-size:13.5px;padding:12px 14px}
+/* controls */
 .book-bar{display:flex;align-items:center;gap:16px}
-.bk-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:rgba(20,18,16,.9);
+.bk-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(20,18,16,.9);
   color:var(--gold);font-size:20px;line-height:1;cursor:pointer;transition:.2s}
 .bk-btn:hover:not(:disabled){background:var(--gold);color:#0B0A09}
 .bk-btn:disabled{opacity:.3;cursor:default}
-.pg-no{font-family:'El Messiri',serif;font-size:14px;color:var(--muted);min-width:64px;text-align:center}
+.pg-no{font-family:'El Messiri',serif;font-size:14px;color:var(--muted);min-width:120px;text-align:center}
 .book-hint{margin:0;font-size:12px;color:#6d635a}
 .cat-grid{display:none;grid-template-columns:1fr;gap:14px}
 .cat-grid .card{padding:0;overflow:hidden}
-@media(max-width:340px){
-  .book-wrap{display:none}
-  .cat-grid{display:grid}
+.cat-grid img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+/* mobile: single page, cover as card */
+@media(max-width:899px){
+  .bk-stage{perspective:none;padding:8px 0 0}
+  .bk{aspect-ratio:4/5;max-width:440px;transform:none}
+  .bk{aspect-ratio:auto}
+  .bk-spread{position:relative;inset:auto;grid-template-columns:1fr}
+  .pg{min-height:460px}
+  .pg.left{display:block}
+  .bk-spine,.bk-edge.r,.bk-edge.b{display:none}
+  .pg.right{display:none}
+  .info{padding:20px 18px;justify-content:flex-end;background:linear-gradient(transparent,rgba(11,10,9,.97) 46%)}
+  .info .ds2{display:none}
+  .info .acts{flex-direction:row;gap:8px}
+  .info .acts .btn{flex:1;font-size:12.5px;padding:11px 8px}
+  .bk-cover{transform:none}
+  .bk-cover.open{transform:none;opacity:0;pointer-events:none}
+  .cv{padding:26px 20px}
 }
-@media(prefers-reduced-motion:reduce){
-  .book-wrap{display:none}
-  .cat-grid{display:grid}
-  .leaf{transition:none}
+@media (max-width:899px){
+  .info{position:relative;inset:auto;min-height:0;padding:18px 18px 22px}
+  .info .ds2{display:block}
+  .info .thumb{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin:0 0 14px}
+  .bk-cover .cv{padding:26px 20px}
 }
-@media(min-width:760px){ .book{width:min(100%,440px)} }
+@media(max-width:340px){ .book-wrap{display:none} .cat-grid{display:grid} }
+@media(prefers-reduced-motion:reduce){ .book-wrap{display:none} .cat-grid{display:grid} }
 </style>
 </head>
 <body>
@@ -516,19 +590,27 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
     <div class="sec-head">
       <div class="kicker">التصميمات</div>
       <h2>اقلب الكتاب واختار تصميمك</h2>
-      <p>كل تصميم بيشتغل مع أي باقة — <b style="color:var(--gold);font-weight:600">التصميم مش الباقة</b>. اقلب الصفحات، شوف المثال كامل، وبعدها اختار.</p>
+      <p>كل تصميم بيشتغل مع أي باقة — <b style="color:var(--gold);font-weight:600">التصميم مش الباقة</b>.</p>
     </div>
     <div class="cat-tabs" id="catTabs" role="tablist" aria-label="نوع المناسبة"></div>
     <div class="book-wrap" id="bookWrap">
-      <div class="book" id="book" tabindex="0" aria-label="كتالوج التصميمات — استخدم الأسهم أو اسحب">
-        <div class="leaf" id="leaf">
-          <div class="face front" id="faceFront"></div>
-          <div class="face back" id="faceBack"></div>
+      <div class="bk-stage">
+        <div class="bk" id="book" tabindex="0" aria-label="كتالوج التصميمات — استخدم الأسهم أو اسحب">
+          <div class="bk-body"></div>
+          <div class="bk-edge r"></div><div class="bk-edge b"></div>
+          <div class="bk-spread">
+            <div class="pg left" id="pgLeft"></div>
+            <div class="pg right" id="pgRight"></div>
+          </div>
+          <div class="bk-cover" id="bkCover"></div>
+          <div class="leaf" id="bkLeaf"><div class="lf f" id="lfF"></div><div class="lf b" id="lfB"></div></div>
+          <div class="bk-shadow" id="bkShadow"></div>
+          <div class="bk-spine"></div>
         </div>
       </div>
       <div class="book-bar">
         <button class="bk-btn" id="prevPg" type="button" aria-label="الصفحة السابقة">›</button>
-        <span class="pg-no" id="pgNo">١ / ٣</span>
+        <span class="pg-no" id="pgNo">صفحة ١ من ١</span>
         <button class="bk-btn" id="nextPg" type="button" aria-label="الصفحة التالية">‹</button>
       </div>
       <p class="book-hint">اسحب بإيدك أو استخدم الأسهم</p>
@@ -821,146 +903,146 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
 <script>
 (function(){
   "use strict";
-  var D = (window.DESIGNS||[]).slice(), OCC = window.OCCASIONS||[];
+  var D=(window.DESIGNS||[]).slice(), OCC=window.OCCASIONS||[];
   var tabs=document.getElementById('catTabs'), book=document.getElementById('book'),
-      leaf=document.getElementById('leaf'), front=document.getElementById('faceFront'),
-      back=document.getElementById('faceBack'), pgNo=document.getElementById('pgNo'),
-      prev=document.getElementById('prevPg'), next=document.getElementById('nextPg'),
-      grid=document.getElementById('catGrid'), wrap=document.getElementById('bookWrap');
+      left=document.getElementById('pgLeft'), right=document.getElementById('pgRight'),
+      cover=document.getElementById('bkCover'), shadow=document.getElementById('bkShadow'),
+      pgNo=document.getElementById('pgNo'), prev=document.getElementById('prevPg'),
+      next=document.getElementById('nextPg'), grid=document.getElementById('catGrid'),
+      leaf=document.getElementById('bkLeaf'), lfF=document.getElementById('lfF'), lfB=document.getElementById('lfB');
   if(!tabs||!D.length) return;
-  var occ = OCC.length ? OCC[0].id : 'all', list=[], i=0, busy=false;
-
+  var occ=OCC.length?OCC[0].id:'all', list=[], i=0, busy=false, opened=false;
+  function isWide(){ return window.matchMedia('(min-width:900px)').matches; }
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function ar(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d];});}
+  function occLabel(id){var o=OCC.filter(function(x){return x.id===id;})[0];return o?o.label:'';}
 
-  function soonHTML(occLabel){
-    return '<div class="ds ds-cover"><div class="cv"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14c7.5 16 13.5 22 30 27-16.5 5-22.5 11-30 27-7.5-16-13.5-22-30-27 16.5-5 22.5-11 30-27Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>'+
-      '<p class="cv-k">'+esc(occLabel)+'</p><h3>بنجهّز التصميمات</h3>'+
-      '<p class="cv-h">التصميمات دي لسه بتترسم. لو محتاجها دلوقتي، كلّمنا وهنعملك واحدة على مزاجك.</p>'+
-      '<a class="btn btn-gold" href="#order" style="display:inline-flex;margin-top:6px">كلّمنا على واتساب</a></div></div>';
+  function coverHTML(){
+    return '<div class="cv">'+
+      '<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14c7.5 16 13.5 22 30 27-16.5 5-22.5 11-30 27-7.5-16-13.5-22-30-27 16.5-5 22.5-11 30-27Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>'+
+      '<p class="en">MONASABA</p>'+
+      '<h3>فن اللحظات</h3>'+
+      '<p class="ar">مجموعة تصميمات المناسبات</p>'+
+      '<p class="en">THE ART OF MOMENTS</p>'+
+      '<p class="yr">DESIGN COLLECTION 2027</p>'+
+      '<button class="btn btn-gold" type="button" id="openCol">افتح المجموعة</button>'+
+      '</div>'+
+      '<div class="cv-back"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14c7.5 16 13.5 22 30 27-16.5 5-22.5 11-30 27-7.5-16-13.5-22-30-27 16.5-5 22.5-11 30-27Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg><p>MONASABA</p></div>';
   }
-  function coverHTML(occLabel, n){
-    return '<div class="ds ds-cover"><div class="cv"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14c7.5 16 13.5 22 30 27-16.5 5-22.5 11-30 27-7.5-16-13.5-22-30-27 16.5-5 22.5-11 30-27Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>'+
-      '<p class="cv-k">كتالوج مناسبة</p><h3>'+esc(occLabel)+'</h3>'+
-      '<p class="cv-n">'+ar(n)+' '+(n===1?'تصميم':(n===2?'تصميمين':'تصاميم'))+'</p>'+
-      '<p class="cv-h">اقلب الصفحة عشان تشوف التصميم كامل، وتقدر تختاره وتكمّل طلبك في دقيقة.</p>'+
-      '<p class="cv-note">كل تصميم بيشتغل مع أي باقة — التصميم مش الباقة.</p></div></div>';
+  function infoHTML(d){
+    return '<div class="info">'+
+      '<img class="thumb" src="'+esc(d.preview)+'" alt="'+esc(d.alt||d.name)+'" loading="lazy">'+
+      '<p class="k">'+esc(occLabel(d.category))+'</p>'+
+      '<h3>'+esc(d.name)+'</h3>'+
+      '<p class="st">'+esc(d.style||'')+'</p>'+
+      '<p class="ds2">'+esc(d.description||'')+'</p>'+
+      '<div class="acts">'+
+      '<a class="btn btn-line" href="'+esc(d.exampleUrl)+'" target="_blank" rel="noopener">شاهد المثال كامل</a>'+
+      '<button class="btn btn-gold" type="button" data-pick="'+esc(d.id)+'" data-name="'+esc(d.name)+'">اختار التصميم ده</button>'+
+      '</div></div>';
   }
-  function cardHTML(d){
-    var occName=(OCC.filter(function(o){return o.id===d.occasion;})[0]||{}).label||'';
-    return '<div class="ds"><div class="ds-img">'+
-      '<span class="ds-occ">'+esc(occName)+'</span>'+
-      '<img src="'+esc(d.img)+'" alt="'+esc(d.alt||d.title)+'" loading="lazy" decoding="async">'+
-      '</div><div class="ds-body">'+
-      '<h3>'+esc(d.title)+'</h3>'+
-      '<p class="ds-mood">'+esc(d.mood||'')+'</p>'+
-      '<p class="ds-desc">'+esc(d.desc||'')+'</p>'+
-      '<div class="ds-acts">'+
-      '<a class="btn btn-line" href="'+esc(d.href)+'" target="_blank" rel="noopener" data-view="1">شاهد المثال كامل</a>'+
-      '<button class="btn btn-gold" type="button" data-pick="'+esc(d.id)+'">اختار التصميم ده</button>'+
-      '</div></div></div>';
+  function previewHTML(d){
+    return '<div class="pv"><span class="occ">'+esc(occLabel(d.category))+'</span>'+
+      '<img src="'+esc(d.preview)+'" alt="'+esc(d.alt||d.name)+'" loading="lazy" decoding="async"></div>';
   }
-  function fill(el,d){
-    if(!d) return;
-    if(d.__cover) el.innerHTML = coverHTML(d.occLabel, d.n);
-    else if(d.__soon) el.innerHTML = soonHTML(d.occLabel);
-    else el.innerHTML = cardHTML(d);
+  function soonHTML(){
+    return '<div class="cv"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14c7.5 16 13.5 22 30 27-16.5 5-22.5 11-30 27-7.5-16-13.5-22-30-27 16.5-5 22.5-11 30-27Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>'+
+      '<h3>بنجهّز التصميمات</h3><p class="ar">المناسبة دي لسه بتترسم. لو محتاجها دلوقتي كلّمنا.</p>'+
+      '<a class="btn btn-gold" href="#order" style="margin-top:14px">كلّمنا على واتساب</a></div>';
   }
-  function pages(){
-    var lbl=(OCC.filter(function(o){return o.id===occ;})[0]||{}).label||'كل التصميمات';
-    if(!list.length) return [{__soon:true, occLabel:lbl}];
-    return [{__cover:true, occLabel:lbl, n:list.length}].concat(list);
-  }
+  function pages(){ return list.length ? list : [{__soon:1}]; }
 
-  function paint(){
-    var P=pages();
-    if(i<0) i=0; if(i>P.length-1) i=P.length-1;
-    fill(front, P[i]);
-    pgNo.textContent = 'صفحة '+ar(i+1)+' من '+ar(P.length);
-    prev.disabled = i===0; next.disabled = i===P.length-1;
+  function render(){
+    var P=pages(), cur=P[i]||P[0];
+    if(cur.__soon){
+      left.innerHTML=''; right.innerHTML=''; right.style.visibility='visible';
+      cover.innerHTML=soonHTML(); cover.classList.remove('open'); opened=false;
+      pgNo.textContent='صفحة ١ من ١'; prev.disabled=true; next.disabled=true;
+      return;
+    }
+    left.innerHTML=infoHTML(cur); right.innerHTML=previewHTML(cur); right.style.visibility='visible';
+    cover.innerHTML=coverHTML();
+    if(!opened) cover.classList.remove('open');
+    pgNo.textContent='صفحة '+ar(i+1)+' من '+ar(P.length);
+    prev.disabled=i===0; next.disabled=i===P.length-1;
+    var oc=document.getElementById('openCol');
+    if(oc) oc.addEventListener('click',function(ev){ ev.stopPropagation(); openBook(); });
+  }
+  function openBook(){
+    if(opened) return;
+    opened=true;
+    cover.classList.add('open');
+  }
+  function turn(dir){
+    if(busy||!opened) return;
+    var P=pages(), t=i+dir;
+    if(t<0||t>P.length-1) return;
+    busy=true;
+    shadow.classList.add('on');
+    if(!isWide()||dir<0){
+      right.style.opacity='0';
+      setTimeout(function(){ i=t; render(); right.style.opacity='1'; shadow.classList.remove('on'); busy=false; },260);
+      return;
+    }
+    lfF.innerHTML=previewHTML(P[i])+'<div class="shade"></div>';
+    lfB.innerHTML=previewHTML(P[t])+'<div class="shade"></div>';
+    right.innerHTML=previewHTML(P[t]);
+    leaf.classList.add('on');
+    void leaf.offsetWidth;
+    leaf.classList.add('turn');
+    setTimeout(function(){
+      i=t; render();
+      leaf.classList.remove('turn'); leaf.classList.remove('on');
+      shadow.classList.remove('on'); busy=false;
+    },700);
   }
   function setList(){
-    list = D.filter(function(d){ return occ==='all' || d.occasion===occ; });
-    i=0; paint();
-    grid.innerHTML = list.map(function(d){
-      var occName=(OCC.filter(function(o){return o.id===d.occasion;})[0]||{}).label||'';
-      return '<a class="card" href="'+esc(d.href)+'" target="_blank" rel="noopener">'+
-        '<div class="ex-th"><img src="'+esc(d.img)+'" alt="'+esc(d.alt||d.title)+'" loading="lazy"></div>'+
-        '<div class="card-meta"><div class="row"><h3>'+esc(d.title)+'</h3></div>'+
-        '<small>'+esc(occName)+' · '+esc(d.mood||'')+'</small>'+
+    list=D.filter(function(d){return occ==='all'||d.category===occ;});
+    i=0; opened=false; render();
+    grid.innerHTML=list.map(function(d){
+      return '<a class="card" href="'+esc(d.exampleUrl)+'" target="_blank" rel="noopener">'+
+        '<img src="'+esc(d.preview)+'" alt="'+esc(d.alt||d.name)+'" loading="lazy">'+
+        '<div class="card-meta"><div class="row"><h3>'+esc(d.name)+'</h3></div>'+
+        '<small>'+esc(occLabel(d.category))+' · '+esc(d.style||'')+'</small>'+
         '<span class="ex-go">شاهد المثال كامل</span></div></a>';
     }).join('');
   }
 
-  function turn(dir){
-    if(busy) return;
-    var P=pages(), t = i + (dir>0?1:-1);
-    if(t<0 || t>P.length-1) return;
-    busy=true; book.classList.add('turning');
-    fill(back, P[t]);
-    leaf.classList.add('flip');
-    setTimeout(function(){
-      fill(front, P[t]);
-      leaf.style.transition='none';
-      leaf.classList.remove('flip');
-      void leaf.offsetWidth;
-      leaf.style.transition='';
-      book.classList.remove('turning');
-      i=t; pgNo.textContent = ar(i+1)+' / '+ar(P.length);
-      prev.disabled = i===0; next.disabled = i===P.length-1;
-      busy=false;
-    }, 720);
-  }
-
-  /* tabs */
   OCC.forEach(function(o,k){
     var b=document.createElement('button');
     b.type='button'; b.setAttribute('role','tab'); b.textContent=o.label;
-    b.setAttribute('aria-selected', k===0 ? 'true':'false');
+    b.setAttribute('aria-selected',k===0?'true':'false');
     b.addEventListener('click',function(){
       occ=o.id;
       [].forEach.call(tabs.children,function(x){x.setAttribute('aria-selected','false');});
-      b.setAttribute('aria-selected','true');
-      setList();
+      b.setAttribute('aria-selected','true'); setList();
     });
     tabs.appendChild(b);
   });
-
-  /* controls */
+  cover.addEventListener('click',openBook);
   next.addEventListener('click',function(){ turn(1); });
   prev.addEventListener('click',function(){ turn(-1); });
   book.addEventListener('keydown',function(e){
-    if(e.key==='ArrowLeft'){ e.preventDefault(); turn(1); }
-    if(e.key==='ArrowRight'){ e.preventDefault(); turn(-1); }
+    if(e.key==='ArrowLeft'){e.preventDefault();turn(1);}
+    if(e.key==='ArrowRight'){e.preventDefault();turn(-1);}
+    if(e.key==='Enter'&&!opened){e.preventDefault();openBook();}
   });
-
-  /* swipe */
-  var x0=null, y0=null;
-  book.addEventListener('pointerdown',function(e){ x0=e.clientX; y0=e.clientY; });
+  var x0=null;
+  book.addEventListener('pointerdown',function(e){x0=e.clientX;});
   book.addEventListener('pointerup',function(e){
-    if(x0===null) return;
-    var dx=e.clientX-x0, dy=e.clientY-y0; x0=null;
-    if(Math.abs(dx)<40 || Math.abs(dy)>Math.abs(dx)) return;
-    if(dx<0) turn(1); else turn(-1);
+    if(x0===null)return; var dx=e.clientX-x0; x0=null;
+    if(Math.abs(dx)<50)return; turn(dx<0?1:-1);
   });
-  book.addEventListener('pointercancel',function(){ x0=null; });
-
-  /* اختار التصميم — مش بيقلب ولا بيقفل الصفحة */
   document.addEventListener('click',function(e){
-    var p=e.target.closest('[data-pick]');
-    if(!p) return;
+    var p=e.target.closest('[data-pick]'); if(!p) return;
     e.preventDefault();
-    var d=D.filter(function(x){return x.id===p.getAttribute('data-pick');})[0];
-    if(!d) return;
+    var id=p.getAttribute('data-pick'), name=p.getAttribute('data-name')||'';
     var notes=document.getElementById('notes');
-    if(notes && !notes.value.trim()) notes.value='عايز تصميم: '+d.title;
+    if(notes) notes.value='التصميم: '+name+' (كود: '+id+')'+(notes.value.trim()?' | '+notes.value.trim():'');
     var order=document.getElementById('order');
     if(order) order.scrollIntoView({behavior:'smooth',block:'start'});
-    var btn=document.getElementById('copyBtn');
-    if(btn){ btn.classList.add('ok'); var old=btn.textContent; btn.textContent='اخترنا '+d.title;
-      setTimeout(function(){ btn.classList.remove('ok'); btn.textContent=old; },2000); }
   });
-
+  window.addEventListener('resize',function(){ if(!busy) render(); });
   setList();
 })();
 </script>
