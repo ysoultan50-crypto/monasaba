@@ -344,6 +344,12 @@ body[data-grain="off"] .grain{display:none}
 .reel.open .ctr .wrap{opacity:1}
 
 .op.open .hint{opacity:0 !important;transition:opacity .3s ease}
+/* photo strip on opening scenes so every design shows real photos at once */
+.op-strip{position:absolute;left:0;right:0;bottom:calc(9% + 30px);display:flex;gap:8px;justify-content:center;
+  z-index:4;pointer-events:none}
+.op-strip img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid rgba(228,190,123,.35);
+  box-shadow:0 8px 18px -10px #000;opacity:.92;display:block}
+.op.open .op-strip{opacity:0;transition:opacity .45s ease}
 </style>
 </head>
 <body data-motion="fade">
@@ -721,6 +727,7 @@ body[data-grain="off"] .grain{display:none}
     return s;
   }
 
+  var OPENS={curtain:1,gift:1,magazine:1,starmap:1,game:1,envelope:1,countdown:1,lanterns:1,cap:1,balloons:1,bloom:1,reel:1};
   var RENDER={intro:sectionIntro,message:sectionMessage,photos:sectionPhotos,wish:sectionWish,final:sectionFinal,
     curtain:sectionCurtain,gift:sectionGift,magazine:sectionMag,starmap:sectionStar,game:sectionGame,
     envelope:sectionEnvelope,countdown:sectionCountdown,
@@ -735,6 +742,14 @@ body[data-grain="off"] .grain{display:none}
       if(D.final){ data.finalTitle=D.final.title; data.finalSub=D.final.sub; }
       var node=fn(data);
       node.dataset.kind=name;
+      if(OPENS[name] && (D.data&&D.data.photos||[]).length){
+        var strip=el("div","op-strip");
+        (D.data.photos||[]).slice(0,3).forEach(function(ph){
+          var im=document.createElement("img"); im.src=ph.src; im.alt=ph.alt||""; im.loading="lazy";
+          strip.appendChild(im);
+        });
+        node.appendChild(strip);
+      }
       app.appendChild(node);
     });
     go(0,true);
