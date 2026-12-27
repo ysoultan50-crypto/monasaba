@@ -364,6 +364,16 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
   .f-actions .btn{width:100%;flex:1 1 auto}
 }
 </style>
+<style>
+.privacy{margin-top:18px;border:1px solid var(--line2);border-radius:18px;padding:22px 24px;background:rgba(232,201,122,.03)}
+.pv-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pv-head svg{width:20px;height:20px;color:var(--gold);flex:none}
+.pv-head h3{font-family:'El Messiri',serif;font-size:18px;color:#F0E5D3;font-weight:600;margin:0}
+.privacy ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.privacy li{position:relative;padding-right:20px;color:var(--muted);font-size:14.5px;line-height:1.85}
+.privacy li::before{content:"✓";position:absolute;right:0;top:0;color:var(--gold);font-size:13px}
+@media(max-width:640px){.privacy{padding:18px 16px}.privacy li{font-size:13.5px;line-height:1.9}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -591,9 +601,19 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
       <tr><th>Timeline للذكريات</th><td class="no" data-p="أساسي">—</td><td class="no" data-p="بريميوم">—</td><td class="yes" data-p="ألتيميت">✓</td></tr>
       <tr><th>كلمة سر للصفحة</th><td class="no" data-p="أساسي">—</td><td class="no" data-p="بريميوم">—</td><td class="yes" data-p="ألتيميت">✓</td></tr>
       <tr><th>تعديلات بعد التسليم</th><td class="no" data-p="أساسي">—</td><td class="no" data-p="بريميوم">—</td><td class="yes" data-p="ألتيميت">✓</td></tr>
+      <tr><th>اللينك شغال</th><td class="txt" data-p="أساسي">سنة كاملة</td><td class="txt" data-p="بريميوم">سنة كاملة</td><td class="txt" data-p="ألتيميت">سنة كاملة</td></tr>
+      <tr><th>تعديلات مجانية</th><td class="txt" data-p="أساسي">٢</td><td class="txt" data-p="بريميوم">٤</td><td class="txt" data-p="ألتيميت">غير محدودة لأسبوع</td></tr>
       <tr><th>مدة التسليم</th><td class="txt" data-p="أساسي">٢٤ ساعة</td><td class="txt" data-p="بريميوم">٢٤ ساعة</td><td class="txt" data-p="ألتيميت">٢٤ ساعة</td></tr>
         </tbody>
       </table>
+    </div>
+    <div class="privacy">
+      <div class="pv-head"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg><h3>الخصوصية</h3></div>
+      <ul>
+        <li>الصور والكلام اللي بتبعتها بتوصلنا على واتساب، ومحدش بيشوفها غيرنا — مش بننشرها ولا بنستخدمها في أي حاجة تانية.</li>
+        <li>لو عايز، بنقفل الصفحة بكلمة سر، والباسورد يتبعت للمدعوين بس.</li>
+        <li>لينك الصفحة مش بيتفهرس في جوجل — يتبعت بس للي إنت عايزه.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -671,10 +691,11 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
     </div>
     <div class="faq">
       <details open><summary>بتاخدوا قد إيه؟</summary><p>٢٤ ساعة من تأكيد الدفع. بنبعتلك معاينة الأول، والوقت بيبدأ من ساعتها.</p></details>
-      <details><summary>أقدر أعدّل كام مرة؟</summary><p>قبل التسليم بتعدّل براحتك لحد ما توافق على المعاينة. بعد التسليم، التعديلات موجودة في باقة ألتيميت — بنعملها معاك على واتساب.</p></details>
+      <details><summary>أقدر أعدّل كام مرة؟</summary><p>قبل التسليم بتعدّل براحتك لحد ما توافق على المعاينة. بعد التسليم: تعديلين مجانيين في الأساسي، ٤ في بريميوم، وغير محدودة لمدة أسبوع في ألتيميت. أي تعديل بعد كده بيتحاسب عليه.</p></details>
+      <details><summary>مين بيشوف الصور والرسايل؟</summary><p>إحنا بس. الصور والكلام بتيجي على واتساب، ومش بننشرها ولا بنستخدمها في أي حاجة تانية. ولو حابب، بنقفل الصفحة بكلمة سر، ولينكها مش بيتفهرس في جوجل.</p></details>
       <details><summary>الصور بتبعتها إزاي؟</summary><p>تبعتهم على واتساب وقت الطلب. ٨–١٠ صور أحسن من ٣٠، وبنختار أحسنهم ونظبط القص والإضاءة. الصور مش بتظهر لحد غيرك — الصفحة على لينك مش متسجل في جوجل.</p></details>
       <details><summary>ينفع أكتر من رقم؟</summary><p>الصفحة بلينك واحد يتبعت لأي عدد من الناس على واتساب، والدعوات فيها تأكيد حضور. لو محتاج أكتر من صفحة (فرح وعيد ميلاد مثلًا)، كل واحدة لوحدها.</p></details>
-      <details><summary>الدعوة تفضل شغالة قد إيه؟</summary><p>مفيش تاريخ انتهاء. الصفحة بتفضل على لينكها، وتقدر تبعته تاني في أي وقت — قبل المناسبة وبعدها.</p></details>
+      <details><summary>الدعوة تفضل شغالة قد إيه؟</summary><p>سنة كاملة من التسليم. الصفحة بتفضل على لينكها طول السنة، وتقدر تبعته قبل المناسبة وبعدها براحتك.</p></details>
       <details><summary>الدفع إمتى وإزاي؟</summary><p>الدفع بعد ما تشوف المعاينة وتوافق، مش قبل. بتحوّل إنستاباي أو فودافون كاش، وتبعث صورة التحويل على واتساب، وبنبدأ في نفس اليوم.</p></details>
     </div>
   </div>
