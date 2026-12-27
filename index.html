@@ -10,7 +10,7 @@ window.BRAND="Luvemora";var BRAND=window.BRAND;</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="Luvemora — صفحة هدية أو دعوة فرح بلينك واحد">
-<meta property="og:description" content="صفحة واحدة فيها صوركم وكلامكم وأغنية، تتبعت بلينك واحد على واتساب. التسليم في ٢٤ ساعة، والدفع إنستاباي أو فودافون كاش.">
+<meta property="og:description" content="صوركم، رسالتكم، وتفاصيل المناسبة في صفحة واحدة بلينك واحد على واتساب. الموسيقى والعد التنازلي حسب الباقة. التسليم في ٢٤ ساعة، والدفع إنستاباي أو فودافون كاش.">
 <meta property="og:url" content="https://ysoultan50-crypto.github.io/monasaba/">
 <meta property="og:image" content="https://ysoultan50-crypto.github.io/monasaba/assets/img/og-main.jpg">
 <meta property="og:image:width" content="1200">
@@ -621,7 +621,7 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
     <div>
       <div class="pill"><i></i> صفحة هدية شخصية · دعوة فرح</div>
       <h1>هديّة <span class="grad">تفضل معاهم</span><br>بعد ما المناسبة تخلص.</h1>
-      <p class="lead">صفحة واحدة فيها صوركم وكلامكم وأغنية بتحبها، بلينك يفتح على أي موبايل من غير تطبيق. وبنعمل دعوات الفرح بنفس الشغل — التسليم في ٢٤ ساعة.</p>
+      <p class="lead">صوركم، رسالتكم، وتفاصيل المناسبة في صفحة واحدة بلينك واحد يفتح على أي موبايل من غير تطبيق. وتقدر تضيف الموسيقى والعد التنازلي حسب الباقة. الأمثلة اللي تحت معاينات، والتصميم النهائي بيتظبّط على مناسبتك — والتسليم في ٢٤ ساعة.</p>
       <div class="cta-row">
         <a class="btn btn-gold" href="#order" data-wa="عايز أعمل صفحة هدية"><svg><use href="#i-wa"/></svg> اعمل هديتك على واتساب</a>
         <a class="btn btn-line" href="#samples">شوف الأمثلة</a>
@@ -718,7 +718,7 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
       <h2>إزاي بتطلب في ٣ خطوات</h2>
     </div>
     <div class="steps">
-      <div class="step"><div class="num">01</div><h3>اختار المناسبة</h3><p>فرح، عيد ميلاد، تخرج، مولود جديد… اختار نوع الصفحة من الباقات اللي تحت.</p></div>
+      <div class="step"><div class="num">01</div><h3>اختار مناسبتك وتصميمك</h3><p>ابدأ من الكتاب: اختار المناسبة، وبعدها التصميم اللي عاجبك — وبعدها حدد الباقة المناسبة.</p></div>
       <div class="step"><div class="num">02</div><h3>ابعت الصور والرسائل والصوت</h3><p>على واتساب: الصور اللي تحبها، الكلام اللي عايز تقوله، وأي تسجيل صوتي أو أغنية.</p></div>
       <div class="step"><div class="num">03</div><h3>استلم اللينك والـQR</h3><p>بعد ما توافق على المعاينة، بتبعثلك الصفحة على لينك مخصوص ومعاه QR جاهز للطباعة أو الإرسال.</p></div>
     </div>
@@ -831,11 +831,7 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
     </div>
     <div class="privacy">
       <div class="pv-head"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg><h3>الخصوصية</h3></div>
-      <ul>
-        <li>الصور والكلام اللي بتبعتها بتوصلنا على واتساب، ومحدش بيشوفها غيرنا — مش بننشرها ولا بنستخدمها في أي حاجة تانية.</li>
-        <li>لو عايز، الصفحة بتتسلم مشفّرة (AES-256) وباسورد خاص، والباسورد يتبعت للمدعوين بس.</li>
-        <li>لينك الصفحة مش بيتفهرس في جوجل — يتبعت بس للي إنت عايزه.</li>
-      </ul>
+      <p>صورك ورسائلك بنستخدمها لإنشاء صفحتك فقط، ومش بننشرها أو نستخدمها في أعمال تانية. الصفحات العادية غير مفهرسة في جوجل، لكن أي شخص يمتلك الرابط يمكنه فتحها. ولو محتاج خصوصية إضافية، اختار الصفحة المحمية بكلمة مرور.</p>
     </div>
   </div>
 </section>
@@ -1154,5 +1150,79 @@ h1 .grad,.kicker,.stats b,.price-strip b,.card-meta .price,.pack .price,.pill,.h
   setList();
 })();
 </script>
+<script>
+/* page-turn sound: friction + settle, user gesture only, mute toggle */
+(function(){
+  var KEY='bkSoundMuted', muted=false;
+  try{muted=localStorage.getItem(KEY)==='1';}catch(e){}
+  var ctx=null;
+  function ensure(){
+    try{
+      if(!ctx){var C=window.AudioContext||window.webkitAudioContext; if(!C) return null; ctx=new C();}
+      if(ctx.state==='suspended') ctx.resume();
+      return ctx;
+    }catch(e){return null;}
+  }
+  function noise(c,dur){
+    var n=Math.max(1,Math.floor(c.sampleRate*dur)), buf=c.createBuffer(1,n,c.sampleRate), d=buf.getChannelData(0);
+    for(var i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n);
+    var src=c.createBufferSource(); src.buffer=buf; return src;
+  }
+  function swish(){
+    var c=ensure(); if(!c) return; var t=c.currentTime;
+    var src=noise(c,0.30), bp=c.createBiquadFilter(), g=c.createGain();
+    bp.type='bandpass'; bp.Q.value=1.1;
+    bp.frequency.setValueAtTime(1500,t);
+    bp.frequency.exponentialRampToValueAtTime(4200,t+0.20);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.085,t+0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.28);
+    src.connect(bp); bp.connect(g); g.connect(c.destination);
+    src.start(t); src.stop(t+0.31);
+  }
+  function settle(){
+    var c=ensure(); if(!c) return; var t=c.currentTime+0.17;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type='sine'; o.frequency.setValueAtTime(185,t);
+    o.frequency.exponentialRampToValueAtTime(82,t+0.12);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.07,t+0.014);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.17);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+0.19);
+    var n=noise(c,0.10), lp=c.createBiquadFilter(), g2=c.createGain();
+    lp.type='lowpass'; lp.frequency.value=850;
+    g2.gain.setValueAtTime(0.05,t); g2.gain.exponentialRampToValueAtTime(0.0001,t+0.10);
+    n.connect(lp); lp.connect(g2); g2.connect(c.destination); n.start(t); n.stop(t+0.11);
+  }
+  function play(){ if(muted) return; swish(); settle(); }
+  var pgNo=document.getElementById('pgNo');
+  if(pgNo && window.MutationObserver){
+    var last=pgNo.textContent;
+    new MutationObserver(function(){
+      var now=pgNo.textContent;
+      if(now!==last){ last=now; play(); }
+    }).observe(pgNo,{childList:true,characterData:true,subtree:true});
+  }
+  var bar=document.querySelector('.book-bar');
+  if(bar){
+    var b=document.createElement('button');
+    b.type='button'; b.className='bk-txt'; b.id='sndBtn';
+    function label(){
+      b.textContent = muted ? 'الصوت مقفول' : 'صوت التقليب';
+      b.setAttribute('aria-pressed', muted ? 'false' : 'true');
+    }
+    label();
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      muted=!muted;
+      try{localStorage.setItem(KEY,muted?'1':'0');}catch(err){}
+      label();
+      if(!muted){ ensure(); }
+    });
+    bar.appendChild(b);
+  }
+})();
+</script>
+
 </body>
 </html>
