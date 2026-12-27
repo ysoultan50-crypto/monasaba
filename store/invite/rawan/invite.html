@@ -1,0 +1,117 @@
+<!doctype html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Naskh';src:local('Noto Naskh Arabic');}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0708;display:flex;justify-content:center;font-family:'Noto Naskh Arabic',serif}
+.page{width:430px;min-height:1140px;position:relative;overflow:hidden;
+ background:
+  radial-gradient(120% 80% at 50% -10%, #2a1a20 0%, #150d10 45%, #0a0708 100%);
+ color:#efe6d8;padding:0 0 34px}
+.grain{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:4px 4px;pointer-events:none}
+.frame{position:absolute;inset:16px;border:1px solid rgba(201,162,39,.28);pointer-events:none}
+.frame:after{content:"";position:absolute;inset:7px;border:1px solid rgba(201,162,39,.12)}
+.orn{display:none}
+.orn2{position:absolute;width:330px;height:330px;border:1px solid rgba(201,162,39,.06);border-radius:50%;left:50%;margin-left:-165px;top:250px;pointer-events:none}
+.orn3{position:absolute;width:250px;height:250px;border:1px solid rgba(201,162,39,.05);border-radius:50%;left:50%;margin-left:-125px;top:290px;pointer-events:none}
+.content{position:relative;z-index:2;padding:60px 40px 0;text-align:center}
+.kicker{font-size:12px;letter-spacing:5px;color:#c9a227;opacity:.9;margin-bottom:8px}
+.line{width:64px;height:1px;background:linear-gradient(90deg,transparent,#c9a227,transparent);margin:16px auto}
+h1{font-family:'Noto Naskh Arabic',serif;font-size:52px;line-height:1.45;font-weight:700;
+ background:linear-gradient(180deg,#f9eed3,#e2c273 55%,#b8912f);-webkit-background-clip:text;background-clip:text;color:transparent;
+ margin:6px 0}
+.amp{font-size:26px;color:#c9a227;opacity:.75;margin:2px 0 4px;font-family:Georgia,serif}
+.script{font-size:15px;color:#c9b79a;line-height:2;margin-top:26px}
+.shot{width:100%;height:200px;margin:28px 0 0;border-radius:2px;overflow:hidden;border:1px solid rgba(201,162,39,.35);box-shadow:0 12px 34px rgba(0,0,0,.55);position:relative}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot:after{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,39,.22);pointer-events:none}
+.date{margin-top:26px;display:inline-block;border:1px solid rgba(201,162,39,.45);padding:12px 26px;border-radius:2px}
+.date .d{font-size:24px;color:#f4e3b6;letter-spacing:2px}
+.date .t{font-size:11.5px;color:#a9967a;margin-top:4px;letter-spacing:1px}
+.venue{font-size:13px;color:#c9b79a;margin-top:14px;letter-spacing:.5px}
+.cd{display:flex;justify-content:center;gap:12px;margin-top:26px}
+.cd div{width:66px;padding:10px 0;background:rgba(201,162,39,.06);border:1px solid rgba(201,162,39,.18);border-radius:3px}
+.cd b{display:block;font-size:22px;color:#f4e3b6;font-family:Georgia,serif}
+.cd span{font-size:10px;color:#a9967a;letter-spacing:1px}
+.qr{width:104px;height:104px;margin:34px auto 0;background:#efe6d8;border-radius:3px;display:block;overflow:hidden}
+.qr:before{content:"";width:66px;height:66px;background:
+ repeating-linear-gradient(90deg,#0a0708 0 6px,#efe6d8 6px 12px),
+ repeating-linear-gradient(0deg,#0a0708 0 6px,transparent 6px 12px);
+ opacity:.9}
+.qrnote{font-size:10.5px;color:#8d7c63;margin-top:9px;letter-spacing:1px}
+.foot{margin-top:26px;font-size:10.5px;letter-spacing:4px;color:#6f6353}
+
+.lock{position:absolute;inset:0;z-index:9;background:
+  radial-gradient(120% 80% at 50% 0%, #2a1a20 0%, #150d10 45%, #080506 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 44px;text-align:center;transition:opacity .7s ease, visibility .7s}
+.lock.hide{opacity:0;visibility:hidden}
+.lock .k{font-size:11px;letter-spacing:6px;color:#c9a227;opacity:.85}
+.lock h2{font-family:'Noto Naskh Arabic',serif;font-size:40px;font-weight:700;margin:22px 0 6px;
+ background:linear-gradient(180deg,#f9eed3,#e2c273 55%,#b8912f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lock .sub{font-size:13px;color:#a9967a;line-height:1.9;margin-top:10px}
+.lock .field{margin-top:34px;width:100%;max-width:250px;position:relative}
+.lock input{width:100%;background:rgba(201,162,39,.05);border:1px solid rgba(201,162,39,.4);border-radius:2px;
+ color:#f4e3b6;font-size:19px;text-align:center;padding:14px 10px;letter-spacing:3px;font-family:Georgia,serif;outline:none}
+.lock input::placeholder{color:#6f6353;letter-spacing:1px;font-size:14px}
+.lock input:focus{border-color:rgba(201,162,39,.8);box-shadow:0 0 0 3px rgba(201,162,39,.08)}
+.lock button{margin-top:16px;width:100%;max-width:250px;padding:14px;border:none;border-radius:2px;cursor:pointer;
+ background:linear-gradient(180deg,#e6c883,#c9a227);color:#1b1200;font-size:15px;font-weight:700;font-family:'Noto Naskh Arabic',serif}
+.lock .err{color:#c96a5a;font-size:12px;height:16px;margin-top:12px;opacity:0;transition:opacity .25s}
+.lock .err.on{opacity:1}
+.lock .hint{font-size:11px;color:#5f5546;margin-top:26px;letter-spacing:1px}
+</style></head>
+<body>
+<div class="page">
+
+<div class="lock" id="lock">
+  <div class="k">R O S O L</div>
+  <h2>ليلة عمر</h2>
+  <div class="sub">الدعوة محتاجة باسوورد<br>اكتب تاريخ الفرح</div>
+  <div class="field"><input id="pw" type="text" inputmode="numeric" placeholder="يوم / شهر / سنة" autocomplete="off"></div>
+  <button onclick="openInvite()">افتح الدعوة</button>
+  <div class="err" id="err">التاريخ مش مظبوط، جرّب تاني</div>
+  <div class="hint">RAWAN &amp; HUSSEIN</div>
+</div>
+<script>
+function norm(s){return (s||"").replace(/[^0-9]/g,"");}
+function openInvite(){
+  var v=norm(document.getElementById("pw").value);
+  if(v==="28082028"||v==="2882028"||v==="2808202"){
+    document.getElementById("lock").classList.add("hide");
+  } else {
+    var e=document.getElementById("err"); e.classList.add("on");
+    setTimeout(function(){e.classList.remove("on")},2200);
+  }
+}
+document.getElementById("pw").addEventListener("keydown",function(ev){if(ev.key==="Enter")openInvite();});
+</script>
+
+  <div class="grain"></div>
+  <div class="orn2"></div><div class="orn3"></div>
+  <div class="frame"></div>
+  <div class="content">
+    <div class="kicker">R O S O L</div>
+    <div class="line"></div>
+    <div class="script" style="margin-top:0;font-size:13px;letter-spacing:2px;color:#a9967a">ليلة عمر</div>
+    <h1>روان<br><span class="amp">&amp;</span><br>حسين</h1>
+    <div class="line"></div>
+    <div class="script">بقلوب مليانة فرح، بنعزمكم تشاركونا<br>أجمل ليلة في عمرنا</div>
+
+    <div class="shot"><img src="panel.jpg" alt=""></div>
+    <div class="date">
+      <div class="d">28 أغسطس 2028</div>
+      <div class="t">الاثنين · 8 مساءً</div>
+    </div>
+    <div class="venue">قاعات جولدن نايل · البحر الأعظم، الجيزة</div>
+    <div class="cd">
+      <div><b>609</b><span>يوم</span></div>
+      <div><b>18</b><span>ساعة</span></div>
+      <div><b>50</b><span>دقيقة</span></div>
+      <div><b>00</b><span>ثانية</span></div>
+    </div>
+    <div class="qr"><img src="qr.png" style="width:100%;height:100%;display:block;border-radius:3px"></div>
+    <div class="qrnote">امسح الكود · موقع القاعة</div>
+    <div class="foot">R O S O L &nbsp;·&nbsp; E G Y P T</div>
+  </div>
+</div>
+</body></html>
