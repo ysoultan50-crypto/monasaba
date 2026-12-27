@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ysoultan50-crypto.github.io/monasaba/store/sitemap.xml
