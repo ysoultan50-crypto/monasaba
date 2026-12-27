@@ -1,4 +1,321 @@
 window.DESIGNS_ALL=window.DESIGNS_ALL||{};
+/* baby-balloons */
+window.DESIGNS_ALL["baby-balloons"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "بالونات",
+    "vars": {
+      "--bg": "#0B1119",
+      "--ink": "#EAF2FF",
+      "--muted": "#9CB0C8",
+      "--accent": "#A8C6E8",
+      "--accent2": "#F3D9A4",
+      "--card": "#F7FAFF",
+      "--cardInk": "#16202E",
+      "--radius": "18px",
+      "--font": "'El Messiri',serif"
+    },
+    "motion": "fade",
+    "grain": false
+  },
+  data: {
+    "kicker": "وصل أخيرًا",
+    "title": "أهلًا بيك",
+    "sub": "البيت بقى أحلى من امبارح.",
+    "hint": "دوس والبالونات تطير",
+    "messageTitle": "أول رسالة",
+    "body": [
+      "قبل ما تتولد كنا مستنيينك، وكنت في بالنا.",
+      "والنهاردة إنت هنا.",
+      "الدنيا بقت أوسع من أول نفس ليك."
+    ],
+    "sign": "— ماما وبابا",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/7872454.webp",
+        "alt": "قهوة",
+        "title": "هدوء",
+        "date": "٢٠٢٧"
+      },
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "حضن أول",
+        "date": "٢٠٢٧"
+      },
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "لمة",
+        "date": "٢٠٢٧"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلب أمنية صغيرة.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["balloons", "message", "photos", "wish", "final"],
+  final: {"title": "أهلًا بيك في الدنيا", "sub": "ويارب تكبر في حضن دافي."}
+};
+
+return window.DESIGN;
+})();
+
+/* baby-gift */
+window.DESIGNS_ALL["baby-gift"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "صندوق صغير",
+    "vars": {
+      "--bg": "#0B1119",
+      "--ink": "#EAF2FF",
+      "--muted": "#9CB0C8",
+      "--accent": "#A8C6E8",
+      "--accent2": "#F3D9A4",
+      "--card": "#F7FAFF",
+      "--cardInk": "#16202E",
+      "--radius": "18px",
+      "--font": "'El Messiri',serif"
+    },
+    "motion": "fade",
+    "grain": false
+  },
+  data: {
+    "kicker": "هدية صغيرة",
+    "title": "افتح الهدية",
+    "sub": "العلبة صغيرة.. والفرحة كبيرة.",
+    "hint": "دوس على العلبة",
+    "messageTitle": "للكتكوت",
+    "body": [
+      "الهدية مش لعبة ولا لبس.",
+      "الهدية إن الدنيا كلها مستنياك.",
+      "وإحنا أول اللي استنوك."
+    ],
+    "sign": "— ماما وبابا",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "أول حضن",
+        "date": "٢٠٢٧"
+      },
+      {
+        "src": "../../assets/img/ex/7872454.webp",
+        "alt": "قهوة",
+        "title": "سهر",
+        "date": "٢٠٢٧"
+      },
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "لمة",
+        "date": "٢٠٢٧"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلب أمنية صغيرة.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["gift", "photos", "message", "wish", "final"],
+  final: {"title": "ربنا يخليك", "sub": "ويحفظك من كل حاجة."}
+};
+
+return window.DESIGN;
+})();
+
+/* baby-magazine */
+window.DESIGNS_ALL["baby-magazine"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "غلاف المولود",
+    "vars": {
+      "--bg": "#0B1119",
+      "--ink": "#EAF2FF",
+      "--muted": "#9CB0C8",
+      "--accent": "#A8C6E8",
+      "--accent2": "#F3D9A4",
+      "--card": "#F7FAFF",
+      "--cardInk": "#16202E",
+      "--radius": "18px",
+      "--font": "'El Messiri',serif"
+    },
+    "motion": "fade",
+    "grain": false
+  },
+  data: {
+    "mast": "LUVEMORA",
+    "tag": "WELCOME ISSUE",
+    "lines": [
+      "عدد خاص",
+      "وصل واحد جديد"
+    ],
+    "kicker": "غلاف العدد",
+    "title": "أشهر مولود",
+    "sub": "مجلة كاملة عن أول نفس.",
+    "hint": "دوس على الغلاف",
+    "photo": "../../assets/img/ex/9035381.webp",
+    "messageTitle": "كلمة التحرير",
+    "body": [
+      "العدد ده مختلف: مش عن حكاية، عن بداية.",
+      "كل صفحة فيه لسه بتتكتب.",
+      "وأول صفحة اسمها إنت."
+    ],
+    "sign": "— هيئة التحرير",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "الغلاف",
+        "date": "٢٠٢٧"
+      },
+      {
+        "src": "../../assets/img/ex/7872454.webp",
+        "alt": "قهوة",
+        "title": "ملف",
+        "date": "٢٠٢٧"
+      },
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "العيلة",
+        "date": "٢٠٢٧"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلب أمنية صغيرة.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["magazine", "message", "photos", "wish", "final"],
+  final: {"title": "عدد جديد كل سنة", "sub": "وإنت غلافه."}
+};
+
+return window.DESIGN;
+})();
+
+/* baby-reel */
+window.DESIGNS_ALL["baby-reel"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "ألبوم",
+    "vars": {
+      "--bg": "#0B1119",
+      "--ink": "#EAF2FF",
+      "--muted": "#9CB0C8",
+      "--accent": "#A8C6E8",
+      "--accent2": "#F3D9A4",
+      "--card": "#F7FAFF",
+      "--cardInk": "#16202E",
+      "--radius": "18px",
+      "--font": "'El Messiri',serif"
+    },
+    "motion": "fade",
+    "grain": false
+  },
+  data: {
+    "title": "أول صور",
+    "sub": "دوس والصور تتفرّد.",
+    "hint": "دوس والصور تتفرّد",
+    "messageTitle": "في الألبوم",
+    "body": [
+      "لسه الألبوم فاضي، وفيه صورتين بس.",
+      "بس كل سنة هيزيد صورة.",
+      "والألبوم ده هيفضل طول عمرك."
+    ],
+    "sign": "— ماما وبابا",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "أول صورة",
+        "date": "٢٠٢٧"
+      },
+      {
+        "src": "../../assets/img/ex/7872454.webp",
+        "alt": "قهوة",
+        "title": "سهرة",
+        "date": "٢٠٢٧"
+      },
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "لمة",
+        "date": "٢٠٢٧"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلب أمنية صغيرة.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["reel", "message", "photos", "wish", "final"],
+  final: {"title": "ألبوم طويل", "sub": "وكل صفحة أحلى من اللي قبلها."}
+};
+
+return window.DESIGN;
+})();
+
+/* baby-stars */
+window.DESIGNS_ALL["baby-stars"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "نجوم صغيرة",
+    "vars": {
+      "--bg": "#0B1119",
+      "--ink": "#EAF2FF",
+      "--muted": "#9CB0C8",
+      "--accent": "#A8C6E8",
+      "--accent2": "#F3D9A4",
+      "--card": "#F7FAFF",
+      "--cardInk": "#16202E",
+      "--radius": "18px",
+      "--font": "'El Messiri',serif"
+    },
+    "motion": "fade",
+    "grain": false
+  },
+  data: {
+    "kicker": "أول ليلة",
+    "title": "نجمتنا الصغيرة",
+    "sub": "دوس والنجوم تجمع نفسها.",
+    "hint": "دوس والنجوم توصل",
+    "points": "40,170 104,120 168,150 226,84 288,120 330,58",
+    "messageTitle": "قبل ما تنام",
+    "body": [
+      "كل نجمة في السما اتخلقت عشان حد يهتدي بيها.",
+      "وإنت نجمة البيت.",
+      "نام وقلبنا معاك."
+    ],
+    "sign": "— ماما وبابا",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/7872454.webp",
+        "alt": "قهوة",
+        "title": "هدوء الليل",
+        "date": "٢٠٢٧"
+      },
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "حضن",
+        "date": "٢٠٢٧"
+      },
+      {
+        "src": "../../assets/img/ex/41548304.webp",
+        "alt": "بحر",
+        "title": "بحر",
+        "date": "٢٠٢٦"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلب أمنية صغيرة.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["starmap", "message", "photos", "wish", "final"],
+  final: {"title": "تصبح على خير", "sub": "ويارب أيامك كلها هادية."}
+};
+
+return window.DESIGN;
+})();
+
 /* birthday-curtain */
 window.DESIGNS_ALL["birthday-curtain"]=(function(){
 window.DESIGN = {
@@ -185,6 +502,642 @@ window.DESIGN = {
   },
   sections: ["starmap","message","photos","wish","final"],
   final: { title: "كل سنة وإنت بخير", sub: "ونجومك تفضل مضيئة." }
+};
+
+return window.DESIGN;
+})();
+
+/* grad-cap */
+window.DESIGNS_ALL["grad-cap"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "الشرابة",
+    "vars": {
+      "--bg": "#0B0E18",
+      "--ink": "#EDF1FF",
+      "--muted": "#9AA6C2",
+      "--accent": "#C9B4E8",
+      "--accent2": "#8FA8E8",
+      "--card": "#F6F7FF",
+      "--cardInk": "#1A2033",
+      "--radius": "16px",
+      "--font": "'El Messiri',serif"
+    },
+    "motion": "fade",
+    "grain": false
+  },
+  data: {
+    "title": "خلصت",
+    "sub": "سنين الشقا.. واللحظة دي.",
+    "hint": "حرّك الشرابة",
+    "messageTitle": "بعد التعب",
+    "body": [
+      "كل ليلة سهر، كل امتحان خفت منه، كل مرة قلت هسيب — وإنت كمّلت.",
+      "اللحظة دي مش حظ، دي تعب سنين.",
+      "مبروك يا دكتور."
+    ],
+    "sign": "— كلنا",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/30859923.webp",
+        "alt": "تفاصيل",
+        "title": "يوم التخرج",
+        "date": "٢٠٢٧"
+      },
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "لمة العيلة",
+        "date": "٢٠٢٧"
+      },
+      {
+        "src": "../../assets/img/ex/14715889.webp",
+        "alt": "صورة",
+        "title": "اللحظة",
+        "date": "٢٠٢٧"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلب أمنيتك.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["cap", "message", "photos", "wish", "final"],
+  final: {"title": "مبروك التخرج", "sub": "واللي جاي أحلى."}
+};
+
+return window.DESIGN;
+})();
+
+/* grad-countdown */
+window.DESIGNS_ALL["grad-countdown"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "العد التنازلي",
+    "vars": {
+      "--bg": "#0B0E18",
+      "--ink": "#EDF1FF",
+      "--muted": "#9AA6C2",
+      "--accent": "#C9B4E8",
+      "--accent2": "#8FA8E8",
+      "--card": "#F6F7FF",
+      "--cardInk": "#1A2033",
+      "--radius": "16px",
+      "--font": "'El Messiri',serif"
+    },
+    "motion": "fade",
+    "grain": false
+  },
+  data: {
+    "title": "بعد لحظات",
+    "sub": "اللحظة اللي استنيتها سنين.",
+    "hint": "استنى..",
+    "messageTitle": "قبل ما تقلب الصفحة",
+    "body": [
+      "الشهادة ورقة، بس اللي وراها سنين.",
+      "إنت مش خلصت، إنت بدأت.",
+      "والنهاردة بنحتفل بالبداية."
+    ],
+    "sign": "— كلنا",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/30859923.webp",
+        "alt": "تفاصيل",
+        "title": "التخرج",
+        "date": "٢٠٢٧"
+      },
+      {
+        "src": "../../assets/img/ex/7872454.webp",
+        "alt": "قهوة",
+        "title": "آخر محاضرة",
+        "date": "٢٠٢٦"
+      },
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "الاحتفال",
+        "date": "٢٠٢٧"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلب أمنيتك.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["countdown", "message", "photos", "wish", "final"],
+  final: {"title": "مبروك", "sub": "وعقبال أكبر من كده."}
+};
+
+return window.DESIGN;
+})();
+
+/* grad-game */
+window.DESIGNS_ALL["grad-game"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "LEVEL UP",
+    "vars": {
+      "--bg": "#080A08",
+      "--ink": "#C8F7C8",
+      "--muted": "#7FA57F",
+      "--accent": "#8CE38C",
+      "--accent2": "#E4BE7B",
+      "--card": "#0F160F",
+      "--cardInk": "#C8F7C8",
+      "--radius": "6px",
+      "--font": "'El Messiri',serif"
+    },
+    "motion": "fade",
+    "grain": false
+  },
+  data: {
+    "line1": "> FINAL LEVEL COMPLETE",
+    ">": null,
+    "line2": "> 4 YEARS   ·   0 CONTINUES LEFT",
+    "press": "PRESS START",
+    "title": "LEVEL UP",
+    "hint": "دوس على الشاشة",
+    "messageTitle": "رسالة من المطوّر",
+    "body": [
+      "اللعبة دي كانت صعبة، وإنت لعبتها من غير cheat codes.",
+      "كل level عدّيته لوحده.",
+      "السنادي level جديد، وإنت جاهز."
+    ],
+    "sign": "— GAME MASTER",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/30859923.webp",
+        "alt": "تفاصيل",
+        "title": "SAVE POINT",
+        "date": "٢٠٢٧"
+      },
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "PARTY",
+        "date": "٢٠٢٧"
+      },
+      {
+        "src": "../../assets/img/ex/7872454.webp",
+        "alt": "قهوة",
+        "title": "GRIND",
+        "date": "٢٠٢٦"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلب أمنيتك.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "CONTINUE"
+  },
+  sections: ["game", "message", "photos", "wish", "final"],
+  final: {"title": "GAME ON", "sub": "المرحلة الجاية أحلى."}
+};
+
+return window.DESIGN;
+})();
+
+/* grad-magazine */
+window.DESIGNS_ALL["grad-magazine"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "غلاف التخرج",
+    "vars": {
+      "--bg": "#0B0E18",
+      "--ink": "#EDF1FF",
+      "--muted": "#9AA6C2",
+      "--accent": "#C9B4E8",
+      "--accent2": "#8FA8E8",
+      "--card": "#F6F7FF",
+      "--cardInk": "#1A2033",
+      "--radius": "16px",
+      "--font": "'El Messiri',serif"
+    },
+    "motion": "fade",
+    "grain": false
+  },
+  data: {
+    "mast": "LUVEMORA",
+    "tag": "GRADUATION ISSUE",
+    "lines": [
+      "عدد خاص",
+      "سنين في صفحة"
+    ],
+    "kicker": "غلاف العدد",
+    "title": "خريج العدد",
+    "sub": "مجلة كاملة عن سنين الشقا.",
+    "hint": "دوس على الغلاف",
+    "photo": "../../assets/img/ex/30859923.webp",
+    "messageTitle": "كلمة التحرير",
+    "body": [
+      "في ناس بتخلص عشان تخلص، وإنت خلصت عشان تبدأ.",
+      "الفرق بينهم هو اللي بيفرق.",
+      "والعدد ده مكتوب عنك."
+    ],
+    "sign": "— هيئة التحرير",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/30859923.webp",
+        "alt": "تفاصيل",
+        "title": "الغلاف",
+        "date": "٢٠٢٧"
+      },
+      {
+        "src": "../../assets/img/ex/14715889.webp",
+        "alt": "صورة",
+        "title": "ملف العدد",
+        "date": "٢٠٢٧"
+      },
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "العيلة",
+        "date": "٢٠٢٧"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلب أمنيتك.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["magazine", "message", "photos", "wish", "final"],
+  final: {"title": "عدد جديد كل سنة", "sub": "وإنت غلافه."}
+};
+
+return window.DESIGN;
+})();
+
+/* grad-stars */
+window.DESIGNS_ALL["grad-stars"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "نجوم التخرج",
+    "vars": {
+      "--bg": "#0B0E18",
+      "--ink": "#EDF1FF",
+      "--muted": "#9AA6C2",
+      "--accent": "#C9B4E8",
+      "--accent2": "#8FA8E8",
+      "--card": "#F6F7FF",
+      "--cardInk": "#1A2033",
+      "--radius": "16px",
+      "--font": "'El Messiri',serif"
+    },
+    "motion": "fade",
+    "grain": false
+  },
+  data: {
+    "kicker": "بعد سنين",
+    "title": "وصلت",
+    "sub": "دوس والنجوم ترسم الطريق.",
+    "hint": "دوس والنجوم توصل",
+    "points": "28,182 94,122 152,154 210,70 272,116 330,44",
+    "messageTitle": "الطريق",
+    "body": [
+      "الطريق كان طويل، وفيه لفات كتير.",
+      "بس كل لفة كانت بتقربك.",
+      "ووصلت.. والنجوم شاهدة."
+    ],
+    "sign": "— كلنا",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/41548304.webp",
+        "alt": "بحر",
+        "title": "آخر الليل",
+        "date": "٢٠٢٦"
+      },
+      {
+        "src": "../../assets/img/ex/30859923.webp",
+        "alt": "تفاصيل",
+        "title": "التخرج",
+        "date": "٢٠٢٧"
+      },
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "الحضن",
+        "date": "٢٠٢٧"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلب أمنيتك.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["starmap", "message", "photos", "wish", "final"],
+  final: {"title": "مبروك", "sub": "ونجومك تفضل مضيئة."}
+};
+
+return window.DESIGN;
+})();
+
+/* henna-curtain */
+window.DESIGNS_ALL["henna-curtain"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "ستارة الحنة",
+    "vars": {
+      "--bg": "#140F0A",
+      "--ink": "#FFF4E4",
+      "--muted": "#C6AE90",
+      "--accent": "#E4BE7B",
+      "--accent2": "#B4622F",
+      "--card": "#FBF3E4",
+      "--cardInk": "#2B2018",
+      "--radius": "12px",
+      "--font": "'El Messiri',serif"
+    },
+    "motion": "fade",
+    "grain": false
+  },
+  data: {
+    "kicker": "الستارة هتتفتح",
+    "title": "ليلتنا",
+    "sub": "خدي نفسك.. العرض بيبدأ.",
+    "hint": "دوس والستارة تتفتح",
+    "messageTitle": "كلمة صغيرة",
+    "body": [
+      "كل حاجة حلوة بتبدأ بليلة.",
+      "والليلة دي هي البداية.",
+      "واللي جم من بعيد، وجودهم هو الحكاية."
+    ],
+    "sign": "— أهل العروسة",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "حضن",
+        "date": "٢٠٢٥"
+      },
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "لمة",
+        "date": "٢٠٢٦"
+      },
+      {
+        "src": "../../assets/img/ex/41608250.webp",
+        "alt": "تفاصيل",
+        "title": "تفاصيل",
+        "date": "٢٠٢٦"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلبي أمنيتك.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["curtain", "message", "photos", "wish", "final"],
+  final: {"title": "عقبال الفرح الكبير", "sub": "ويارب الليلة تفضل في القلب."}
+};
+
+return window.DESIGN;
+})();
+
+/* henna-gift */
+window.DESIGNS_ALL["henna-gift"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "صندوق الحنة",
+    "vars": {
+      "--bg": "#140F0A",
+      "--ink": "#FFF4E4",
+      "--muted": "#C6AE90",
+      "--accent": "#E4BE7B",
+      "--accent2": "#B4622F",
+      "--card": "#FBF3E4",
+      "--cardInk": "#2B2018",
+      "--radius": "12px",
+      "--font": "'El Messiri',serif"
+    },
+    "motion": "fade",
+    "grain": false
+  },
+  data: {
+    "kicker": "في حاجة مستنياكي",
+    "title": "افتحي العلبة",
+    "sub": "جواها حاجة صغيرة.. بس غالية.",
+    "hint": "دوس على العلبة",
+    "messageTitle": "الهدية",
+    "body": [
+      "مش لاقي حاجة تغلّف اللي إحنا حاسينه.",
+      "بس لقيت حاجة تشبهك: بسيطة وبتفضل في القلب.",
+      "كل سنة وأنتي أحلى."
+    ],
+    "sign": "— بحبك",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/7872454.webp",
+        "alt": "قهوة",
+        "title": "قهوتنا",
+        "date": "٢٠٢٤"
+      },
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "لمة",
+        "date": "٢٠٢٦"
+      },
+      {
+        "src": "../../assets/img/ex/41548304.webp",
+        "alt": "بحر",
+        "title": "يوم البحر",
+        "date": "٢٠٢٣"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلبي أمنيتك.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["gift", "photos", "message", "wish", "final"],
+  final: {"title": "عقبال أحلى سنة", "sub": "وكل حاجة نفسك فيها."}
+};
+
+return window.DESIGN;
+})();
+
+/* henna-lanterns */
+window.DESIGNS_ALL["henna-lanterns"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "فوانيس الحنة",
+    "vars": {
+      "--bg": "#140F0A",
+      "--ink": "#FFF4E4",
+      "--muted": "#C6AE90",
+      "--accent": "#E4BE7B",
+      "--accent2": "#B4622F",
+      "--card": "#FBF3E4",
+      "--cardInk": "#2B2018",
+      "--radius": "12px",
+      "--font": "'El Messiri',serif"
+    },
+    "motion": "fade",
+    "grain": false
+  },
+  data: {
+    "kicker": "الفوانيس نوّرت",
+    "title": "ليلة الحنة",
+    "sub": "نوّرنا الفوانيس.. نستناك.",
+    "hint": "دوس والفوانيس تنوّر",
+    "messageTitle": "قبل الليلة",
+    "body": [
+      "الحنة مش لون، الحنة فرحة بتتحط على الإيد.",
+      "وكل واحدة بتحطها بتقول حاجة من غير كلام.",
+      "الليلة دي ليكي، ومن أول فانوس لآخر واحد."
+    ],
+    "sign": "— كلنا",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "لمّة",
+        "date": "٢٠٢٦"
+      },
+      {
+        "src": "../../assets/img/ex/7872454.webp",
+        "alt": "قعدة",
+        "title": "قعدة",
+        "date": "٢٠٢٦"
+      },
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "حضن",
+        "date": "٢٠٢٥"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلبي أمنيتك.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["lanterns", "message", "photos", "wish", "final"],
+  final: {"title": "عقبال ليلة أحلى", "sub": "ويارب كل سنة وأنتي بخير."}
+};
+
+return window.DESIGN;
+})();
+
+/* henna-magazine */
+window.DESIGNS_ALL["henna-magazine"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "غلاف الحنة",
+    "vars": {
+      "--bg": "#140F0A",
+      "--ink": "#FFF4E4",
+      "--muted": "#C6AE90",
+      "--accent": "#E4BE7B",
+      "--accent2": "#B4622F",
+      "--card": "#FBF3E4",
+      "--cardInk": "#2B2018",
+      "--radius": "12px",
+      "--font": "'El Messiri',serif"
+    },
+    "motion": "fade",
+    "grain": false
+  },
+  data: {
+    "mast": "LUVEMORA",
+    "tag": "HENNA EDITION",
+    "lines": [
+      "عدد خاص",
+      "ليلة الحنة"
+    ],
+    "kicker": "غلاف العدد",
+    "title": "أنتي الخبر",
+    "sub": "مجلة كاملة عن ليلة واحدة.",
+    "hint": "دوس على الغلاف",
+    "photo": "../../assets/img/ex/9035381.webp",
+    "messageTitle": "كلمة التحرير",
+    "body": [
+      "كل ليلة حنة ليها ريحة معينة.",
+      "الليلة دي ريحتها فرح.",
+      "والعدد كله مكتوب عنك."
+    ],
+    "sign": "— هيئة التحرير",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "صورة الغلاف",
+        "date": "٢٠٢٥"
+      },
+      {
+        "src": "../../assets/img/ex/41608250.webp",
+        "alt": "تفاصيل",
+        "title": "تحقيق الليلة",
+        "date": "٢٠٢٦"
+      },
+      {
+        "src": "../../assets/img/ex/36799066.webp",
+        "alt": "لمة",
+        "title": "العيلة",
+        "date": "٢٠٢٦"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلبي أمنيتك.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["magazine", "message", "photos", "wish", "final"],
+  final: {"title": "عدد جديد كل سنة", "sub": "وأنتي غلافه."}
+};
+
+return window.DESIGN;
+})();
+
+/* henna-stars */
+window.DESIGNS_ALL["henna-stars"]=(function(){
+window.DESIGN = {
+  look: {
+    "title": "نجوم الحنة",
+    "vars": {
+      "--bg": "#0A110D",
+      "--ink": "#EFF6EE",
+      "--muted": "#A7BBA6",
+      "--accent": "#D9C77E",
+      "--accent2": "#4C7A5A",
+      "--card": "#F4F7EE",
+      "--cardInk": "#1D2A20",
+      "--radius": "14px",
+      "--font": "'El Messiri',serif"
+    },
+    "motion": "fade",
+    "grain": false
+  },
+  data: {
+    "kicker": "ليلة صافية",
+    "title": "تحت النجوم",
+    "sub": "دوس والنجوم ترسم ليلتك.",
+    "hint": "دوس والنجوم توصل",
+    "points": "30,180 96,124 154,156 212,74 274,118 330,48",
+    "messageTitle": "وعد",
+    "body": [
+      "النجوم بتفضل مكانها، وإحنا بنتحرك.",
+      "بس فيه حاجات بتفضل زي ما هي.",
+      "زي إنك دايماً في النص."
+    ],
+    "sign": "— كلنا",
+    "photos": [
+      {
+        "src": "../../assets/img/ex/41548304.webp",
+        "alt": "بحر",
+        "title": "آخر النهار",
+        "date": "٢٠٢٤"
+      },
+      {
+        "src": "../../assets/img/ex/9035381.webp",
+        "alt": "حضن",
+        "title": "حضن",
+        "date": "٢٠٢٥"
+      },
+      {
+        "src": "../../assets/img/ex/7872454.webp",
+        "alt": "قهوة",
+        "title": "قهوة",
+        "date": "٢٠٢٤"
+      }
+    ],
+    "text": "اطفّي الشمعة واطلبي أمنيتك.",
+    "cta": "اطفّي الشمعة",
+    "cta2": "يلا"
+  },
+  sections: ["starmap", "message", "photos", "wish", "final"],
+  final: {"title": "عقبال كل سنة", "sub": "ونجومك مضيئة."}
 };
 
 return window.DESIGN;
