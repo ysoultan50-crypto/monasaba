@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  قالب صفحة عميل — مناسبة
+  قاعدة التسليم:
+  1) كل عميل في فولدر مستقل: /clients/<slug>/  (مثال: /clients/sara-omar-9f3k2/)
+  2) أي صفحة عميل لازم يكون فيها الميتا اللي تحت دي (noindex, nofollow) — مستحيل تتشال.
+  3) robots.txt بيمنع /clients/ من الزحف أصلًا، والميتا دي بتمنع الفهرسة لو حد وصّل اللينك.
+  4) الـslug فيه جزء عشوائي (6 حروف/أرقام) عشان اللينك مايتخمّنش.
+  5) التسليم = نسخ الفولدر زي ما هو.
+-->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>صفحة خاصة — مناسبة</title>
+<style>
+  :root{--bg:#0B0A09;--gold:#E4BE7B;--ink:#F0E5D3;--muted:#A2968A}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 0%,#161210 0%,var(--bg) 60%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px}
+  .mark{width:44px;height:44px;margin:0 auto 18px;color:var(--gold)}
+  h1{font-size:22px;font-weight:600;margin:0 0 10px}
+  p{color:var(--muted);font-size:14px;line-height:1.9;margin:0}
+  .note{margin-top:26px;font-size:12px;color:#6d635a}
+</style>
+</head>
+<body>
+  <main>
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14c7.5 16 13.5 22 30 27-16.5 5-22.5 11-30 27-7.5-16-13.5-22-30-27 16.5-5 22.5-11 30-27Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+    <h1>صفحة خاصة</h1>
+    <p>الصفحة دي متعمولة لصاحبها بس، واللينك مش بيتفهرس في جوجل.</p>
+    <div class="note">قالب — بيتنسخ لكل عميل في فولدر لوحده</div>
+  </main>
+</body>
+</html>
