@@ -296,7 +296,7 @@
   var clock = new THREE.Clock();
   function animate() {
     requestAnimationFrame(animate);
-    var dt = Math.min(clock.getDelta(), 0.05);
+    var dt = Math.min(clock.getDelta(), 0.12);
     if (opened) {
       if (coverAnim < 1) {
         coverAnim = Math.min(1, coverAnim + dt / 1.6);
