@@ -224,7 +224,8 @@
   function setSpread() {
     var r = pageObj(idx * 2), l = pageObj(idx * 2 + 1);
     var show = opened;
-    staticR.visible = !!r && show; staticL.visible = !!l && show;
+    var narrowNow = canvas.clientWidth / Math.max(1, canvas.clientHeight) < 1.05;
+    staticR.visible = !!r && show; staticL.visible = !!l && show && !narrowNow;
     if (r) { staticR.material.map = r.tex; staticR.material.needsUpdate = true; }
     if (l) { staticL.material.map = l.tex; staticL.material.needsUpdate = true; }
     refresh(idx * 2); refresh(idx * 2 + 1);
@@ -311,7 +312,14 @@
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     var narrow = w / h < 1.05;
-    camera.position.set(0, 1.15, narrow ? 5.5 : 4.6);
+    if (narrow) {
+      camera.position.set(0, 0.85, 2.95);
+      book.position.x = -(W / 2 + 0.01);
+      staticL.visible = false;
+    } else {
+      camera.position.set(0, 1.15, 4.6);
+      book.position.x = 0;
+    }
     camera.lookAt(0, 0.05, 0);
     camera.updateProjectionMatrix();
   }
