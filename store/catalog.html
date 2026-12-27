@@ -26,7 +26,7 @@
 <div class="bk-stage">
   <canvas id="bk3d"></canvas>
   <div id="bktabs"></div>
-  <div id="bkindex"><button type="button" id="bkidx">رجوع للفهرس</button></div>
+  <div id="bkindex"><button type="button" id="bkidx">رجوع للفهرس</button> <button type="button" id="bkmute" aria-label="كتم الصوت">🔊</button></div>
   <div class="bk-cover" id="cover" role="button" tabindex="0" aria-label="افتح الكتالوج">
     <svg viewBox="0 0 240 240" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="120" cy="120" r="112" stroke-width="7" opacity=".85"/><circle cx="120" cy="120" r="101" stroke-width="2.4" opacity=".45"/></g><g fill="currentColor" font-family="'Noto Serif Display',Georgia,serif" font-weight="700" font-size="86" text-anchor="middle"><text x="70" y="153">R</text><text x="171" y="153">S</text></g><circle cx="120" cy="116" r="15" fill="currentColor"/><g stroke="currentColor" stroke-width="6.5" stroke-linecap="round"><path d="M120 82v13M120 137v13M86 116h13M141 116h13M96 92l9 9M135 131l9 9M144 92l-9 9M105 131l-9 9"/></g></svg>
     <h2>كتالوج Rosol</h2>
@@ -62,6 +62,8 @@
       box.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);});
       window.RosolBook3DNav.jumpToCat(b.getAttribute("data-cat"));
     });
+    var mut=document.getElementById("bkmute");
+    if(mut){ mut.onclick=function(){ var m=!(window.RosolSound&&window.RosolSound.muted); if(window.RosolSound) window.RosolSound.mute(m); this.textContent=m?"🔇":"🔊"; }; }
     var idx=document.getElementById("bkidx");
     if(idx) idx.onclick=function(){ box.querySelectorAll("button").forEach(function(x){x.classList.remove("on");}); window.RosolBook3DNav.toIndex(); };
   }
