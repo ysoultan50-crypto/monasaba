@@ -4,14 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>إلى ماما — كل سنة وأنتِ طيبة</title>
-<meta property="og:type" content="website">
-<meta property="og:title" content="إلى ماما — كل سنة وأنتِ طيبة">
-<meta property="og:image" content="https://ysoultan50-crypto.github.io/monasaba/assets/img/og-birthday.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ysoultan50-crypto.github.io/monasaba/assets/img/og-birthday.jpg">
-
 <meta name="theme-color" content="#080808">
 <meta name="description" content="رسالة عيد ميلاد لماما — من مريم.">
 <style>
@@ -109,10 +101,10 @@ svg{display:block;max-width:100%}
 #s3 h2{font-size:20px;margin:0 0 14px;color:#2B2219}
 #s3 p{font-size:15.5px;line-height:2.05;margin:0 0 14px;color:#332B20;opacity:0;transform:translateY(8px);
   transition:opacity .8s ease,transform .8s ease}
-#s3.on p{opacity:1;transform:none}
-#s3.on p:nth-child(2){transition-delay:.35s}
-#s3.on p:nth-child(3){transition-delay:.95s}
-#s3.on p:nth-child(4){transition-delay:1.55s}
+#s3.on p,#s3.on #letterBody p{opacity:1;transform:none}
+#s3.on p:nth-child(2),#s3.on #letterBody p:nth-child(2){transition-delay:.35s}
+#s3.on p:nth-child(3),#s3.on #letterBody p:nth-child(3){transition-delay:.95s}
+#s3.on p:nth-child(4),#s3.on #letterBody p:nth-child(4){transition-delay:1.55s}
 #s3 .sign{font-family:'El Messiri',serif;font-size:16px;color:#5A4A34;margin:6px 0 0}
 
 /* ---------- s4 photos ---------- */
@@ -248,11 +240,11 @@ dialog#story::backdrop{background:rgba(4,4,4,.94)}
   <section class="scr on" id="s1">
     <div class="wrap">
       <div class="orn" aria-hidden="true"><s></s><i></i><s></s></div>
-      <p class="kick">إلى ماما</p>
+      <p class="kick" id="envTo">إلى ماما</p>
       <p class="lead grad">في كلام كتير<br>بننسى نقوله...</p>
       <p class="sub">رسالة صغيرة، بس فيها حاجات كبيرة.</p>
       <button class="btn gold" id="toEnv" type="button">افتحي رسالتك <span class="heart">♥</span></button>
-      <p class="hint">من مريم</p>
+      <p class="hint" id="sign">من مريم</p>
     </div>
   </section>
 
@@ -261,7 +253,7 @@ dialog#story::backdrop{background:rgba(4,4,4,.94)}
       <p class="kick">الظرف</p>
       <div class="envwrap" id="env" role="button" tabindex="0" aria-label="افتحي الظرف">
         <div class="env"></div>
-        <div class="letter-up"><div class="lu-in"><b>إلى ماما</b><i></i><i></i><i></i><i></i></div></div>
+        <div class="letter-up"><div class="lu-in"><b id="luTo">إلى ماما</b><i></i><i></i><i></i><i></i></div></div>
         <div class="pocket"></div>
         <div class="flap"></div>
         <div class="seal">م</div>
@@ -275,9 +267,7 @@ dialog#story::backdrop{background:rgba(4,4,4,.94)}
       <p class="kick">الرسالة</p>
       <div class="card">
         <h2>رسالتي ليكي</h2>
-        <p>يمكن مش بعرف أقولها كل يوم، بس وجودك في حياتي هو من أحلى النعم اللي عندي.</p>
-        <p>إنتِ اللي علمتيني الصبر من غير ما تتكلمي، واللي عودتني إن البيت بيكبر لما يكون فيه حد مستني.</p>
-        <p>كل حاجة حلوة في حياتي بتبدأ منك، والنهاردة دوري إني أقولك شكرًا.</p>
+        <div id="letterBody"></div>
         <p class="sign">— مريم</p>
       </div>
       <p class="hint"><button class="btn sm" id="toPhotos" type="button">كمّلي الحكاية</button></p>
@@ -287,13 +277,10 @@ dialog#story::backdrop{background:rgba(4,4,4,.94)}
   <section class="scr" id="s4">
     <div class="wrap">
       <p class="kick">صور من عندنا</p>
-      <div class="stage" id="stage">
-        <div class="ph on" data-i="0"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><use href="#ph-school"/></svg></div>
-        <div class="ph" data-i="1"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><use href="#ph-nile"/></svg></div>
-        <div class="ph" data-i="2"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><use href="#ph-table"/></svg></div>
-        <div class="cap"><b id="capT">أول يوم مدرسة</b><small id="capD">٢٠٠٥</small></div>
+      <div class="stage" id="stage" role="button" tabindex="0" aria-label="افتح حكاية الصورة">
+        <div class="cap"><b id="capT"></b><small id="capD"></small></div>
       </div>
-      <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+      <div class="dots" id="dots"></div>
       <button class="btn sm" id="toCake" type="button">كمّلي</button>
       <p class="hint">دوس على الصورة تسمع حكايتها</p>
     </div>
@@ -321,7 +308,7 @@ dialog#story::backdrop{background:rgba(4,4,4,.94)}
   <section class="scr" id="s6">
     <div class="wrap">
       <div class="orn" aria-hidden="true"><s></s><i></i><s></s></div>
-      <p class="final grad">بحبك يا أمي..<br>وربنا يخليكي لينا</p>
+      <p class="final grad" id="finalT">بحبك يا أمي..<br>وربنا يخليكي لينا</p>
       <p class="from">— مريم</p>
       <button class="btn" id="again" type="button">إعادة قراءة الرسالة</button>
       <p class="hint"><a href="https://ysoultan50-crypto.github.io/monasaba/" style="color:#A2968A;text-decoration:none;border-bottom:1px solid rgba(232,201,122,.3)">الصفحة دي اتعملت بـ«مناسبة»</a></p>
@@ -343,6 +330,7 @@ dialog#story::backdrop{background:rgba(4,4,4,.94)}
   <span id="musT">موسيقى</span>
 </button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="birthday-data.js"></script>
 <script>
 (function(){
   "use strict";
@@ -375,41 +363,79 @@ dialog#story::backdrop{background:rgba(4,4,4,.94)}
   env.addEventListener('click',openEnv);
   env.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv();} });
 
-  document.getElementById('toPhotos').addEventListener('click',function(){ go('s4'); slideshow(true); });
-  document.getElementById('toCake').addEventListener('click',function(){ go('s5'); });
+  document.getElementById('toPhotos').addEventListener('click',function(){ go('s4'); startTimer(); });
+  document.getElementById('toCake').addEventListener('click',function(){ stopTimer(); go('s5'); });
 
-  /* slideshow */
-  var photos=[].slice.call(document.querySelectorAll('#s4 .ph')),
-      caps=[['أول يوم مدرسة','٢٠٠٥'],['أحلى خروجة','٢٠١٩'],['ذكريات مش بتتعوض','٢٠٢٦']],
+  /* ---------- data ---------- */
+  var D = window.BIRTHDAY || {};
+
+  /* النصوص اللي بتتغير حسب المخاطب */
+  function setTxt(id, v){ var e=document.getElementById(id); if(e && v) e.textContent=v; }
+  setTxt('envTo', D.envelope && D.envelope.to);
+  setTxt('luTo', D.envelope && D.envelope.to);
+  setTxt('sign', D.sender ? ('من ' + D.sender) : '');
+  var ft=document.getElementById('finalT');
+  if(ft && D.final){ ft.textContent = D.final.title + '..'; var br=document.createElement('br'); ft.appendChild(br); ft.appendChild(document.createTextNode(D.final.sub||'')); }
+  setTxt('again', D.final && D.final.again);
+
+  /* الرسالة: فقرات من البيانات */
+  var lb=document.getElementById('letterBody');
+  if(lb && D.letter && D.letter.body){ D.letter.body.forEach(function(t){
+    var p=document.createElement('p'); p.textContent=t; lb.appendChild(p); }); }
+
+  /* الصور: كل صورة مرة واحدة، من البيانات */
+  var stage=document.getElementById('stage'), dotsEl=document.getElementById('dots'),
       capT=document.getElementById('capT'), capD=document.getElementById('capD'),
-      dots=[].slice.call(document.querySelectorAll('#dots i')), idx=0, timer=null;
+      photos=[], dots=[], idx=0, timer=null, PH=D.photos||[];
+  PH.forEach(function(ph,k){
+    var d=document.createElement('div'); d.className='ph'+(k===0?' on':'');
+    var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 400 500');
+    svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+    svg.setAttribute('role','img'); svg.setAttribute('aria-label', ph.alt||'');
+    var u=document.createElementNS('http://www.w3.org/2000/svg','use');
+    u.setAttribute('href','#'+ph.symbol); svg.appendChild(u); d.appendChild(svg);
+    stage.insertBefore(d, stage.firstChild);
+    photos.push(d);
+    var dot=document.createElement('i'); if(k===0) dot.className='on';
+    dotsEl.appendChild(dot); dots.push(dot);
+  });
   function show(i){
-    idx=i%photos.length;
+    if(!photos.length) return;
+    idx=((i%photos.length)+photos.length)%photos.length;
     photos.forEach(function(p,k){ p.classList.toggle('on',k===idx); });
     dots.forEach(function(d,k){ d.classList.toggle('on',k===idx); });
-    capT.textContent=caps[idx][0]; capD.textContent=caps[idx][1];
+    if(capT) capT.textContent=PH[idx].title;
+    if(capD) capD.textContent=PH[idx].date;
   }
-  function slideshow(start){
-    clearInterval(timer);
-    if(start) timer=setInterval(function(){ show(idx+1); }, reduce?7000:4200);
-  }
+  function startTimer(){ stopTimer(); if(!photos.length) return;
+    timer=setInterval(function(){ show(idx+1); }, reduce?7000:4200); }
+  function stopTimer(){ if(timer){ clearInterval(timer); timer=null; } }
   show(0);
 
-  /* photo story */
+  /* حكاية الصورة */
   var story=document.getElementById('story'), sPh=document.getElementById('storyPh'),
       sT=document.getElementById('storyT'), sP=document.getElementById('storyP');
-  var stories=[
-    ['أول يوم مدرسة','إنتِ اللي وقفتي عند الباب لحد ما دخلت، ورجعتي تاني بعد شوية تطمني. أنا مكنتش أعرف إنك كنتِ خايفة أكتر مني.'],
-    ['أحلى خروجة','مشينا على النيل لآخر الليل، واشتريتلي ترماي. لحد دلوقتي أي حاجة طعمها حلو بفتكر اليوم ده.'],
-    ['ذكريات مش بتتعوض','قهوة الصبح، والكلام اللي مش بيتقال، والقعدة اللي ملهاش سبب. دي الحاجات اللي بتبني البيت.']
-  ];
-  document.getElementById('stage').addEventListener('click',function(){
-    var i=idx; var src=photos[i].querySelector('svg').outerHTML;
-    sPh.innerHTML=src; sT.textContent=stories[i][0]; sP.textContent=stories[i][1];
+  function openStory(){
+    if(!PH.length) return;
+    stopTimer();
+    sPh.textContent='';
+    var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 400 500');
+    svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+    svg.setAttribute('role','img'); svg.setAttribute('aria-label', PH[idx].alt||'');
+    var u=document.createElementNS('http://www.w3.org/2000/svg','use');
+    u.setAttribute('href','#'+PH[idx].symbol); svg.appendChild(u); sPh.appendChild(svg);
+    sT.textContent=PH[idx].title; sP.textContent=PH[idx].story;
     if(story.showModal) story.showModal(); else story.setAttribute('open','');
-  });
-  document.getElementById('storyX').addEventListener('click',function(){ story.close(); });
-  story.addEventListener('click',function(e){ if(e.target===story) story.close(); });
+  }
+  stage.addEventListener('click', openStory);
+  stage.addEventListener('keydown', function(e){
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openStory(); } });
+  function closeStory(){ if(story.open) story.close(); }
+  document.getElementById('storyX').addEventListener('click', closeStory);
+  story.addEventListener('click', function(e){ if(e.target===story) closeStory(); });
+  story.addEventListener('close', function(){ if(document.getElementById('s4').classList.contains('on')) startTimer(); });
 
   /* cake */
   var cake=document.getElementById('cake'), cakeMsg=document.getElementById('cakeMsg'),
@@ -456,8 +482,9 @@ dialog#story::backdrop{background:rgba(4,4,4,.94)}
     }
   });
   document.addEventListener('visibilitychange',function(){
-    if(document.hidden&&playing){ bgm.pause(); }
-    else if(!document.hidden&&playing){ bgm.play().catch(function(){}); }
+    if(document.hidden){ stopTimer(); if(playing){ bgm.pause(); } }
+    else if(document.getElementById('s4').classList.contains('on') && !story.open){ startTimer(); }
+    if(!document.hidden&&playing){ bgm.play().catch(function(){}); }
   });
 })();
 </script>
