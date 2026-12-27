@@ -14,8 +14,8 @@ body{overflow-x:hidden}
 .mg-wrap{max-width:1180px;margin:0 auto;padding:0 22px}
 /* cover */
 .mg-cover{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding-inline:26px}
-.mg-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.9);transform:scale(1.04)}
-.mg-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,.55) 0%,rgba(11,10,8,.25) 40%,rgba(11,10,8,.96) 100%)}
+.mg-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.85) saturate(.95);transform:scale(1.04)}
+.mg-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,.30) 0%,rgba(11,10,8,.10) 40%,rgba(11,10,8,.92) 100%)}
 .mg-cover .inner{position:relative;z-index:2;padding:0 0 8vh;max-width:1180px;margin:0 auto;width:100%;min-width:0}
 .mg-kicker{letter-spacing:0;font-size:12px;color:var(--gold2);margin:0 0 14px}
 .mg-kicker .lat{letter-spacing:.42em}
@@ -81,7 +81,7 @@ body{overflow-x:hidden}
   var items=P.filter(function(p){return p.cat===cat;});
   var root=document.getElementById("mg"), rail=document.getElementById("rail");
   function pad(n){return n<10?"0"+n:""+n;}
-  var hero=(items[0]||{}).img||"";
+  var hero=(cat==="birthday")?((items[0]||{}).img||""):("assets/img/mag-"+cat+".jpg");
   var h="";
   h+='<section class="mg-cover" id="p0"><img src="'+hero+'" alt="'+C[cat]+'"><div class="inner">'
    +'<p class="mg-kicker"><span class="lat">ROSOL</span> · مجلة المناسبات</p>'
