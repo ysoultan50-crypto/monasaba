@@ -122,9 +122,13 @@
     } else if (!on && t) { t.remove(); }
   }
 
+  var busy = false;
+  var FAIL = /(مش قادر|مش عارف أرد|أسرع طريقة|معلش)/;
+
   function ask(text) {
     text = (text || "").trim();
-    if (!text) return;
+    if (!text || busy) return;
+    busy = true;
     input.value = ""; input.style.height = "auto";
     hist.push({ role: "user", content: text }); save(); render();
     send.disabled = true; typing(true);
@@ -139,13 +143,13 @@
     }).then(function (j) {
       var reply = (j && j.reply ? String(j.reply) : "").trim();
       typing(false);
-      if (!reply) throw new Error("empty");
+      if (!reply || FAIL.test(reply)) { hist.push({ role: "assistant", content: reply || "مش عارف أرد دلوقتي — بتحوّلك على واتساب." }); save(); render(); toWhatsApp(text); return; }
       hist.push({ role: "assistant", content: reply }); save(); render();
     }).catch(function () {
       typing(false);
       hist.push({ role: "assistant", content: "مش عارف أرد دلوقتي — بتحوّلك على واتساب." }); save(); render();
       toWhatsApp(text);
-    }).then(function () { send.disabled = false; input.focus(); });
+    }).then(function () { busy = false; send.disabled = false; input.focus(); });
   }
 
   btn.onclick = function () {
