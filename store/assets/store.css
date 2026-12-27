@@ -183,6 +183,7 @@ body.has3d.book-open #bktabs{display:flex}
 body.has3d.book-open #bkindex{display:inline-flex}
 #bkindex button{background:transparent;border:1px solid rgba(201,162,74,.35);color:#C9BFAE;font:inherit;font-size:13px;padding:7px 14px;border-radius:999px;cursor:pointer}
 #bkindex button:hover{background:rgba(201,162,74,.10);color:#E4BE7B}
+#bkmute{min-width:42px;padding:7px 10px!important}
 
 #bk3d{display:none;width:100%;max-width:1040px;height:min(600px,68vh);touch-action:pan-y;outline:none}
 body.has3d #bk3d{display:block}

@@ -5,7 +5,7 @@
   var canvas = document.getElementById("bk3d");
   if (!canvas) return;
   try { if (sessionStorage.getItem("rosol_book_css") === "1") { document.body.classList.add("css-fallback"); return; } } catch (e) {}
-  var W = 2.05, H = 2.9, TURN = 1.15;         // page size, turn duration (s)
+  var W = 2.05, H = 2.9, TURN = 0.78;         // page size, turn duration (s)
   var isMobile = window.matchMedia("(max-width:820px)").matches;
   var renderer;
   try {
@@ -18,11 +18,11 @@
 
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-  camera.position.set(0, 1.15, 4.6);
+  camera.position.set(0, 1.0, 4.25);
   camera.lookAt(0, 0.05, 0);
 
-  scene.add(new THREE.AmbientLight(0xffe9c4, 0.55));
-  var key = new THREE.DirectionalLight(0xffe6b8, 0.95);
+  scene.add(new THREE.AmbientLight(0xfff0d8, 0.72));
+  var key = new THREE.DirectionalLight(0xffe8c0, 1.05);
   key.position.set(2.6, 4.2, 3.4);
   key.castShadow = true;
   key.shadow.mapSize.set(isMobile ? 512 : 1024, isMobile ? 512 : 1024);
@@ -72,7 +72,8 @@
   var pages = [{ t: "index" }, { t: "brand" }];
   order.forEach(function (k) {
     var arr = byCat[k] || [];
-    for (var i = 0; i < arr.length; i += 3) pages.push({ t: "designs", cat: k, items: arr.slice(i, i + 3) });
+    pages.push({ t: "opening", cat: k, cover: arr[0] ? arr[0].img : "" });
+    for (var i = 0; i < arr.length; i += 2) pages.push({ t: "designs", cat: k, items: arr.slice(i, i + 2) });
   });
   var spreads = Math.ceil(pages.length / 2);
   var idx = 0;
@@ -91,8 +92,8 @@
   function drawPage(p) {
     var cv = document.createElement("canvas"); cv.width = TW; cv.height = TH;
     var c = cv.getContext("2d"), rects = [];
-    c.fillStyle = "#080706"; c.fillRect(0, 0, TW, TH);
-    c.strokeStyle = "rgba(201,162,74,0.45)"; c.lineWidth = 3; c.strokeRect(2, 2, TW - 4, TH - 4);
+    c.fillStyle = "#F3EADA"; c.fillRect(0, 0, TW, TH);
+    c.strokeStyle = "rgba(201,162,74,0.55)"; c.lineWidth = 3; c.strokeRect(2, 2, TW - 4, TH - 4);
     c.textAlign = "center"; c.direction = "rtl";
     var font = "600 30px 'El Messiri', 'Segoe UI', sans-serif";
     c.fillStyle = "#D9BC77"; c.font = font;
@@ -116,9 +117,21 @@
       c.fillText("38 تصميم · سبع مناسبات", TW / 2, TH / 2 + 10);
       c.fillText("كل تصميم بيشتغل مع الباقات الثلاثة", TW / 2, TH / 2 + 58);
       c.fillText("من 300 ج.م", TW / 2, TH / 2 + 106);
+    } else if (p.t === "opening") {
+      var im0 = img(p.cover);
+      if (im0.complete && im0.naturalWidth) {
+        c.save(); roundRect(c, 46, 90, TW - 92, TH - 300, 18); c.clip();
+        c.drawImage(im0, 46, 90, TW - 92, TH - 300); c.restore();
+      }
+      c.fillStyle = "rgba(11,10,8,0.55)"; roundRect(c, 46, 90, TW - 92, TH - 300, 18); c.fill();
+      c.fillStyle = "#E4BE7B"; c.font = "700 64px 'El Messiri', serif";
+      c.fillText(C[p.cat] || "", TW / 2, TH - 190);
+      c.fillStyle = "#C9BFAE"; c.font = "400 30px 'El Messiri', sans-serif";
+      c.fillText((byCat[p.cat] || []).length + " تصاميم", TW / 2, TH - 130);
+      c.fillStyle = "rgba(201,162,74,0.65)"; c.fillRect(TW / 2 - 70, TH - 108, 140, 2);
     } else {
       c.fillText(C[p.cat] || "", TW / 2, 84);
-      var cy = 120, chh = 300;
+      var cy = 118, chh = 420;
       (p.items || []).forEach(function (it, i) {
         c.fillStyle = "#12100C"; roundRect(c, 40, cy, TW - 80, chh, 18); c.fill();
         c.strokeStyle = "rgba(201,162,74,0.28)"; c.lineWidth = 2; roundRect(c, 40, cy, TW - 80, chh, 18); c.stroke();
@@ -132,7 +145,7 @@
         c.fillStyle = "#D9BC77"; c.font = "600 24px 'El Messiri', sans-serif"; c.textAlign = "left";
         c.fillText("من 300 ج.م", 62, cy + chh - 40); c.textAlign = "center";
         rects.push({ x0: 40 / TW, y0: 1 - (cy + chh) / TH, x1: (TW - 40) / TW, y1: 1 - cy / TH, id: it.id });
-        cy += chh + 22;
+        cy += chh + 26;
       });
     }
     return { tex: new THREE.CanvasTexture(cv), rects: rects, page: p };
@@ -216,9 +229,9 @@
   }
 
   var pageGeo = new THREE.PlaneGeometry(W, H, 1, 1);
-  var staticL = new THREE.Mesh(pageGeo, new THREE.MeshStandardMaterial({ color: 0xb8b1a4, roughness: 0.96 }));
+  var staticL = new THREE.Mesh(pageGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.94 }));
   staticL.position.set(-W / 2 - 0.01, 0, 0.035); staticL.receiveShadow = true; book.add(staticL);
-  var staticR = new THREE.Mesh(pageGeo, new THREE.MeshStandardMaterial({ color: 0xb8b1a4, roughness: 0.96 }));
+  var staticR = new THREE.Mesh(pageGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.94 }));
   staticR.position.set(W / 2 + 0.01, 0, 0.035); staticR.receiveShadow = true; book.add(staticR);
 
   function setSpread() {
@@ -234,7 +247,7 @@
   setTimeout(preload, 400);
 
   // ---------- turning page ----------
-  var turnGeo = new THREE.PlaneGeometry(W, H, isMobile ? 14 : 26, 1);
+  var turnGeo = new THREE.PlaneGeometry(W, H, isMobile ? 26 : 44, 2);
   var turnFront = new THREE.Mesh(turnGeo, new THREE.MeshStandardMaterial({ map: null, roughness: 0.95, side: THREE.FrontSide }));
   var turnBack  = new THREE.Mesh(turnGeo, new THREE.MeshStandardMaterial({ map: null, roughness: 0.95, side: THREE.BackSide }));
   var turnGroup = new THREE.Group();
@@ -271,23 +284,26 @@
     turnFront.material.color.set(f ? 0xffffff : 0x12100c);
     turnBack.material.color.set(b ? 0xffffff : 0x12100c);
     tDir = dir; tProg = 0; turning = true;
+    playSfx("page");
     turnGroup.visible = true;
     turnGroup.rotation.y = dir > 0 ? 0 : -Math.PI;
     // swap the static spread immediately so the page underneath is already the new one
     idx = ni; setSpread();
   }
 
-  var camTarget = { z: 4.6, y: 1.15 };
+  var camTarget = { z: 4.25, y: 1.0 };
   function zoomTo(z, y) { camTarget.z = z; camTarget.y = y; }
   var clock = new THREE.Clock();
   function animate() {
     requestAnimationFrame(animate);
     var dt = Math.min(clock.getDelta(), 0.05);
-    if (opened && coverAnim < 1) {
-      coverAnim = Math.min(1, coverAnim + dt / 1.05);
-      var ce = 1 - Math.pow(1 - coverAnim, 3);
-      coverGroup.rotation.y = -Math.PI * 0.985 * ce;
-      if (coverAnim >= 0.97) coverGroup.visible = false;
+    if (opened) {
+      if (coverAnim < 1) {
+        coverAnim = Math.min(1, coverAnim + dt / 1.6);
+        var ce = coverAnim < 0.72 ? Math.pow(coverAnim / 0.72, 2.2) * 0.86 : 0.86 + (1 - Math.pow(1 - (coverAnim - 0.72) / 0.28, 2)) * 0.125;
+        coverGroup.rotation.y = -Math.PI * 0.985 * ce;
+      }
+      if (coverAnim >= 0.97 && coverGroup.visible) coverGroup.visible = false;
     }
     var narrow = canvas.clientWidth / canvas.clientHeight < 1.05;
     var tz = camTarget.z + (narrow ? 0.9 : 0);
@@ -300,6 +316,10 @@
       var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;   // easeInOutQuad
       turnGroup.rotation.y = (tDir > 0 ? -Math.PI : 0) * (tDir > 0 ? e : 1 - e);
       curl(Math.min(1, Math.max(0, p)));
+      var dip = Math.sin(Math.min(1, p) * Math.PI);
+      turnFront.material.opacity = 1 - 0.22 * dip;
+      turnBack.material.opacity = 1 - 0.22 * dip;
+      turnFront.material.transparent = turnBack.material.transparent = true;
       if (p >= 1) { turning = false; turnGroup.visible = false; saveState(); }
     }
     renderer.render(scene, camera);
@@ -317,7 +337,7 @@
       book.position.x = -(W / 2 + 0.01);
       staticL.visible = false;
     } else {
-      camera.position.set(0, 1.15, 4.6);
+      camera.position.set(0, 1.0, 4.25);
       book.position.x = 0;
     }
     camera.lookAt(0, 0.05, 0);
@@ -339,6 +359,23 @@
       }
     }
   }
+  var audio = { page: null, cover: null, muted: false, ready: false };
+  function initAudio() {
+    if (audio.ready) return;
+    audio.page = new Audio("assets/sfx/page.mp3");
+    audio.cover = new Audio("assets/sfx/cover.mp3");
+    [audio.page, audio.cover].forEach(function (a) { a.preload = "auto"; a.volume = 0.45; });
+    audio.ready = true;
+  }
+  function playSfx(kind) {
+    if (audio.muted) return;
+    initAudio();
+    var a = kind === "cover" ? audio.cover : audio.page;
+    try { a.currentTime = 0; var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+  }
+  window.RosolSound = { mute: function (m) { audio.muted = !!m; try { localStorage.setItem("rosol_mute", m ? "1" : "0"); } catch (e) {} },
+    get muted() { return audio.muted; } };
+  try { if (localStorage.getItem("rosol_mute") === "1") audio.muted = true; } catch (e) {}
   document.body.classList.add("has3d");
   window.addEventListener("resize", resize);
   requestAnimationFrame(resize);
@@ -405,19 +442,19 @@
   function jumpToCat(cat) {
     for (var i = 0; i < pages.length; i++) {
       if (pages[i].t === "designs" && pages[i].cat === cat) {
-        zoomTo(4.05, 1.0);
+        zoomTo(3.85, 0.9);
         idx = Math.floor(i / 2);
         turning = false; turnGroup.visible = false;
         setSpread(); saveState();
-        setTimeout(function () { zoomTo(4.5, 1.12); }, 700);
+        setTimeout(function () { zoomTo(4.2, 0.98); }, 700);
         return;
       }
     }
   }
   function saveState() { try { sessionStorage.setItem("rosol_book_spread", String(idx)); sessionStorage.setItem("rosol_book_open", opened ? "1" : "0"); } catch (e) {} }
-  window.RosolBook3DNav = { jumpToCat: jumpToCat, toIndex: function () { zoomTo(4.6, 1.15); var d = idx > 0 ? -1 : 1; (function s() { if (idx === 0) { saveState(); return; } startTurn(-1); setTimeout(s, TURN * 1000 + 40); })(); }, open: openCover };
+  window.RosolBook3DNav = { jumpToCat: jumpToCat, toIndex: function () { zoomTo(4.25, 1.0); var d = idx > 0 ? -1 : 1; (function s() { if (idx === 0) { saveState(); return; } startTurn(-1); setTimeout(s, TURN * 1000 + 40); })(); }, open: openCover };
   try {
-    if (sessionStorage.getItem("rosol_book_open") === "1") { openCover(); coverAnim = 1; coverGroup.visible = false; }
+    if (sessionStorage.getItem("rosol_book_open") === "1") { openCover(); coverAnim = 1; coverGroup.visible = false; coverGroup.rotation.y = -Math.PI * 0.985; }
     var sv = parseInt(sessionStorage.getItem("rosol_book_spread") || "0", 10);
     if (sv > 0 && sv < spreads) { idx = sv; setSpread(); }
   } catch (e) {}
