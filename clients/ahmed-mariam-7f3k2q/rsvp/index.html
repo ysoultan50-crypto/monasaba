@@ -82,8 +82,8 @@ async function load(){
       "</td><td dir='ltr'>"+esc(x.phone||"—")+"</td><td>"+t+"</td></tr>";
   }).join("");
   $("s-yes").textContent=yes; $("s-no").textContent=no; $("s-ppl").textContent=ppl;
-  $("dash").classList.remove("hidden"); $("login").classList.add("hidden");
-  if(!rows.length) $("msg").textContent="لسه مفيش ردود.";
+  $("dash").classList.remove("hidden");
+  $("msg").textContent = rows.length ? "" : "لسه مفيش ردود.";
 }
 load();
 </script>
