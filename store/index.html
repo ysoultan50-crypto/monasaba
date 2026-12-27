@@ -6,13 +6,15 @@
 <meta name="theme-color" content="#0B0A08">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/store.css">
+<script src="assets/products.js"></script>
+<script src="assets/cart.js"></script>
 </head><body>
 <header class="hd"><div class="wrap">
 <a class="brand" href="index.html"><svg viewBox="0 0 240 240" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="120" cy="120" r="112" stroke-width="7" opacity=".85"/><circle cx="120" cy="120" r="101" stroke-width="2.4" opacity=".45"/></g><g fill="currentColor" font-family="'Noto Serif Display',Georgia,serif" font-weight="700" font-size="86" text-anchor="middle"><text x="70" y="153">R</text><text x="171" y="153">S</text></g><circle cx="120" cy="116" r="15" fill="currentColor"/><g stroke="currentColor" stroke-width="6.5" stroke-linecap="round"><path d="M120 82v13M120 137v13M86 116h13M141 116h13M96 92l9 9M135 131l9 9M144 92l-9 9M105 131l-9 9"/></g></svg><span>ROSOL</span></a>
 <nav class="nav" id="nav"><a href="index.html" aria-current="page">الرئيسية</a><a href="digital.html">الهدايا الرقمية</a><a href="art.html">الرسم واللوحات</a><a href="ready.html">الهدايا الجاهزة</a><a href="foreign.html">هدايا للأجانب</a><a href="custom.html">حسب الطلب</a><a href="faq.html">الأسئلة</a><a href="about.html">من نحن</a><a href="contact.html">تواصل</a></nav>
 <div class="hd-tools">
 <button class="icon-btn" disabled title="English — قريبًا">EN</button>
-<a class="icon-btn" href="cart.html" aria-label="السلة"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a1.6 1.6 0 0 1-1.6 1.4H7.8a1.6 1.6 0 0 1-1.6-1.4L5 8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></svg><span>السلة</span></a>
+<a class="icon-btn" href="cart.html" aria-label="السلة"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a1.6 1.6 0 0 1-1.6 1.4H7.8a1.6 1.6 0 0 1-1.6-1.4L5 8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></svg><span>السلة</span><span class="cart-count" data-cart-count></span></a>
 <button class="icon-btn burger" id="burger" aria-label="القائمة">☰</button>
 </div></div></header>
 
@@ -47,13 +49,16 @@
 <div class="grid g3">
 <div class="pack"><span class="badge">الباقة الأساسي</span><div class="price">300 <small>ج.م</small></div>
 <ul><li>تصميم من الكتالوج</li><li>صور ورسالة</li><li>لينك QR للطباعة</li><li>تسليم 24 ساعة</li></ul>
-<a class="btn btn-ghost" href="https://wa.me/201062085286?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%20%E2%80%94%20300%20%D8%AC.%D9%85">اطلب الأساسي</a></div>
+<button class="btn btn-gold" data-add-pkg="basic" data-name="باقة الأساسي">أضف للسلة</button>
+<a class="btn btn-ghost" href="https://wa.me/201062085286?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%20%E2%80%94%20300%20%D8%AC.%D9%85">اطلب على واتساب</a></div>
 <div class="pack hi"><span class="badge gold">الأكثر طلبًا · بريميوم</span><div class="price">500 <small>ج.م</small></div>
 <ul><li>كل حاجة في الأساسي</li><li>موسيقى وعد تنازلي</li><li>تعديلات على المحتوى</li></ul>
-<a class="btn btn-gold" href="https://wa.me/201062085286?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20%E2%80%94%20500%20%D8%AC.%D9%85">اطلب بريميوم</a></div>
+<button class="btn btn-gold" data-add-pkg="premium" data-name="باقة بريميوم">أضف للسلة</button>
+<a class="btn btn-ghost" href="https://wa.me/201062085286?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20%E2%80%94%20500%20%D8%AC.%D9%85">اطلب على واتساب</a></div>
 <div class="pack"><span class="badge">ألتيميت</span><div class="price">700 <small>ج.م</small></div>
 <ul><li>كل حاجة في بريميوم</li><li>صفحة أطول بتفاصيل أكتر</li><li>تعديل تصميم للاسم</li></ul>
-<a class="btn btn-ghost" href="https://wa.me/201062085286?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A3%D9%84%D8%AA%D9%8A%D9%85%D9%8A%D8%AA%20%E2%80%94%20700%20%D8%AC.%D9%85">اطلب ألتيميت</a></div>
+<button class="btn btn-gold" data-add-pkg="ult" data-name="باقة ألتيميت">أضف للسلة</button>
+<a class="btn btn-ghost" href="https://wa.me/201062085286?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A3%D9%84%D8%AA%D9%8A%D9%85%D9%8A%D8%AA%20%E2%80%94%20700%20%D8%AC.%D9%85">اطلب على واتساب</a></div>
 </div></div></section>
 
 <footer class="ft"><div class="wrap">
@@ -73,6 +78,14 @@
 <script>
 (function(){var b=document.getElementById('burger'),n=document.getElementById('nav');
 if(b&&n){b.addEventListener('click',function(){n.classList.toggle('open');});}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-add-pkg]');
+  if(!a||!window.RosolCart)return;
+  e.preventDefault();
+  window.RosolCart.add('package-'+a.getAttribute('data-add-pkg'),a.getAttribute('data-add-pkg'),{name:a.getAttribute('data-name')||'باقة',img:'../assets/img/logo-mark.svg'});
+  a.textContent='اتضاف ✓';a.disabled=true;
+  setTimeout(function(){a.textContent='أضف للسلة';a.disabled=false;},1600);
+});
 })();
 </script>
 </body></html>

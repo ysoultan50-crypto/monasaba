@@ -1,0 +1,91 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التصميم · Rosol</title>
+<meta name="description" content="تصميم من كتالوج Rosol.">
+<link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
+<meta name="theme-color" content="#0B0A08">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/store.css">
+<script src="assets/products.js"></script>
+<script src="assets/cart.js"></script>
+</head><body>
+<header class="hd"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 240 240" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="120" cy="120" r="112" stroke-width="7" opacity=".85"/><circle cx="120" cy="120" r="101" stroke-width="2.4" opacity=".45"/></g><g fill="currentColor" font-family="'Noto Serif Display',Georgia,serif" font-weight="700" font-size="86" text-anchor="middle"><text x="70" y="153">R</text><text x="171" y="153">S</text></g><circle cx="120" cy="116" r="15" fill="currentColor"/><g stroke="currentColor" stroke-width="6.5" stroke-linecap="round"><path d="M120 82v13M120 137v13M86 116h13M141 116h13M96 92l9 9M135 131l9 9M144 92l-9 9M105 131l-9 9"/></g></svg><span>ROSOL</span></a>
+<nav class="nav" id="nav"><a href="index.html">الرئيسية</a><a href="digital.html" aria-current="page">الهدايا الرقمية</a><a href="art.html">الرسم واللوحات</a><a href="ready.html">الهدايا الجاهزة</a><a href="foreign.html">هدايا للأجانب</a><a href="custom.html">حسب الطلب</a><a href="faq.html">الأسئلة</a><a href="about.html">من نحن</a><a href="contact.html">تواصل</a></nav>
+<div class="hd-tools">
+<button class="icon-btn" disabled title="English — قريبًا">EN</button>
+<a class="icon-btn" href="cart.html" aria-label="السلة"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a1.6 1.6 0 0 1-1.6 1.4H7.8a1.6 1.6 0 0 1-1.6-1.4L5 8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></svg><span>السلة</span><span class="cart-count" data-cart-count></span></a>
+<button class="icon-btn burger" id="burger" aria-label="القائمة">☰</button>
+</div></div></header>
+
+<section class="phead"><div class="wrap"><div class="crumb"><a href='index.html'>الرئيسية</a> / <a href='../index.html'>الكتالوج</a> / التصميم</div><h1>التصميم</h1><p></p></div></section>
+<section class="blk"><div class="wrap"><div id="pdp"></div></div></section>
+<section class="blk" style="background:#fff;border-top:1px solid var(--line)"><div class="wrap">
+<h2 class="sec">تصاميم تانية من نفس المناسبة</h2>
+<div class="grid g3" id="rel"></div>
+</div></section>
+
+<script>
+(function(){
+  var WA="201062085286";
+  var P=(window.ROSOL_PRODUCTS||[]), C=(window.ROSOL_CATS||{});
+  var id=new URLSearchParams(location.search).get("id");
+  var p=P.filter(function(x){return x.id===id;})[0];
+  var box=document.getElementById("pdp");
+  if(!p){box.innerHTML='<div class="empty"><h3>التصميم مش موجود</h3><p>ارجع للكتالوج واختار تصميم تاني.</p><p style="margin-top:14px"><a class="btn btn-gold" href="../index.html">افتح الكتالوج</a></p></div>';return;}
+  document.title=p.name+" · Rosol";
+  var pk=[["basic","الأساسي",300,"تصميم + صور ورسالة + QR"],["premium","بريميوم",500,"+ موسيقى وعد تنازلي"],["ult","ألتيميت",700,"+ صفحة أطول + تعديل للاسم"]];
+  var cur="basic";
+  function money(n){return String(n)+" ج.م";}
+  function paint(){
+    box.innerHTML='<div class="pdp-img"><img src="'+p.img+'" alt="'+p.name+'" width="800" height="600"></div>'
+    +'<div><h1>'+p.name+'</h1><p class="style">'+p.style+'</p><p class="desc">'+p.desc+'</p>'
+    +'<div class="price" id="pr">'+money(pk.filter(function(k){return k[0]===cur;})[0][2])+'</div>'
+    +'<div class="pkg-pick">'+pk.map(function(k){return '<div class="pkg-opt'+(k[0]===cur?' sel':'')+'" data-pk="'+k[0]+'"><span><span class="nm">'+k[1]+'</span><span class="sub">'+k[3]+'</span></span><span class="pr">'+k[2]+' ج.م</span></div>';}).join('')+'</div>'
+    +'<div class="pdp-actions"><button class="btn btn-gold" id="add">أضف للسلة</button>'
+    +'<a class="btn btn-ghost" href="'+p.example+'" target="_blank" rel="noopener">شوف مثال حي</a></div>'
+    +'<div class="meta"><span class="badge gold">تسليم 24 ساعة</span><span class="badge">QR للطباعة</span><span class="badge">معاينة قبل الدفع</span></div>'
+    +'<p style="margin:16px 0 0;font-size:14px;color:var(--muted)">التصنيف: '+(C[p.cat]||p.cat)+'</p></div>';
+    var opts=box.querySelectorAll(".pkg-opt");
+    for(var i=0;i<opts.length;i++){opts[i].addEventListener("click",function(){cur=this.getAttribute("data-pk");paint();});}
+    document.getElementById("add").addEventListener("click",function(){
+      window.RosolCart.add(p.id,cur,{name:p.name,img:p.img});
+      toast("اتضاف للسلة");
+    });
+  }
+  function toast(t){var d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add("on");});setTimeout(function(){d.classList.remove("on");setTimeout(function(){d.remove();},300);},1800);}
+  paint();
+  var rel=P.filter(function(x){return x.cat===p.cat&&x.id!==p.id;}).slice(0,3);
+  var rb=document.getElementById("rel");
+  if(rel.length&&rb){rb.innerHTML=rel.map(function(x){return '<a class="cat" href="product.html?id='+x.id+'"><img src="'+x.img+'" alt="'+x.name+'" style="border-radius:10px;aspect-ratio:4/3;object-fit:cover"><h3>'+x.name+'</h3><span class="go">'+x.style+' ←</span></a>';}).join('');}
+})();
+</script>
+
+<footer class="ft"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="index.html" style="color:#F6E3B6"><svg viewBox="0 0 240 240" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="120" cy="120" r="112" stroke-width="7" opacity=".85"/><circle cx="120" cy="120" r="101" stroke-width="2.4" opacity=".45"/></g><g fill="currentColor" font-family="'Noto Serif Display',Georgia,serif" font-weight="700" font-size="86" text-anchor="middle"><text x="70" y="153">R</text><text x="171" y="153">S</text></g><circle cx="120" cy="116" r="15" fill="currentColor"/><g stroke="currentColor" stroke-width="6.5" stroke-linecap="round"><path d="M120 82v13M120 137v13M86 116h13M141 116h13M96 92l9 9M135 131l9 9M144 92l-9 9M105 131l-9 9"/></g></svg><span>ROSOL</span></a>
+<p style="max-width:34ch;font-size:14px;margin:10px 0 0">هدايا رقمية ومصنوعة، بتتفصل على مزاجك وتفضل مع اللي بتحبه.</p></div>
+<div><h4>الأقسام</h4>
+<a href="digital.html">الهدايا الرقمية</a><a href="art.html">الرسم واللوحات</a><a href="ready.html">الهدايا الجاهزة</a><a href="foreign.html">هدايا للأجانب</a><a href="custom.html">حسب الطلب</a></div>
+<div><h4>المساعدة</h4>
+<a href="faq.html">الأسئلة والسياسات</a><a href="track.html">متابعة الطلب</a><a href="contact.html">تواصل معانا</a><a href="about.html">من نحن</a></div>
+<div><h4>تواصل</h4>
+<a href="https://wa.me/201062085286?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%84%D9%89%20%D9%87%D8%AF%D9%8A%D8%A9%20%D9%85%D9%86%20Rosol">واتساب: ‎+20 106 208 5286</a>
+<a href="contact.html">القاهرة، مصر</a><span style="font-size:14px">بنرد من 10ص لـ 10م</span></div>
+</div>
+<div class="bot"><span>© 2026 Rosol — كل الحقوق محفوظة</span><span>إنستاباي · فودافون كاش · توصيل داخل مصر</span></div>
+</div></footer>
+<script>
+(function(){var b=document.getElementById('burger'),n=document.getElementById('nav');
+if(b&&n){b.addEventListener('click',function(){n.classList.toggle('open');});}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-add-pkg]');
+  if(!a||!window.RosolCart)return;
+  e.preventDefault();
+  window.RosolCart.add('package-'+a.getAttribute('data-add-pkg'),a.getAttribute('data-add-pkg'),{name:a.getAttribute('data-name')||'باقة',img:'../assets/img/logo-mark.svg'});
+  a.textContent='اتضاف ✓';a.disabled=true;
+  setTimeout(function(){a.textContent='أضف للسلة';a.disabled=false;},1600);
+});
+})();
+</script>
+</body></html>
