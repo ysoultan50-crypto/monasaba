@@ -136,7 +136,7 @@ window.DESIGN = {
     }
   },
   data: {
-    "mast": "LUVEMORA",
+    "mast": "ROSOL",
     "tag": "ANNIVERSARY ISSUE",
     "lines": [
       "عدد خاص",
@@ -450,7 +450,7 @@ window.DESIGN = {
     "grain": false
   },
   data: {
-    "mast": "LUVEMORA",
+    "mast": "ROSOL",
     "tag": "WELCOME ISSUE",
     "lines": [
       "عدد خاص",
@@ -745,7 +745,7 @@ window.DESIGN = {
     motion: "fade", grain: true
   },
   data: {
-    mast: "LUVEMORA",
+    mast: "ROSOL",
     tag: "THE ART OF MOMENTS",
     lines: ["العدد الخاص", "ملف كامل عنك"],
     kicker: "غلاف العدد",
@@ -1020,7 +1020,7 @@ window.DESIGN = {
     "grain": false
   },
   data: {
-    "mast": "LUVEMORA",
+    "mast": "ROSOL",
     "tag": "GRADUATION ISSUE",
     "lines": [
       "عدد خاص",
@@ -1338,7 +1338,7 @@ window.DESIGN = {
     "grain": false
   },
   data: {
-    "mast": "LUVEMORA",
+    "mast": "ROSOL",
     "tag": "HENNA EDITION",
     "lines": [
       "عدد خاص",
@@ -1869,7 +1869,7 @@ window.DESIGN = {
     motion: "fade", grain: true
   },
   data: {
-    mast: "LUVEMORA",
+    mast: "ROSOL",
     tag: "WEDDING EDITION",
     lines: ["عدد خاص", "قصة حب كاملة"],
     kicker: "غلاف العدد",
