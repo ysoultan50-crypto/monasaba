@@ -4,14 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>من أول حكاية — ألبوم ذكريات سارة وعمر</title>
-<meta property="og:type" content="website">
-<meta property="og:title" content="من أول حكاية — ألبوم ذكريات سارة وعمر">
-<meta property="og:image" content="https://ysoultan50-crypto.github.io/monasaba/assets/img/og-memories.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ysoultan50-crypto.github.io/monasaba/assets/img/og-memories.jpg">
-
 <meta name="theme-color" content="#080808">
 <meta name="description" content="ألبوم ذكريات — حكاية سارة وعمر من ٢٠١٨ لحد النهاردة.">
 <style>
@@ -211,6 +203,12 @@ dialog#lb::backdrop{background:rgba(4,4,4,.93);backdrop-filter:blur(3px)}
 }
 </style>
 </head>
+
+<style>
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+#lbPh img{width:100%;height:100%;object-fit:cover;display:block}
+.open-mem .ph img,.tl .ph img,.alb .ph img{border-radius:inherit}
+</style>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -364,11 +362,11 @@ dialog#lb::backdrop{background:rgba(4,4,4,.93);backdrop-filter:blur(3px)}
     <div class="wrap">
       <p class="eyebrow"><span class="num">٠١</span> البداية</p>
       <div class="open-mem rev">
-        <div class="ph"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><use href="#ph-street"/></svg><span class="tag">٢٠١٨</span></div>
+        <div class="ph" id="openPh"></div>
         <div class="body">
-          <h2 class="grad">كل حاجة بدأت هنا</h2>
-          <p class="cap">أول مرة اتقابلنا.. ومكناش نعرف إن اليوم ده هيفضل فاكرينه.</p>
-          <p class="yr">٢٠١٨</p>
+          <h2 class="grad" id="openTitle"></h2>
+          <p class="cap" id="openText"></p>
+          <p class="yr" id="openYear"></p>
         </div>
       </div>
       <div class="years rev" id="years">
@@ -384,20 +382,7 @@ dialog#lb::backdrop{background:rgba(4,4,4,.93);backdrop-filter:blur(3px)}
   <section class="sec">
     <div class="wrap">
       <p class="eyebrow"><span class="num">٠٢</span> لحظات صغيرة</p>
-      <div class="tl">
-        <article class="mem rev" id="m2020">
-          <div class="ph"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><use href="#ph-cafe"/></svg><span class="tag">٢٠٢٠</span></div>
-          <div>
-            <div class="meta"><span class="yr">٢٠٢٠</span><h3>أول خروجة</h3></div>
-            <p class="cap">قعدنا نتكلم لحد ما القهوة بردت، والوقت جري من غير ما نحس.</p>
-          </div>
-        </article>
-        <article class="mem rev" id="m2021">
-          <div class="ph"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><use href="#ph-flash"/></svg><span class="tag">٢٠٢١</span></div>
-          <div>
-            <div class="meta"><span class="yr">٢٠٢١</span><h3>أول صورة</h3></div>
-            <p class="cap">صورة مش واضحة خالص، بس هي اللي معلّقة في بيتنا لحد دلوقتي.</p>
-          </div>
+      <div class="tl" id="tl"></div>
         </article>
         <article class="mem rev" id="m2023">
           <div class="ph"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><use href="#ph-sea"/></svg><span class="tag">٢٠٢٣</span></div>
@@ -413,19 +398,7 @@ dialog#lb::backdrop{background:rgba(4,4,4,.93);backdrop-filter:blur(3px)}
   <section class="sec" id="alb">
     <div class="wrap">
       <p class="eyebrow"><span class="num">٠٣</span> الألبوم</p>
-      <div class="alb rev" id="albGrid">
-        <div class="ph big" data-cap="إسكندرية، ٢٠٢٣ — آخر مرة قعدنا نتفرج على البحر من غير ما نتكلم.">
-          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><use href="#ph-shore"/></svg>
-        </div>
-        <div class="ph s1" data-cap="القهوة بتاعتنا، ٢٠٢٠. نفس الطلب كل مرة.">
-          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><use href="#ph-cafe"/></svg>
-        </div>
-        <div class="ph s2" data-cap="النجوم، ٢٠٢٦ — قعدنا نعدّها ووقفنا عند سبعة.">
-          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><use href="#ph-night"/></svg>
-        </div>
-        <div class="hidden-ph" id="hid" role="button" tabindex="0" aria-label="ذكرى مخفية ٢٠٢٤">
-          <div><span>٢٠٢٤</span><small>ذكرى مخفية — دوس عليها</small></div>
-        </div>
+      <div class="alb rev" id="albGrid"></div>
       </div>
       <p class="cap" style="color:var(--muted);font-size:12px;margin-top:12px;text-align:center">دوس على أي صورة تشوف حكايتها</p>
     </div>
@@ -436,12 +409,8 @@ dialog#lb::backdrop{background:rgba(4,4,4,.93);backdrop-filter:blur(3px)}
       <p class="eyebrow"><span class="num">٠٤</span> رسالة لم تُرسل</p>
       <div class="letter-wrap rev">
         <div class="paper" id="paper">
-          <h3>لو رجع بيا الزمن</h3>
-          <p>لو رجع بيا الزمن، هختار أعيش اللحظات دي تاني. مش عشان كانت كلها حلوة، لكن عشان كانت كلها معاك.</p>
-          <p>فاكر أول مرة قعدنا نتكلم؟ الكلام كان بيخلص والوقت مبيخلصش. النهاردة، بعد كل ده، لسه بحس بنفس الحاجة لما أشوفك داخل من الباب.</p>
-          <p>في حاجات كتير اتغيرت — الشغل، البيت، الناس اللي حوالينا. الحاجة الوحيدة اللي مبتتغيرش إنك لسه أول حد بحكيله أي حاجة.</p>
-          <p>شكرًا إنك كنت موجود في كل الصور اللي فوق، واللي مش فوق كمان.</p>
-          <p style="margin:0">— سارة</p>
+          <h3 id="letterTitle"></h3>
+          <div id="letterBody"></div>
           <div class="fade"></div>
         </div>
         <div class="letter-btn"><button class="btn sm" id="readLetter" type="button">اقرأ الرسالة</button></div>
@@ -454,12 +423,12 @@ dialog#lb::backdrop{background:rgba(4,4,4,.93);backdrop-filter:blur(3px)}
       <p class="eyebrow"><span class="num">٠٥</span> لسه في حكايات</p>
       <div class="night rev">
         <div class="stars" aria-hidden="true"><i style="left:12%;top:18%"></i><i style="left:28%;top:34%"></i><i style="left:44%;top:12%"></i><i style="left:63%;top:26%"></i><i style="left:78%;top:44%"></i><i style="left:88%;top:16%"></i><i style="left:20%;top:62%"></i><i style="left:70%;top:70%"></i></div>
-        <h2 class="grad">أجمل حاجة في الحكاية إنها لسه مستمرة</h2>
-        <p>الفصل الجاي لسه بيتكتب.. وإحنا اللي بنكتبه.</p>
+        <h2 class="grad" id="nextTitle"></h2>
+        <p id="nextText"></p>
         <button class="btn sm" id="nextBtn" type="button">افتح الفصل القادم</button>
         <div class="next" id="nextBox">
           <div class="ph"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><use href="#ph-night"/></svg></div>
-          <p>«مش عارفين الفصل الجاي فيه إيه، بس عارفين إننا هنكتبه مع بعض.»</p>
+          <p id="nextQuote"></p>
         </div>
       </div>
     </div>
@@ -467,8 +436,8 @@ dialog#lb::backdrop{background:rgba(4,4,4,.93);backdrop-filter:blur(3px)}
 
   <section class="sec">
     <div class="wrap end rev">
-      <h2 class="grad">دي مش مجرد صور.. دي عمر كامل من الذكريات</h2>
-      <p>الألبوم ده هيفضل مفتوح، وكل سنة هيزيد صفحة.</p>
+      <h2 class="grad" id="endTitle"></h2>
+      <p id="endText"></p>
       <button class="btn solid" id="again" type="button">إعادة الرحلة</button>
     </div>
   </section>
@@ -490,6 +459,7 @@ dialog#lb::backdrop{background:rgba(4,4,4,.93);backdrop-filter:blur(3px)}
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   <span id="musT">موسيقى</span>
 </button>
+<script src="memories-data.js"></script>
 <script>
 (function(){
   "use strict";
@@ -503,6 +473,61 @@ dialog#lb::backdrop{background:rgba(4,4,4,.93);backdrop-filter:blur(3px)}
     cover.classList.add('gone'); root.classList.remove('lock');
     document.getElementById('m2018').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
   });
+
+  /* ---- البيانات: كل حاجة بتيجي من memories-data.js ---- */
+  var M = window.MEMORIES || {};
+  function txt(id,v){ var e=document.getElementById(id); if(e && v!=null) e.textContent=v; }
+  function phNode(ph, cls){
+    var d=document.createElement('div'); d.className=cls||'ph';
+    if(ph.cap) d.setAttribute('data-cap', ph.cap);
+    var img=document.createElement('img');
+    img.src=ph.src; img.alt=ph.alt||''; img.loading='lazy'; img.decoding='async';
+    d.appendChild(img);
+    if(ph.tag){ var t=document.createElement('span'); t.className='tag'; t.textContent=ph.tag; d.appendChild(t); }
+    return d;
+  }
+  (function render(){
+    if(M.opening){
+      txt('openTitle', M.opening.title); txt('openText', M.opening.text); txt('openYear', M.opening.year);
+      var op=document.getElementById('openPh');
+      if(op && M.opening.photo){ op.parentNode.replaceChild(phNode(M.opening.photo), op); }
+    }
+    var tl=document.getElementById('tl');
+    if(tl && M.timeline){ M.timeline.forEach(function(it){
+      var a=document.createElement('article'); a.className='mem rev'; a.id=it.id;
+      a.appendChild(phNode(it.photo));
+      var box=document.createElement('div');
+      var meta=document.createElement('div'); meta.className='meta';
+      var yr=document.createElement('span'); yr.className='yr'; yr.textContent=it.year;
+      var h3=document.createElement('h3'); h3.textContent=it.title;
+      meta.appendChild(yr); meta.appendChild(h3); box.appendChild(meta);
+      var cp=document.createElement('p'); cp.className='cap'; cp.textContent=it.text;
+      box.appendChild(cp); a.appendChild(box); tl.appendChild(a);
+    }); }
+    var grid=document.getElementById('albGrid');
+    if(grid && M.album){
+      grid.appendChild(phNode(M.album.big,'ph big'));
+      grid.appendChild(phNode(M.album.s1,'ph s1'));
+      grid.appendChild(phNode(M.album.s2,'ph s2'));
+      if(M.album.hidden){
+        var hid=document.createElement('div'); hid.className='hidden-ph'; hid.id='hid';
+        hid.setAttribute('role','button'); hid.setAttribute('tabindex','0');
+        hid.setAttribute('aria-label','ذكرى مخفية '+M.album.hidden.year);
+        var inner=document.createElement('div');
+        var sp=document.createElement('span'); sp.textContent=M.album.hidden.year;
+        var sm=document.createElement('small'); sm.textContent=M.album.hidden.label;
+        inner.appendChild(sp); inner.appendChild(sm); hid.appendChild(inner); grid.appendChild(hid);
+      }
+    }
+    if(M.letter){
+      txt('letterTitle', M.letter.title);
+      var lb=document.getElementById('letterBody');
+      if(lb){ M.letter.body.forEach(function(t){ var p=document.createElement('p'); p.textContent=t; lb.appendChild(p); });
+        var sg=document.createElement('p'); sg.style.margin='0'; sg.textContent=M.signature||''; lb.appendChild(sg); }
+    }
+    if(M.next){ txt('nextTitle',M.next.title); txt('nextText',M.next.text); txt('nextQuote',M.next.quote); }
+    if(M.end){ txt('endTitle',M.end.title); txt('endText',M.end.text); }
+  })();
 
   /* ---- reveal ---- */
   var revs=[].slice.call(document.querySelectorAll('.rev'));
@@ -523,14 +548,16 @@ dialog#lb::backdrop{background:rgba(4,4,4,.93);backdrop-filter:blur(3px)}
 
   /* ---- lightbox ---- */
   var lb=document.getElementById('lb'), lbPh=document.getElementById('lbPh'), lbCap=document.getElementById('lbCap');
-  function openLB(svgHTML,cap){
-    lbPh.innerHTML=svgHTML; lbCap.textContent=cap||'';
+  function openLB(node,cap){
+    lbPh.textContent='';
+    if(node) lbPh.appendChild(node.cloneNode(true));
+    lbCap.textContent=cap||'';
     if(lb.showModal) lb.showModal(); else lb.setAttribute('open','');
   }
   document.getElementById('albGrid').addEventListener('click',function(e){
     var ph=e.target.closest('.ph');
     if(!ph||!ph.dataset.cap) return;
-    openLB(ph.querySelector('svg').outerHTML, ph.dataset.cap);
+    openLB(ph.querySelector('img,svg'), ph.dataset.cap);
   });
   document.getElementById('lbX').addEventListener('click',function(){ lb.close(); });
   lb.addEventListener('click',function(e){ if(e.target===lb) lb.close(); });
@@ -542,9 +569,10 @@ dialog#lb::backdrop{background:rgba(4,4,4,.93);backdrop-filter:blur(3px)}
     hid.classList.add('revealed');
     hid.classList.add('ph');
     hid.removeAttribute('role'); hid.removeAttribute('tabindex');
-    hid.innerHTML='<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><use href="#ph-cake"/></svg>'+
-      '<span class="tag">٢٠٢٤</span>';
-    hid.dataset.cap='كان يوم عادي جدًا.. وطلع من أحلى أيام السنة.';
+    var hn=phNode(M.album.hidden);
+    hn.className=''; hn.removeAttribute('data-cap');
+    hid.textContent=''; while(hn.firstChild) hid.appendChild(hn.firstChild);
+    hid.dataset.cap = M.album.hidden.cap || '';
   }
   hid.addEventListener('click',revealHid);
   hid.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();revealHid();} });
