@@ -320,7 +320,7 @@
       if (coverAnim >= 0.97 && coverGroup.visible) coverGroup.visible = false;
     }
     var narrow = canvas.clientWidth / canvas.clientHeight < 1.05;
-    var tz = camTarget.z + (narrow ? 0.9 : 0);
+    var tz = narrow ? 2.95 : camTarget.z;
     camera.position.z += (tz - camera.position.z) * Math.min(1, dt * 4);
     camera.position.y += (camTarget.y - camera.position.y) * Math.min(1, dt * 4);
     camera.lookAt(0, 0.05, 0);
@@ -345,7 +345,7 @@
     camera.aspect = w / h;
     var narrow = w / h < 1.05;
     if (narrow) {
-      camera.position.set(0, 0.75, 3.55);
+      camera.position.set(0, 0.72, 2.95);
       book.position.x = -(W / 2 + 0.01);
       staticL.visible = false;
     } else {
@@ -466,6 +466,7 @@
   function saveState() { try { sessionStorage.setItem("rosol_book_spread", String(idx)); sessionStorage.setItem("rosol_book_open", opened ? "1" : "0"); } catch (e) {} }
   function dockTabs() {
     var tb = document.getElementById("bktabs"); if (!tb) return;
+    if (window.innerWidth <= 820) { tb.style.left = ""; return; }
     var r = canvas.getBoundingClientRect(), pr = (tb.offsetParent || document.body).getBoundingClientRect();
     if (!r.width) return;
     tb.style.insetInlineStart = "auto"; tb.style.right = "auto";
